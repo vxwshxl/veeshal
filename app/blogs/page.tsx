@@ -10,7 +10,8 @@ import Mermaid from '../components/Mermaid';
 import SubShell from '../components/SubShell';
 import fallbackPosts from '@/content/blogIndexPosts.json';
 
-export const revalidate = 120;
+// Always render with fresh Supabase data, so an edit shows on the next load.
+export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: 'Blogs - Veeshal D. Bodosa',

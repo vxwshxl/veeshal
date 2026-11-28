@@ -9,7 +9,8 @@ import Scripts from '../Scripts';
 import SubShell from '../components/SubShell';
 import fallbackPosts from '@/content/chaicodePosts.json';
 
-export const revalidate = 120;
+// Always render with fresh Supabase data, so an edit shows on the next load.
+export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: 'ChaiCode - Veeshal D. Bodosa',

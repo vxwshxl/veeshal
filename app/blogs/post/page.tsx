@@ -10,7 +10,8 @@ import Scripts from '../../Scripts';
 import Mermaid from '../../components/Mermaid';
 import SubShell from '../../components/SubShell';
 
-export const revalidate = 120;
+// Always render with fresh Supabase data, so an edit shows on the next load.
+export const dynamic = 'force-dynamic';
 
 async function getPost(slug: string) {
   if (!slug) return null;

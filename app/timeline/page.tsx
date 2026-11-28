@@ -8,7 +8,8 @@ import { IITGTIC_TITLE, TIMELINE_EXTRAS } from '@/lib/timeline';
 import Scripts from '../Scripts';
 import SubShell from '../components/SubShell';
 
-export const revalidate = 120;
+// Always render with fresh Supabase data, so an edit shows on the next load.
+export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: 'Timeline - Veeshal D. Bodosa',
@@ -41,12 +42,20 @@ function parseImages(images: Ev['images']): string[] {
   try { const v = JSON.parse(images); return Array.isArray(v) ? v : []; } catch { return []; }
 }
 
+// Whether a web copy exists rarely changes, so remember each answer for the life
+// of the server process instead of asking R2 on every page view.
+const webCopyKnown = new Map<string, string | null>();
+
 async function webCopies(srcs: string[]) {
   const map = new Map<string, string>();
   await Promise.all(srcs.map(async (src) => {
     const web = src.replace('/achievement/', '/achievement/web/');
     if (web === src) return;
-    try { if ((await fetch(web, { method: 'HEAD' })).ok) map.set(src, web); } catch {}
+    if (!webCopyKnown.has(src)) {
+      try { webCopyKnown.set(src, (await fetch(web, { method: 'HEAD', cache: 'no-store' })).ok ? web : null); } catch { return; }
+    }
+    const hit = webCopyKnown.get(src);
+    if (hit) map.set(src, hit);
   }));
   return map;
 }

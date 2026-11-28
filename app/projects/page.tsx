@@ -11,7 +11,8 @@ import SiteHeader from '../components/SiteHeader';
 import { ToolLogo } from '../components/TechStack';
 import { WorkDialog } from '../components/Work';
 
-export const revalidate = 120;
+// Always render with fresh Supabase data, so an edit shows on the next load.
+export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: 'Projects — Veeshal D. Bodosa',

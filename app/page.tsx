@@ -11,7 +11,8 @@ import { WorkGrid } from './components/Work';
 import { featuredWork } from '@/lib/projects';
 
 // Home re-checks Supabase every 120s (mirrors the PHP disk-cache TTL).
-export const revalidate = 120;
+// Always render with fresh Supabase data, so an edit shows on the next load.
+export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   alternates: { canonical: 'https://veeshal.me/' },

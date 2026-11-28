@@ -5,12 +5,10 @@
  * content if these return null, so the site never breaks when Supabase is
  * offline / rate-limited.
  *
- * The PHP disk cache (lib/cache/, 120s TTL) is replaced by Next's fetch
- * cache: `next: { revalidate: 120 }`. Content updates appear within 120s
- * with zero rebuild — same behaviour as before.
+ * No cache: every read goes to Supabase, so a change in the dashboard shows
+ * on the very next page load. The 3s timeout + static fallback still keep the
+ * site up if Supabase is slow or down.
  */
-
-export const SB_REVALIDATE = 120; // seconds, mirrors SB_CACHE_TTL
 
 function env(key: string): string | undefined {
   return process.env[key];
@@ -25,7 +23,7 @@ function urlFor(table: string, query: string): string | null {
 
 /**
  * GET /rest/v1/{table}?{query} → parsed array, or null on any failure.
- * Cached by Next for SB_REVALIDATE seconds (stale-while-revalidate-ish).
+ * Never cached.
  */
 export async function sbFetch<T = any>(
   table: string,
@@ -38,7 +36,7 @@ export async function sbFetch<T = any>(
   try {
     const res = await fetch(url, {
       headers: { apikey: anon, Authorization: `Bearer ${anon}` },
-      next: { revalidate: SB_REVALIDATE },
+      cache: 'no-store',
       signal: AbortSignal.timeout(3000),
     });
     if (!res.ok) return null;
