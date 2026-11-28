@@ -331,4 +331,41 @@ gsap.registerPlugin(ScrollTrigger);
     closeBtn?.addEventListener("click",  () => modal.classList.remove("active"));
     modal?.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("active"); });
 
+    // ──────────────────────────────────────────────────────────
+    // 5.  CERTIFICATE PDF VIEWER
+    //     Opens the PDF in an in-page viewer; browsers without a
+    //     built-in PDF viewer (most phones) just open it in a tab.
+    // ──────────────────────────────────────────────────────────
+    const pdfModal = document.getElementById("pdfModal");
+    const pdfFrame = document.getElementById("pdfModalFrame");
+    const pdfTitle = document.getElementById("pdfModalTitle");
+    const pdfOpen  = document.getElementById("pdfModalOpen");
+    const pdfDown  = document.getElementById("pdfModalDownload");
+    const pdfClose = document.querySelector(".pdf-modal-close");
+
+    function closePdf() {
+        pdfModal?.classList.remove("active");
+        if (pdfFrame) pdfFrame.removeAttribute("src");
+        document.body.style.overflow = "";
+    }
+
+    document.querySelectorAll(".pdf-open").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+            const canEmbed = navigator.pdfViewerEnabled !== false && window.matchMedia("(min-width: 769px)").matches;
+            if (!pdfModal || !canEmbed) return; // let the link open the PDF in a new tab
+            e.preventDefault();
+            const href = btn.dataset.pdf;
+            pdfTitle.textContent = btn.dataset.title || "Certificate";
+            pdfOpen.href = href;
+            pdfDown.href = href;
+            pdfFrame.src = href + "#view=FitH";
+            pdfModal.classList.add("active");
+            document.body.style.overflow = "hidden";
+        });
+    });
+
+    pdfClose?.addEventListener("click", closePdf);
+    pdfModal?.addEventListener("click", (e) => { if (e.target === pdfModal) closePdf(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && pdfModal?.classList.contains("active")) closePdf(); });
+
 });

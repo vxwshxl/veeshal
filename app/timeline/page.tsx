@@ -4,6 +4,7 @@ import '@/styles/css/v2-sub.css';
 import '@/styles/css/timelineStyles.css';
 import { sbFetch } from '@/lib/supabase';
 import { ASSET_VERSION } from '@/lib/version';
+import { IITGTIC_TITLE, TIMELINE_EXTRAS } from '@/lib/timeline';
 import Scripts from '../Scripts';
 import SubShell from '../components/SubShell';
 
@@ -24,7 +25,8 @@ export const metadata: Metadata = {
 type Ev = { title: string; description: string; tag: string; date_label: string; images: string[] | string };
 
 const FALLBACK: Ev[] = [
-  { title: 'OCTAVATE Hackathon, NEST Cluster at IIT Guwahati', description: 'Hackathon held during OCTAVATE, the NEST Cluster Tech Conclave organised by the North Eastern Science and Technology Cluster at Indian Institute of Technology Guwahati from 10th to 12th August, 2026.', tag: 'First Runner Up', date_label: '10-12 Aug 2026', images: ['https://pub-fe9b85f97c6a4773bbf0ceb5f53c430b.r2.dev/achievement/NEST%20-%200.webp', 'https://pub-fe9b85f97c6a4773bbf0ceb5f53c430b.r2.dev/achievement/NEST%20-%201.webp', 'https://pub-fe9b85f97c6a4773bbf0ceb5f53c430b.r2.dev/achievement/NEST%20-%202.webp'] },
+  { title: IITGTIC_TITLE, description: "Paid internship with a stipend at the IIT Guwahati Technology Incubation Centre, 13 July to October 2026 (4 months). Jeu Machahary and I rebuilt the centre's web platform: a public website the staff can edit themselves, a founder console with an 8-step incubation application, a scored review with Google Meet screening calls, a job board and a role-based admin console. My part was the admin console, its backend and the database (Supabase, 21 tables with Row Level Security and audit triggers). Handed over in October and certified by the CEO of IITG-TIC.", tag: 'Paid Internship', date_label: 'Jul - Oct 2026', images: ['/assets/timeline/iitgtic-certificate.webp', '/assets/timeline/iitgtic-website.webp', '/assets/timeline/iitgtic-admin-console.webp'] },
+  { title: 'OCTAVATE Hackathon, NEST Cluster at IIT Guwahati', description: 'Hackathon held during OCTAVATE, the NEST Cluster Tech Conclave organised by the North Eastern Science and Technology Cluster at Indian Institute of Technology Guwahati from 10th to 12th August, 2026.', tag: 'First Runner Up', date_label: '10-12 Aug 2026', images: ['https://pub-fe9b85f97c6a4773bbf0ceb5f53c430b.r2.dev/achievement/NEST%20-%201.webp', 'https://pub-fe9b85f97c6a4773bbf0ceb5f53c430b.r2.dev/achievement/NEST%20-%200.webp', 'https://pub-fe9b85f97c6a4773bbf0ceb5f53c430b.r2.dev/achievement/NEST%20-%202.webp'] },
   { title: 'AI & Innovation at NEGC 2026, USTM', description: 'AI & Innovation... Awarded competition conducted during North East Graduate Congress-2026 held at University of Science & Technology Meghalaya from 26th–28th March, 2026.', tag: 'Winner', date_label: '26-28 Mar 2026', images: ['https://pub-fe9b85f97c6a4773bbf0ceb5f53c430b.r2.dev/achievement/AI%20%26%20Inno%202026%20-%201st.webp', 'https://pub-fe9b85f97c6a4773bbf0ceb5f53c430b.r2.dev/achievement/AI%20%26%20Inno%20-%201.webp', 'https://pub-fe9b85f97c6a4773bbf0ceb5f53c430b.r2.dev/achievement/AI%20%26%20Inno%20-%202.webp'] },
   { title: 'Prajukti 2026 GCU Hackathon', description: 'Prajukti 2026 GCU Hackathon held during GCU Varsity Week: EUPHUISM 2026 (Roots and Resilience) from 11th to 14th March, 2026.', tag: 'Winner', date_label: '11-14 Mar 2026', images: ['https://pub-fe9b85f97c6a4773bbf0ceb5f53c430b.r2.dev/achievement/Prajukti%202026%20-%201st.webp', 'https://pub-fe9b85f97c6a4773bbf0ceb5f53c430b.r2.dev/achievement/Prajukti%20-%201.webp', 'https://pub-fe9b85f97c6a4773bbf0ceb5f53c430b.r2.dev/achievement/Prajukti%20-%202.webp'] },
   { title: 'Codestellation, under CodeWar 7.0 at AEC', description: 'This Hackathon was held by Assam Engineering College (AEC) under CodeWar 7.0 part of Pyrokinesis 2026 organised by Coding Club, AEC named as Codestellation on 26 Feb 2026.', tag: 'First Runner Up', date_label: '26 Feb 2026', images: ['https://pub-fe9b85f97c6a4773bbf0ceb5f53c430b.r2.dev/achievement/CodeWar%202026%20-%202nd.webp', 'https://pub-fe9b85f97c6a4773bbf0ceb5f53c430b.r2.dev/achievement/CodeWar%20-%201.webp', 'https://pub-fe9b85f97c6a4773bbf0ceb5f53c430b.r2.dev/achievement/CodeWar%20-%202.webp'] },
@@ -76,6 +78,7 @@ export default async function Timeline() {
             {items.map((ev, ti) => {
               const side = ti % 2 === 0 ? 'left' : 'right';
               const imgs = parseImages(ev.images).map((src) => web.get(src) ?? src);
+              const extra = TIMELINE_EXTRAS[ev.title];
               return (
                 <div className={`timeline-item ${side}`} data-images={JSON.stringify(imgs)} key={ti}>
                   <div className="timeline-content">
@@ -85,6 +88,20 @@ export default async function Timeline() {
                     </div>
                     <h2>{ev.title}</h2>
                     <p>{ev.description}</p>
+                    {extra && (
+                      <div className="timeline-actions">
+                        {extra.links?.map((l) => (
+                          <a className="timeline-btn" href={l.href} target="_blank" rel="noopener noreferrer" key={l.href}>
+                            {l.label} <span aria-hidden="true">&#8599;</span>
+                          </a>
+                        ))}
+                        {extra.pdf && (
+                          <a className="timeline-btn timeline-btn-dark pdf-open" href={extra.pdf.href} data-pdf={extra.pdf.href} data-title={extra.pdf.title} target="_blank" rel="noopener noreferrer">
+                            {extra.pdf.label} <span aria-hidden="true">(PDF)</span>
+                          </a>
+                        )}
+                      </div>
+                    )}
                   </div>
                   <div className="timeline-icon">
                     <svg viewBox="0 0 24 24" fill="none" stroke="black" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>
@@ -114,6 +131,17 @@ export default async function Timeline() {
             <img id="timelinePopupImg" alt="Fullscreen Certificate" />
             <button className="modal-arrow modal-next" aria-label="Next">&#8250;</button>
             <div className="modal-dots" id="modalDots"></div>
+          </div>
+        </div>
+        <div id="pdfModal" className="pdf-modal" role="dialog" aria-modal="true" aria-labelledby="pdfModalTitle">
+          <div className="pdf-modal-content">
+            <div className="pdf-modal-bar">
+              <span id="pdfModalTitle" className="pdf-modal-title">Certificate</span>
+              <a id="pdfModalOpen" className="pdf-modal-link" target="_blank" rel="noopener noreferrer">Open</a>
+              <a id="pdfModalDownload" className="pdf-modal-link" download>Download</a>
+              <button className="pdf-modal-close" aria-label="Close">&times;</button>
+            </div>
+            <iframe id="pdfModalFrame" title="Certificate PDF" className="pdf-modal-frame" />
           </div>
         </div>
       </SubShell>
