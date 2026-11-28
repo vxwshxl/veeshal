@@ -15,8 +15,8 @@ export const TIMELINE_EXTRAS: Record<string, TimelineExtra> = {
   [IITGTIC_TITLE]: {
     details: [
       { label: 'Role', value: 'Software Development Intern' },
-      { label: 'Duration', value: '13 Jul to Oct 2026 · 4 months' },
-      { label: 'Stipend', value: '₹80,000 · paid internship' },
+      { label: 'Duration', value: '13 Jul to Oct 2026 · 3 months' },
+      { label: 'Stipend', value: '₹80,000 per intern' },
       { label: 'Team', value: '2 interns · with Jeu Machahary' },
       { label: 'What we built', value: 'Public website, founder console, incubation review with screening calls, job board, admin console' },
       { label: 'My part', value: 'TIC admin console, its backend APIs and the database' },
