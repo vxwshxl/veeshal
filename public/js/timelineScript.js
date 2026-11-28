@@ -144,6 +144,30 @@ gsap.registerPlugin(ScrollTrigger);
     // ──────────────────────────────────────────────────────────
     const AUTO_SLIDE_INTERVAL = 5000; // 5 seconds
 
+    // Size each slider to the image it is showing (like an Instagram post):
+    // the box takes the image's own shape so the whole image is visible, never
+    // cropped. Shapes are clamped between 4:5 portrait and 1.91:1 landscape.
+    const MIN_RATIO = 0.8, MAX_RATIO = 1.91;
+    let rebuildTimer = null;
+    function fitTo(slider, img) {
+        if (!img) return;
+        const apply = () => {
+            if (!img.naturalWidth) return;
+            const r = Math.min(MAX_RATIO, Math.max(MIN_RATIO, img.naturalWidth / img.naturalHeight));
+            slider.style.aspectRatio = String(r);
+            // The snake path follows the cards, so redraw it once the size settles
+            clearTimeout(rebuildTimer);
+            rebuildTimer = setTimeout(() => { if (typeof rebuild === "function") rebuild(); }, 300);
+        };
+        if (img.complete && img.naturalWidth) apply();
+        else img.addEventListener("load", apply, { once: true });
+    }
+    document.querySelectorAll(".img-slider").forEach((sl) => {
+        // eager-load every image so its shape is known before it slides in
+        sl.querySelectorAll(".slider-img").forEach((im) => { im.loading = "eager"; });
+        fitTo(sl, sl.querySelector(".slider-img"));
+    });
+
     document.querySelectorAll(".img-slider").forEach(slider => {
         if (slider.classList.contains("single")) return;
 
@@ -178,6 +202,7 @@ gsap.registerPlugin(ScrollTrigger);
 
             const outImg = imgs[current];
             const inImg  = imgs[newIdx];
+            fitTo(slider, inImg);
 
             const outTarget = direction === "next" ? "-100%" : "100%";
             const inStart   = direction === "next" ?  "100%" : "-100%";

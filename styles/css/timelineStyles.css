@@ -161,22 +161,23 @@
    ============================================================ */
 .timeline-image {
     flex: 1;
+    min-width: 0;
     display: flex;
-    align-items: stretch;
+    align-items: center;
 }
 
 /* Slider container holds all images via absolute positioning */
 .img-slider {
     position: relative;
     width: 100%;
-    /* 4:3 aspect ratio */
+    /* 4:3 until the script knows the image's own ratio, then it sizes to it */
     aspect-ratio: 4 / 3;
     overflow: hidden;
     border: 2px solid #000;
     box-shadow: 8px 8px 0px rgba(0,0,0,0.15);
     cursor: pointer;
-    background: #111;
-    align-self: stretch;   /* stretch to fill .timeline-image height */
+    background: #f3f1ec;
+    align-self: center;
 }
 
 /* All images sit stacked on top of each other */
@@ -186,7 +187,7 @@
     left: 0;
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;   /* the whole image, never cropped */
     /* Default: waiting off-screen to the RIGHT */
     transform: translateX(100%);
     transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
@@ -504,10 +505,6 @@
 
 .timeline-detail.wide { grid-column: 1 / -1; }
 
-/* A card with a details grid is tall: keep its image at 4:3 beside the text
-   instead of stretching it into a tall, heavily cropped strip. */
-.timeline-item.has-details .timeline-image { align-items: center; }
-.timeline-item.has-details .img-slider { align-self: center; aspect-ratio: 4 / 3; height: auto; }
 
 .timeline-detail dt {
     font-size: 11px;
