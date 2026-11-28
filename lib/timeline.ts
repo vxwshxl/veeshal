@@ -2,9 +2,21 @@
 // outbound links and a certificate PDF opened in the in-page viewer. Keyed by the
 // event's title, the same way lib/work.ts adds details to projects.
 
+export type TimelineDetail = {
+  label: string;
+  /** Main line. Inline links as [text](url); \n starts a new line. */
+  value?: string;
+  /** Second, lighter line (a designation, a date range, a unit). */
+  sub?: string;
+  /** Shown as small tags instead of a line of text. */
+  chips?: string[];
+  /** Spans both columns of the grid. */
+  wide?: boolean;
+};
+
 export type TimelineExtra = {
   /** Label / value rows shown under the short description. */
-  details?: { label: string; value: string }[];
+  details?: TimelineDetail[];
   links?: { label: string; href: string }[];
   pdf?: { label: string; href: string; title: string };
 };
@@ -14,16 +26,16 @@ export const IITGTIC_TITLE = 'Internship at IIT Guwahati Technology Incubation C
 export const TIMELINE_EXTRAS: Record<string, TimelineExtra> = {
   [IITGTIC_TITLE]: {
     details: [
-      { label: 'Role', value: 'Software Development Intern' },
-      { label: 'Duration', value: '13 Jul to Oct 2026 · 3 months' },
-      { label: 'Stipend', value: '₹80,000 per intern' },
-      { label: 'Team', value: '2 interns · with Jeu Machahary' },
-      { label: 'What we built', value: 'Public website, founder console, incubation review with screening calls, job board, admin console' },
-      { label: 'My part', value: 'TIC admin console, its backend APIs and the database' },
-      { label: 'Tech stack', value: 'SvelteKit · TypeScript · Supabase (PostgreSQL) · Vercel · Resend · Turnstile' },
-      { label: 'Scale', value: '16 console sections · 6 staff roles · 21 tables with Row Level Security' },
-      { label: 'Guide', value: 'Mr. Sanket Umap, Programme Outreach Officer' },
-      { label: 'Certified by', value: 'Ms. Urmi Buragohain, CEO, IITG-TIC' },
+      { label: 'Role', value: 'Software Development Intern', sub: 'Admin console, backend and database' },
+      { label: 'Duration', value: '3 months', sub: '13 July to October 2026' },
+      { label: 'Stipend', value: '₹80,000', sub: 'per intern' },
+      { label: 'Team', value: 'With [Jeu Machahary](http://itsjeu.com/)', sub: 'Two-intern team' },
+      { label: 'What we built', wide: true, chips: ['Public website', 'Founder console', 'Incubation review + screening calls', 'Job board', 'Admin console'] },
+      { label: 'My part', wide: true, value: 'The TIC admin console, its backend APIs and the Supabase database' },
+      { label: 'Tech stack', wide: true, chips: ['SvelteKit', 'TypeScript', 'Supabase', 'PostgreSQL', 'Vercel', 'Resend', 'Cloudflare Turnstile'] },
+      { label: 'Scale', wide: true, value: '16 console sections · 6 staff roles\n21 tables with Row Level Security' },
+      { label: 'Guide', value: 'Mr. Sanket Umap', sub: 'Programme Outreach Officer, IITG-TIC' },
+      { label: 'Certified by', value: 'Ms. Urmi Buragohain', sub: 'Chief Executive Officer, IITG-TIC' },
     ],
     links: [{ label: 'iitgtic.itsjeu.com', href: 'https://iitgtic.itsjeu.com' }],
     pdf: {

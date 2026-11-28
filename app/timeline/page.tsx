@@ -60,6 +60,23 @@ async function webCopies(srcs: string[]) {
   return map;
 }
 
+/** Plain text with [label](url) links, opened in a new tab. */
+function Inline({ text }: { text: string }) {
+  const parts = text.split(/(\[[^\]]+\]\([^)]+\))/g);
+  return (
+    <>
+      {parts.map((p, i) => {
+        const m = p.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+        return m ? (
+          <a className="detail-link" href={m[2]} target="_blank" rel="noopener noreferrer" key={i}>{m[1]}<span aria-hidden="true"> &#8599;</span></a>
+        ) : (
+          <span key={i}>{p}</span>
+        );
+      })}
+    </>
+  );
+}
+
 export default async function Timeline() {
   let items = await sbFetch<Ev>('timeline_events', 'select=*&visible=eq.true&order=sort');
   if (!items) items = FALLBACK;
@@ -89,7 +106,7 @@ export default async function Timeline() {
               const imgs = parseImages(ev.images).map((src) => web.get(src) ?? src);
               const extra = TIMELINE_EXTRAS[ev.title];
               return (
-                <div className={`timeline-item ${side}`} data-images={JSON.stringify(imgs)} key={ti}>
+                <div className={`timeline-item ${side}` + (extra?.details ? ' has-details' : '')} data-images={JSON.stringify(imgs)} key={ti}>
                   <div className="timeline-content">
                     <div className="tag-row">
                       <span className="tag">{ev.tag}</span>
@@ -100,9 +117,19 @@ export default async function Timeline() {
                     {extra?.details && (
                       <dl className="timeline-details">
                         {extra.details.map((d) => (
-                          <div className="timeline-detail" key={d.label}>
+                          <div className={'timeline-detail' + (d.wide ? ' wide' : '')} key={d.label}>
                             <dt>{d.label}</dt>
-                            <dd>{d.value}</dd>
+                            <dd>
+                              {d.value?.split('\n').map((line, li) => (
+                                <span className="detail-main" key={li}><Inline text={line} /></span>
+                              ))}
+                              {d.sub && <span className="detail-sub">{d.sub}</span>}
+                              {d.chips && (
+                                <span className="detail-chips">
+                                  {d.chips.map((c) => <span className="detail-chip" key={c}>{c}</span>)}
+                                </span>
+                              )}
+                            </dd>
                           </div>
                         ))}
                       </dl>
