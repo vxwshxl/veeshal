@@ -1,3 +1,5 @@
+import { cache } from 'react';
+
 /**
  * Server-side Supabase REST reader — TypeScript port of lib/supabase.php.
  *
@@ -25,7 +27,7 @@ function urlFor(table: string, query: string): string | null {
  * GET /rest/v1/{table}?{query} → parsed array, or null on any failure.
  * Never cached.
  */
-export async function sbFetch<T = any>(
+async function sbFetchUncached<T = any>(
   table: string,
   query = 'select=*'
 ): Promise<T[] | null> {
@@ -46,6 +48,12 @@ export async function sbFetch<T = any>(
     return null;
   }
 }
+
+/**
+ * Same as above, but identical (table, query) reads within one page render share
+ * a single request: React's cache() is per request, so data is never stale.
+ */
+export const sbFetch = cache(sbFetchUncached) as typeof sbFetchUncached;
 
 /** Read one site_settings value (already-decoded JSON), or `fallback`. */
 export async function sbSetting<T = any>(

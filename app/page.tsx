@@ -65,6 +65,16 @@ function navHref(link: string): { href: string; external: boolean } {
 }
 
 export default async function Home() {
+  // Start every read at once; the awaits below then pick up the in-flight
+  // requests (sbFetch dedupes identical reads within this render).
+  void Promise.all([
+    sbFetch('social_links', 'select=*&visible=eq.true&order=sort'),
+    sbFetch('site_settings', 'select=key,value'),
+    featuredWork(),
+    sbFetch('gallery', 'select=*&visible=eq.true&order=sort'),
+    sbFetch('skills', 'select=*&visible=eq.true&order=sort'),
+  ]);
+
   // --- Data with identical static fallbacks to index.php ---
   let socials = await sbFetch<Social>('social_links', 'select=*&visible=eq.true&order=sort');
   if (!socials) {
