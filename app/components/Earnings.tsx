@@ -162,6 +162,12 @@ function Card({ p, icon, window, rank }: { p: ProjectEarnings; icon: string | nu
             <dd>{inr(p.totalGross)}</dd>
           </div>
         ) : null}
+        {p.labels.revenue && p.totalRevenue != null ? (
+          <div>
+            <dt>{p.labels.revenue}</dt>
+            <dd>{inr(p.totalRevenue)}</dd>
+          </div>
+        ) : null}
         {!p.available ? (
           <div>
             <dt>Status</dt>
@@ -201,6 +207,12 @@ function Card({ p, icon, window, rank }: { p: ProjectEarnings; icon: string | nu
                 <p className="earn-tip-row">
                   <span>{p.labels.gross}</span>
                   <b>{inr(rows[at].gross ?? 0)}</b>
+                </p>
+              ) : null}
+              {p.labels.revenue && rows[at].revenue != null ? (
+                <p className="earn-tip-row">
+                  <span>{p.labels.revenue}</span>
+                  <b>{inr(rows[at].revenue ?? 0)}</b>
                 </p>
               ) : null}
               {at > 0 && series[at - 1] > 0 && rows[at].earned > 0 ? (

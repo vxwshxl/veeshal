@@ -6,11 +6,12 @@
  * `GET /api/earnings`, guarded by a shared bearer token (EARNINGS_TOKEN):
  *
  *   { version: 1, project, currency: "INR", kind: "recurring" | "one_time",
- *     months: [{ month: "YYYY-MM", earned, gross? }],
+ *     months: [{ month: "YYYY-MM", earned, gross?, revenue? }],
  *     run_rate?, labels?: { earned?, gross? } }
  *
  *   earned   what I make from it that month (a fee paid, my profit share)
  *   gross    the figure it comes out of, when there is one (shop profit, billed)
+ *   revenue  the business's own sales that month, when it is worth showing
  *   run_rate what a normal month brings now; else the last full month's earned
  *
  * A project with no feed (a one-off build) is entered by hand below. To add a
@@ -19,14 +20,14 @@
  */
 
 export type Kind = 'recurring' | 'one_time';
-export type EarnMonth = { month: string; earned: number; gross?: number };
+export type EarnMonth = { month: string; earned: number; gross?: number; revenue?: number };
 
 type Feed = {
   version: 1;
   kind?: Kind;
   months: EarnMonth[];
   run_rate?: number;
-  labels?: { earned?: string; gross?: string };
+  labels?: { earned?: string; gross?: string; revenue?: string };
 };
 
 type Source = {
@@ -86,8 +87,9 @@ export type ProjectEarnings = {
   months: EarnMonth[];
   total: number;
   totalGross: number | null;
+  totalRevenue: number | null;
   runRate: number;
-  labels: { earned: string; gross: string | null };
+  labels: { earned: string; gross: string | null; revenue: string | null };
   available: boolean;
 };
 
@@ -136,11 +138,17 @@ export async function getEarnings(): Promise<EarningsBoard> {
     SOURCES.map(async (src): Promise<ProjectEarnings> => {
       const feed = src.feed ? await readFeed(src.feed) : null;
       const months: EarnMonth[] = feed
-        ? feed.months.map((m) => ({ month: m.month, earned: Number(m.earned) || 0, ...(m.gross != null ? { gross: Number(m.gross) } : {}) }))
+        ? feed.months.map((m) => ({
+            month: m.month,
+            earned: Number(m.earned) || 0,
+            ...(m.gross != null ? { gross: Number(m.gross) } : {}),
+            ...(m.revenue != null ? { revenue: Number(m.revenue) } : {}),
+          }))
         : (src.manual ?? []).map((m) => ({ month: m.month, earned: m.earned }));
       months.sort((a, b) => a.month.localeCompare(b.month));
       const total = round(months.reduce((s, m) => s + m.earned, 0));
       const hasGross = months.some((m) => m.gross != null);
+      const hasRevenue = months.some((m) => m.revenue != null);
       const lastFull = [...months].reverse().find((m) => m.month < current);
       const kind = feed?.kind ?? src.kind;
       return {
@@ -152,8 +160,13 @@ export async function getEarnings(): Promise<EarningsBoard> {
         months,
         total,
         totalGross: hasGross ? round(months.reduce((s, m) => s + (m.gross ?? 0), 0)) : null,
+        totalRevenue: hasRevenue ? round(months.reduce((s, m) => s + (m.revenue ?? 0), 0)) : null,
         runRate: kind === 'recurring' ? round(feed?.run_rate ?? lastFull?.earned ?? 0) : 0,
-        labels: { earned: feed?.labels?.earned ?? 'Earned', gross: hasGross ? feed?.labels?.gross ?? 'Gross' : null },
+        labels: {
+          earned: feed?.labels?.earned ?? 'Earned',
+          gross: hasGross ? feed?.labels?.gross ?? 'Gross' : null,
+          revenue: hasRevenue ? feed?.labels?.revenue ?? 'Revenue' : null,
+        },
         available: !src.feed || !!feed,
       };
     })
