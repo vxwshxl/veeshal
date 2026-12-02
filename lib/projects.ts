@@ -1,5 +1,6 @@
 import { sbAsset, sbFetch } from '@/lib/supabase';
 import { toolsFromStack, WORK, workKey, type StackGroup } from '@/lib/work';
+import { getEarnings } from '@/lib/earnings';
 
 /**
  * The two project lists, read from Supabase with hardcoded fallbacks, and the
@@ -32,6 +33,7 @@ export const PROJECTS_FALLBACK: ProjectRow[] = [
   { title: 'CrewSpace AI', cat: 'development', cat_label: 'A.I. Tool — Browser Extension', img: '/assets/projects/11.webp', desc: 'A <strong>browser extension</strong> that brings AI assistance straight into your workspace — summarise, draft and organise without ever leaving the tab you are working in.', role: 'Creator & Developer', stack: 'JS · Extension APIs · AI', year: '2025 — live', action: 'visit live site', url: 'https://crewspace-ai.vercel.app' },
   { title: 'Kokrajhar University', cat: 'development', cat_label: 'Education — Web & App', img: '/assets/projects/2.webp', desc: 'The digital front door for <strong>Kokrajhar University</strong> — a website and companion app giving students notices, resources and campus information in one organised, mobile-first place.', role: 'Web & App Developer', stack: 'React · PWA · Supabase', year: '2024 — live', action: 'visit live site', url: 'https://ku-app.in' },
   { title: 'Swrzee Enterprise', cat: 'development', cat_label: 'Enterprise — Web Development', img: '/assets/projects/3.webp', desc: 'A clean, credible <strong>business website</strong> for Swrzee Enterprise — product showcase, company story and contact flows designed to convert visitors into customers.', role: 'Designer & Developer', stack: 'PHP · CSS · JS', year: '2024 — live', action: 'visit live site', url: 'https://swrzee.in' },
+  { title: 'Guardian of the Greens — Documentary', cat: 'video', cat_label: 'Documentary — Video Editing', img: '/assets/projects/18.webp', desc: 'A <strong>wildlife documentary</strong> on <strong>Pobitora Wildlife Sanctuary</strong> in Assam, home to the highest density of one-horned rhinos on Earth. Told in chapters: a rhino hunted almost to extinction, the <strong>Assam Forest Protection Force</strong> on patrol around the clock, the range officer who runs it, and the people of the grasslands who live beside it. <strong>Edited and colour graded</strong> end to end for a client over a month, with captions throughout.', role: 'Editor & Colorist', stack: 'Final Cut Pro', year: '2026', action: 'watch the film', video: 'https://pub-fe9b85f97c6a4773bbf0ceb5f53c430b.r2.dev/Guardian%20of%20the%20Greens%20-%20Documentary.mp4' },
   { title: 'Treasures', cat: 'video', cat_label: 'Showreel — Video Editing', img: '/assets/treasures.webp', desc: 'A <strong>quiet cinematic short</strong> that runs on a single question — <em>how’s your little hobby going?</em> — cut for mood rather than pace, with a grade that lets the slow moments breathe. One of the two films opening the <strong>’26 showreel</strong>.', role: 'Editor & Colorist', stack: 'Final Cut Pro', year: '2026', action: 'watch the film', video: 'https://pub-fe9b85f97c6a4773bbf0ceb5f53c430b.r2.dev/treasures.mp4' },
   { title: 'Highest in the Room', cat: 'video', cat_label: 'Showreel — Video Editing', img: '/assets/hitr.webp', desc: 'A <strong>cinematic short cut to the track it is named for</strong> — pacing locked to the beat, <strong>edited and colour graded</strong> end to end so one tone carries from the first frame to the last. The second film opening the <strong>’26 showreel</strong>.', role: 'Editor & Colorist', stack: 'Final Cut Pro', year: '2026', action: 'watch the film', video: 'https://pub-fe9b85f97c6a4773bbf0ceb5f53c430b.r2.dev/HITR.mp4' },
   { title: 'Jery Brahma — That’s What You Face', cat: 'video', cat_label: 'Music Video — Video Editing', img: '/assets/projects/13.webp', desc: 'The <strong>official music video</strong> for Jery Brahma’s <em>That’s What You Face</em> (ft. Loyal B) — <strong>edited and colour graded</strong> end to end, cut to the rhythm of the track with a grade that holds one mood from the first frame to the last.', role: 'Editor & Colorist', stack: 'Final Cut Pro', year: '2026', action: 'watch the video', url: 'https://www.youtube.com/watch?v=AQIcq3OWTNs' },
@@ -55,6 +57,7 @@ export const FEATURED_FALLBACK: FeaturedRow[] = [
     { info: 'E-COMMERCE Tool', name: 'FlopShop', tag: 'Web Development/PWA', url: 'https://flopshop.okhrang.com', video: null, image: null, hover_src: 'assets/projects/12.webp' },
     { info: 'A.I. Tool', name: 'CrewSpace AI', tag: 'Extension', url: 'https://crewspace-ai.vercel.app', video: null, image: null, hover_src: 'assets/projects/11.webp' },
     { info: 'Education', name: 'Kokrajhar University', tag: 'Web & App Development', url: 'https://ku-app.in', video: null, image: null, hover_src: 'assets/projects/2.webp' },
+    { info: 'Documentary', name: 'Guardian of the Greens', tag: 'Video Editing', url: null, video: 'https://pub-fe9b85f97c6a4773bbf0ceb5f53c430b.r2.dev/Guardian%20of%20the%20Greens%20-%20Documentary.mp4', image: null, hover_src: 'assets/projects/18.webp' },
     { info: 'Music Video', name: 'Jery Brahma - That’s What You Face', tag: 'Video Editing', url: 'https://www.youtube.com/watch?v=AQIcq3OWTNs', video: null, image: null, hover_src: 'assets/projects/13.webp' },
     { info: 'Event', name: 'Design with A.I. - GDG Aftermovie', tag: 'Video Editing', url: null, video: 'https://pub-fe9b85f97c6a4773bbf0ceb5f53c430b.r2.dev/design-with-ai-aftermovie.mp4', image: null, hover_src: 'assets/projects/17.webp' },
     { info: 'Travel', name: 'Trip to Darjeeling', tag: 'Video Editing', url: 'https://www.youtube.com/watch?v=gNVz83QSoY4', video: null, image: null, hover_src: 'assets/projects/4.webp' },
@@ -155,9 +158,15 @@ export function workItem(
 
 /** Home: the featured list, each joined to its full write-up. */
 export async function featuredWork(): Promise<WorkItem[]> {
-  const [featured, projects] = await Promise.all([getFeatured(), getProjects()]);
+  const [featured, projects, board] = await Promise.all([getFeatured(), getProjects(), getEarnings()]);
   const byKey = new Map(projects.map((p) => [workKey(p), p]));
-  return featured.map((f, i) => workItem({ featured: f, project: byKey.get(workKey(f)) }, i));
+  // Paying projects first, in the earnings board's order; the rest keep theirs.
+  const rank = new Map(board.projects.filter((p) => p.total > 0).map((p, i) => [p.key, i]));
+  const ordered = featured
+    .map((f, i) => ({ f, i, r: rank.get(workKey(f)) ?? Infinity }))
+    .sort((a, b) => a.r - b.r || a.i - b.i)
+    .map((x) => x.f);
+  return ordered.map((f, i) => workItem({ featured: f, project: byKey.get(workKey(f)) }, i));
 }
 
 /** /projects: every entry. */

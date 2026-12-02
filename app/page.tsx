@@ -3,6 +3,11 @@ import '@/styles/css/v2.css';
 import '@/styles/css/work.css';
 import '@/styles/css/rework.css';
 import SiteHeader from './components/SiteHeader';
+import SiteFooter from './components/SiteFooter';
+import { PayingProjects } from './components/Earnings';
+import { getEarnings } from '@/lib/earnings';
+import { WORK } from '@/lib/work';
+import '@/styles/css/earnings.css';
 import { sbFetch, sbSetting, sbAsset } from '@/lib/supabase';
 import { ASSET_VERSION } from '@/lib/version';
 import Scripts from './Scripts';
@@ -99,7 +104,6 @@ export default async function Home() {
   const heroCfg = (await sbSetting<any>('hero', {})) || {};
   const heroT1 = heroCfg.title_1 ?? 'code';
   const heroT2 = heroCfg.title_2 ?? 'cinema';
-  const heroEyebrow = heroCfg.eyebrow ?? 'creative developer — video editor';
   const heroCopy =
     heroCfg.copy ??
     'Welcome to a visual journey that blends code & creativity, where every edit tells a story. Engineered with precision & crafted with passion.';
@@ -113,7 +117,8 @@ export default async function Home() {
     ];
   }
 
-  const featured = await featuredWork();
+  const [featured, board] = await Promise.all([featuredWork(), getEarnings()]);
+  const earnIcons = Object.fromEntries(board.projects.map((p) => [p.key, WORK[p.key] ? sbAsset(WORK[p.key].icon) : null]));
 
   let gallery = await sbFetch<Gallery>('gallery', 'select=*&visible=eq.true&order=sort');
   if (!gallery) {
@@ -162,7 +167,6 @@ export default async function Home() {
 
           <div className="hero-inner">
             <div className="hero-left">
-              <p className="hero-eyebrow mono">{heroEyebrow}</p>
 
               <h1 className="hero-title">
                 <span className="line"><span className="word">{heroT1}</span></span>
@@ -359,6 +363,11 @@ export default async function Home() {
           </div>
         </section>
 
+        {/* ===================== PAYING PROJECTS ===================== */}
+        <section id="paying" className="earn earn-home" aria-label="Paying projects">
+          <PayingProjects board={board} icons={earnIcons} moreHref="/projects#earnings" />
+        </section>
+
         {/* ===================== TECH STACK ===================== */}
         <TechStack />
 
@@ -484,34 +493,7 @@ export default async function Home() {
         </section>
 
         {/* ===================== FOOTER ===================== */}
-        <footer className="site-footer">
-          <div className="footer-top">
-            <a className="brand" href="/"><img src="/assets/vee-logo-white.svg" alt="vee logo" /></a>
-            <nav>
-              <ul>
-                <li><a href="#home">Home</a></li>
-                <li><a href="#intro">Intro</a></li>
-                <li><a href="/projects">Projects</a></li>
-                <li><a href="/timeline">Timeline</a></li>
-                <li><a href="/chaicode">ChaiCode</a></li>
-                <li><a href="/blogs">Blogs</a></li>
-                <li><a href="#contact">Contact</a></li>
-                <li><a href="#about">About</a></li>
-              </ul>
-            </nav>
-          </div>
-
-          <div className="footer-giant">
-            <span className="row"><span className="ghost">fall back<span className="amber">?</span></span></span>
-            <span className="row"><span>redesign<span className="amber">..!</span></span></span>
-          </div>
-
-          <div className="footer-bottom">
-            <span>© 2026 veeshal d. bodosa</span>
-            <span className="footer-sign">engineered with <em>precision</em>, crafted with <em>passion</em>.</span>
-            <span><a href={`mailto:${contactEmail}`}>{contactEmail}</a></span>
-          </div>
-        </footer>
+        <SiteFooter home email={contactEmail} />
       </div>
 
       <div id="toast-container"></div>

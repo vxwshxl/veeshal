@@ -277,3 +277,21 @@ html, body { overflow-x: clip; }
 
 /* Projects: one case follows the next without a screen of air between. */
 .case { padding: clamp(32px, 6vh, 72px) var(--gutter); }
+
+/* Footer menu on phones: the same equal tiles as the header menu. */
+@media (max-width: 640px) {
+  .site-footer nav ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+  }
+  .site-footer nav a {
+    display: flex;
+    justify-content: center;
+    padding: 12px;
+    border: 1px solid var(--line-dark);
+    border-radius: 14px;
+  }
+  .site-footer .footer-top nav { width: 100%; }
+}

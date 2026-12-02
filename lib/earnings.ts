@@ -69,6 +69,15 @@ export const SOURCES: Source[] = [
     feed: 'https://nbsskokrajhar.com/api/earnings',
   },
   {
+    // A video entry's key is its file link, the way workKey() writes it.
+    key: 'pub-fe9b85f97c6a4773bbf0ceb5f53c430b.r2.dev/guardian%20of%20the%20greens%20-%20documentary.mp4',
+    name: 'Guardian of the Greens',
+    line: 'Wildlife documentary, edited and graded for a client',
+    url: 'https://pub-fe9b85f97c6a4773bbf0ceb5f53c430b.r2.dev/Guardian%20of%20the%20Greens%20-%20Documentary.mp4',
+    kind: 'one_time',
+    manual: [{ month: '2026-11', earned: 1500, note: 'Edit and colour grade' }],
+  },
+  {
     key: 'okhrang.com',
     name: 'Okhrang',
     line: 'A.I. language platform, Pro subscriptions',

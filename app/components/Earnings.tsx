@@ -117,16 +117,52 @@ export default function Earnings({ board, icons }: { board: EarningsBoard; icons
         </div>
       </div>
 
-      <div className="earn-cards-head">
-        <h3>Paying projects</h3>
-        <span>{paying.length}</span>
+      <PayingProjects board={board} icons={icons} />
+    </section>
+  );
+}
+
+/**
+ * The paying projects as cards, most earned first. On /projects it sits under
+ * the chart; the home page shows it on its own with a link to the full board.
+ */
+export function PayingProjects({
+  board,
+  icons,
+  moreHref,
+}: {
+  board: EarningsBoard;
+  icons: Record<string, string | null>;
+  /** When set (home page): a summary line and a "view more" link on the right. */
+  moreHref?: string;
+}) {
+  const paying = board.projects.filter((p) => p.total > 0 || p.runRate > 0);
+  if (!paying.length) return null;
+  return (
+    <>
+      <div className={'earn-cards-head' + (moreHref ? ' is-home' : '')}>
+        <div>
+          <h3>Paying projects</h3>
+          {moreHref ? (
+            <p className="earn-cards-sub">
+              <b>{inr(board.monthlyRate)}</b>/mo recurring · {inr(board.total)} earned so far
+            </p>
+          ) : null}
+        </div>
+        {moreHref ? (
+          <a className="btn-pill earn-more" href={moreHref}>
+            view more <span className="arr">→</span>
+          </a>
+        ) : (
+          <span>{paying.length}</span>
+        )}
       </div>
       <div className="earn-cards">
         {paying.map((p, i) => (
           <Card key={p.key} p={p} icon={icons[p.key] ?? null} window={board.window} rank={i + 1} />
         ))}
       </div>
-    </section>
+    </>
   );
 }
 

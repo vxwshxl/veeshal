@@ -10,11 +10,12 @@ import Scripts from '../Scripts';
 import Loader from '../components/Loader';
 import Chrome from '../components/Chrome';
 import SiteHeader from '../components/SiteHeader';
+import SiteFooter from '../components/SiteFooter';
 import { ToolLogo } from '../components/TechStack';
 import { WorkDialog } from '../components/Work';
 import Earnings from '../components/Earnings';
 import { getEarnings, type ProjectEarnings } from '@/lib/earnings';
-import { WORK } from '@/lib/work';
+import { WORK, workKey } from '@/lib/work';
 import { sbAsset } from '@/lib/supabase';
 
 // Always render with fresh Supabase data, so an edit shows on the next load.
@@ -84,7 +85,7 @@ export default async function Projects() {
 
         <div className="cases">
           {projects.map((p, i) => (
-            <Case key={p.id} item={p} num={pad2(i + 1)} earns={p.host ? earningsByHost.get(p.host) : undefined} />
+            <Case key={p.id} item={p} num={pad2(i + 1)} earns={earningsByHost.get(workKey({ url: p.url, video: p.video }))} />
           ))}
         </div>
 
@@ -93,13 +94,7 @@ export default async function Projects() {
           <a href="/#contact" className="btn-pill">let&apos;s build it together <span className="arr">→</span></a>
         </section>
 
-        <footer className="site-footer">
-          <div className="footer-bottom" style={{ borderTop: 'none', paddingTop: 0 }}>
-            <span>© 2026 veeshal d. bodosa</span>
-            <span className="footer-sign">engineered with <em>precision</em>, crafted with <em>passion</em>.</span>
-            <span><a href="/">back to home →</a></span>
-          </div>
-        </footer>
+        <SiteFooter giant={false} end={<a href="/">back to home →</a>} />
       </div>
 
       {projects.map((p) => <WorkDialog key={p.id} item={p} />)}
