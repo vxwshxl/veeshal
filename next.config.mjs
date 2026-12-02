@@ -15,6 +15,13 @@ const nextConfig = {
       { source: '/chaicode/february', destination: '/chaicode/february/index.html' },
     ];
   },
+  // The earnings page moved to /trustmrr; old links and shared previews follow it.
+  async redirects() {
+    return [
+      { source: '/earnings', destination: '/trustmrr', permanent: true },
+      { source: '/earnings/og.png', destination: '/trustmrr/og.png', permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

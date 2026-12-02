@@ -33,7 +33,7 @@ export default function SiteFooter({
             <li><a href={section('intro')}>Intro</a></li>
             <li><a href={`${root}projects`}>Projects</a></li>
             <li><a href={`${root}timeline`}>Timeline</a></li>
-            <li><a href={`${root}earnings`}>Earnings</a></li>
+            <li><a href={`${root}trustmrr`}>TrustMRR</a></li>
             <li><a href={`${root}blogs`}>Blogs</a></li>
             <li><a href={section('contact')}>Contact</a></li>
             <li><a href={section('about')}>About</a></li>

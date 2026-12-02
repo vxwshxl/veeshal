@@ -4,7 +4,7 @@ import { revenueBySource } from '@/lib/earnings-scope';
 import { AMBER, CORAL, INK, MUTED, MUTED_DARK, PALETTE, PAPER, inr, monthLabel, ogFonts } from '@/lib/og';
 
 /**
- * The share banner for /earnings, from live figures: the headline and my
+ * The share banner for /trustmrr, from live figures: the headline and my
  * lifetime earnings on paper, and on the ink card where the revenue comes
  * from, one bar per source (the same colours as the page's revenue chart).
  *
@@ -31,7 +31,7 @@ export async function GET() {
         <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', width: 520 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: 22, color: MUTED }}>
             <div style={{ width: 40, height: 2, background: AMBER }} />
-            veeshal.me / earnings
+            veeshal.me / trustmrr
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', fontFamily: 'Clash', fontSize: 86, lineHeight: 0.95, letterSpacing: -3 }}>
             <div style={{ display: 'flex' }}>lifetime</div>

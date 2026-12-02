@@ -85,7 +85,7 @@ export default async function Timeline() {
             {items.map((ev, ti) => {
               const side = ti % 2 === 0 ? 'left' : 'right';
               const imgs = ev.images;
-              // The page is the record, not the money: rupee rows stay in the /earnings popups.
+              // The page is the record, not the money: rupee rows stay in the /trustmrr popups.
               const base = TIMELINE_EXTRAS[ev.title];
               const shown = base?.details?.filter((d) => !d.money);
               const extra = base && { ...base, details: shown?.length ? shown : undefined };

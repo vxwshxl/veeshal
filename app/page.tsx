@@ -320,7 +320,7 @@ export default async function Home() {
             </div>
             <div className="section-note paying-note">
               <p>live from each project&apos;s own books.</p>
-              <a href="/earnings" className="btn-pill">view more <span className="arr">→</span></a>
+              <a href="/trustmrr" className="btn-pill">view more <span className="arr">→</span></a>
             </div>
           </div>
           {/* Everything in one chart (switch to total revenue to see where it comes from), then the cards. */}

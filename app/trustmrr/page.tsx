@@ -46,7 +46,7 @@ function bannerVersion(board: Awaited<ReturnType<typeof getEarnings>>) {
 
 export async function generateMetadata(): Promise<Metadata> {
   const board = await getEarnings();
-  const banner = { url: `/earnings/og.png?v=${bannerVersion(board)}`, width: 1200, height: 630, alt: BANNER_ALT, type: 'image/png' };
+  const banner = { url: `/trustmrr/og.png?v=${bannerVersion(board)}`, width: 1200, height: 630, alt: BANNER_ALT, type: 'image/png' };
   return {
     ...metadata,
     openGraph: { ...metadata.openGraph, images: [banner] },
@@ -55,7 +55,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const metadata: Metadata = {
-  title: 'Lifetime earnings · Veeshal D. Bodosa',
+  title: 'TrustMRR · Veeshal D. Bodosa',
   description: DESCRIPTION,
   keywords: [
     'Veeshal D. Bodosa',
@@ -71,19 +71,19 @@ const metadata: Metadata = {
     'Kokrajhar',
     'Assam',
   ],
-  alternates: { canonical: 'https://veeshal.me/earnings' },
-  // The share banner is app/earnings/og.png/route.tsx, linked in generateMetadata.
+  alternates: { canonical: 'https://veeshal.me/trustmrr' },
+  // The share banner is app/trustmrr/og.png/route.tsx, linked in generateMetadata.
   openGraph: {
     type: 'website',
-    url: 'https://veeshal.me/earnings',
+    url: 'https://veeshal.me/trustmrr',
     siteName: 'Veeshal D. Bodosa',
     locale: 'en_IN',
-    title: 'Lifetime earnings in rupees, and where the revenue comes from',
+    title: 'TrustMRR: lifetime earnings in rupees, and where the revenue comes from',
     description: DESCRIPTION,
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Lifetime earnings in rupees, and where the revenue comes from',
+    title: 'TrustMRR: lifetime earnings in rupees, and where the revenue comes from',
     description: DESCRIPTION,
   },
 };
@@ -119,7 +119,7 @@ export default async function EarningsPage() {
       />
 
       <div className="page">
-        <SiteHeader base="/" active="earnings" />
+        <SiteHeader base="/" active="trustmrr" />
 
         <section className="garage-hero">
           <div className="hero-ghost" aria-hidden="true">the ledger — the ledger</div>
@@ -167,7 +167,7 @@ function earningsLd(board: Awaited<ReturnType<typeof getEarnings>>, sameAs: stri
   const prizes = HACKATHONS.reduce((s, h) => s + h.prize, 0);
   const prizeMine = board.projects.filter((p) => p.group === 'hackathon').reduce((s, p) => s + p.total, 0);
   const recurring = board.projects.filter((p) => p.kind === 'recurring' && p.runRate > 0);
-  const url = `${SITE}/earnings`;
+  const url = `${SITE}/trustmrr`;
   const faq = [
     {
       q: `How much has ${NAME} earned from his work?`,
@@ -194,7 +194,7 @@ function earningsLd(board: Awaited<ReturnType<typeof getEarnings>>, sameAs: stri
         '@type': 'WebPage',
         '@id': `${url}#page`,
         url,
-        name: 'Lifetime earnings · Veeshal D. Bodosa',
+        name: 'TrustMRR · Veeshal D. Bodosa',
         description: DESCRIPTION,
         inLanguage: 'en-IN',
         dateModified: board.updated,

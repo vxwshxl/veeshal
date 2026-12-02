@@ -134,7 +134,7 @@ export function TimelineDialog({ entry, onTimeline = false }: { entry: TimelineE
 /**
  * The popups for the timeline entries that earned something, and the map the
  * earnings board needs to open them: card key -> dialog id. `skip` leaves keys out:
- * the home page and /earnings keep the internship's project popup.
+ * the home page and /trustmrr keep the internship's project popup.
  */
 export function earnEventDialogs(entries: TimelineEntry[], skip: string[] = []) {
   const byTitle = new Map(entries.map((e) => [e.title, e]));

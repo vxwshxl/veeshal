@@ -3,7 +3,7 @@
  * client board can import it without the feed-reading server code.
  *   projects  client work and products
  *   timeline  the internship and the hackathon prizes
- *   lifetime  everything (/earnings, the home page)
+ *   lifetime  everything (/trustmrr, the home page)
  */
 export type Scope = 'projects' | 'timeline' | 'lifetime';
 

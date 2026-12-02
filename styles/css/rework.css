@@ -219,3 +219,28 @@ html, body { overflow-x: clip; }
     padding-right: 0;
   }
 }
+
+/* ---------- phones: everything sits on the centre line ----------
+   The social row is centred, a button on its own fills the width (pairs keep
+   the 50/50 rows above), and the footer centres its big line and its facts. */
+@media (max-width: 640px) {
+  .social-row { justify-content: center; }
+
+  .btn-pill,
+  .timeline-btn {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+  /* A note with a button under a heading spans the column, not 30 characters. */
+  .section-head .section-note.paying-note { max-width: none; width: 100%; align-items: stretch; }
+  .project-cta { padding-left: var(--gutter); padding-right: var(--gutter); }
+
+  .footer-giant { text-align: center; }
+  .footer-bottom {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    padding-right: 0;
+  }
+}

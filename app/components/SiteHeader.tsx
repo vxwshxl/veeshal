@@ -13,7 +13,7 @@ export default function SiteHeader({ active = '', base = '/' }: { active?: strin
     { href: section('intro'), label: 'Intro' },
     { href: `${root}projects`, label: 'Projects', key: 'projects' },
     { href: `${root}timeline`, label: 'Timeline', key: 'timeline' },
-    { href: `${root}earnings`, label: 'Earnings', key: 'earnings' },
+    { href: `${root}trustmrr`, label: 'TrustMRR', key: 'trustmrr' },
     { href: `${root}blogs`, label: 'Blogs', key: 'blogs' },
     { href: section('contact'), label: 'Contact' },
     { href: section('about'), label: 'About' },

@@ -1,7 +1,7 @@
 /**
  * The timeline's entries, read once for every page that shows them: the
  * /timeline page itself, and the popups the hackathon and internship cards
- * open on the earnings boards (home, /earnings, /timeline).
+ * open on the earnings boards (home, /trustmrr).
  */
 import { sbFetch } from '@/lib/supabase';
 import { IITGTIC_TITLE } from '@/lib/timeline';

@@ -10,7 +10,7 @@ import { inScope, type Scope } from '@/lib/earnings-scope';
  * card per source, most earned first. `scope` picks the board:
  *   projects  the last 12 months of client work and products (/projects)
  *   timeline  the internship and hackathon prizes, since the first (/timeline)
- *   lifetime  everything since the first rupee (/earnings, home), with a
+ *   lifetime  everything since the first rupee (/trustmrr, home), with a
  *             Yearly view beside All time: the same month last year to this
  *             one, the way GitHub shows a year of contributions. A source
  *             with nothing in those months (the 2024 Ideathon) only shows

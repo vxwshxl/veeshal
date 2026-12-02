@@ -29,7 +29,7 @@ export async function GET() {
 ## Pages
 
 - [Home](${SITE}/): introduction, showreel, lifetime earnings, selected work, gallery, tech stack, contact
-- [Lifetime earnings](${SITE}/earnings): everything earned, projects and hackathon prizes, with total revenue beside it
+- [TrustMRR: lifetime earnings](${SITE}/trustmrr): everything earned, projects and hackathon prizes, with total revenue beside it
 - [Projects](${SITE}/projects): every project in detail
 - [Earnings API](${SITE}/api/earnings): the same earnings as JSON
 - [Timeline](${SITE}/timeline): the IIT Guwahati TIC internship and five hackathon podiums
@@ -40,7 +40,7 @@ export async function GET() {
 
 - My earnings, all sources: ${inr(board.lifetime.earned)} (only my share of team prizes)
 - Total revenue the work brought in: ${inr(board.lifetime.revenue)} (whole prizes, client payments, FlopShop's sales)
-- Full board: ${SITE}/earnings
+- Full board: ${SITE}/trustmrr
 
 ## Project earnings
 
