@@ -29,11 +29,28 @@
   gap: 16px 24px;
 }
 .earn-kicker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   font-family: var(--font-label);
   font-size: 13px;
   font-weight: 500;
   color: var(--amber);
-  margin: 0 0 10px;
+  margin: 0 0 12px;
+}
+/* The signature: a small green dot that says these figures are live. */
+.earn-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted-dark);
+}
+.earn-live i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #6fd39a;
+  box-shadow: 0 0 0 3px rgba(111, 211, 154, 0.16);
 }
 .earn-total {
   font-family: var(--font-display);
@@ -44,18 +61,22 @@
   margin: 0;
   font-variant-numeric: tabular-nums;
 }
-.earn-total span {
-  font-family: var(--font-body);
-  font-weight: 500;
-  font-size: clamp(15px, 1.4vw, 18px);
-  letter-spacing: 0;
+.earn-total-label {
+  margin: 8px 0 0;
   color: var(--muted-dark);
+  font-size: clamp(15px, 1.4vw, 17px);
+  font-weight: 500;
 }
 .earn-sub {
-  margin: 12px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin: 16px 0 0;
   color: var(--muted-dark);
   font-size: 15px;
 }
+/* Each fact stays whole: a figure never parts from its unit. */
+.earn-sub > span { white-space: nowrap; }
 .earn-sub b { color: var(--amber); font-weight: 600; }
 
 .earn-pick select {
@@ -503,4 +524,12 @@
 /* A long chart on a phone: label the years and quarters only, so letters don't collide. */
 @media (max-width: 640px) {
   .earn-x.is-minor { visibility: hidden; }
+}
+
+/* Phones: every badge on its own row under the name, so a list of cards reads
+   the same way down the page instead of some badges right and some below. */
+@media (max-width: 640px) {
+  .earn-card-top { row-gap: 0; }
+  .earn-card-top::after { content: ''; flex-basis: 100%; order: 2; }
+  .earn-card-top .earn-badge { order: 3; margin: 12px 0 0; }
 }

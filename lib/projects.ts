@@ -136,7 +136,8 @@ export function workItem(
     id: `work-${index}-${slug}`,
     name: featured?.name ?? project!.title,
     chip: featured?.info ?? project!.cat_label.split('—')[0].trim(),
-    label: project?.cat_label ?? `${featured!.info} — ${featured!.tag}`,
+    // Shown as "Internship · Website · Portals": a middle dot, not a long dash.
+    label: (project?.cat_label ?? `${featured!.info} — ${featured!.tag}`).replace(/\s*—\s*/g, ' · '),
     tag,
     cat,
     url,

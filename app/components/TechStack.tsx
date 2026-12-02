@@ -164,7 +164,7 @@ export default function TechStack() {
             <span className="word amber">build with</span>
           </h2>
         </div>
-        <p className="section-note">open, proven tools I run in production every day — so what you get is yours to keep.</p>
+        <p className="section-note">open, proven tools I run in production every day, so what you get is yours to keep.</p>
       </div>
 
       {/* Drifting bands — decoration; the grid below carries the same names. */}

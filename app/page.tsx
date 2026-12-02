@@ -54,7 +54,7 @@ const REELS = [
     name: 'treasures',
     title: "showreel '26",
     poster: '/assets/treasures.webp',
-    alt: "Treasures — how's your little hobby going? — showreel thumbnail",
+    alt: "Treasures: how's your little hobby going? Showreel thumbnail",
     video: 'https://pub-fe9b85f97c6a4773bbf0ceb5f53c430b.r2.dev/treasures.mp4',
   },
   {
@@ -62,7 +62,7 @@ const REELS = [
     name: 'hitr',
     title: "showreel '26",
     poster: '/assets/hitr.webp',
-    alt: 'Highest in the Room — showreel thumbnail',
+    alt: 'Highest in the Room, showreel thumbnail',
     video: 'https://pub-fe9b85f97c6a4773bbf0ceb5f53c430b.r2.dev/HITR.mp4',
   },
 ];
@@ -222,7 +222,7 @@ export default async function Home() {
             <div className="hero-right">
               <div className="portrait-card">
                 <img src="/assets/vee-img.webp" alt="Veeshal D. Bodosa Portrait" />
-                <span className="portrait-badge">vee<span className="amber">.</span> — based in india</span>
+                <span className="portrait-badge">vee<span className="amber">.</span> · based in india</span>
               </div>
             </div>
           </div>
@@ -240,7 +240,7 @@ export default async function Home() {
                 <span className="word">story<span className="amber">.</span></span>
               </h2>
             </div>
-            <p className="section-note">hit play — sound on for the full ride.</p>
+            <p className="section-note">hit play, sound on for the full ride.</p>
           </div>
 
           <div className="reel-stagewrap">
@@ -319,9 +319,7 @@ export default async function Home() {
               </h2>
             </div>
             <div className="section-note paying-note">
-              <p>
-                <b>₹{Math.round(board.lifetime.earned).toLocaleString('en-IN')}</b> my earnings · ₹{Math.round(board.lifetime.revenue).toLocaleString('en-IN')} total revenue
-              </p>
+              <p>live from each project&apos;s own books.</p>
               <a href="/earnings" className="btn-pill">view more <span className="arr">→</span></a>
             </div>
           </div>
@@ -357,7 +355,7 @@ export default async function Home() {
                 <span className="word">featured</span> <span className="word amber">projects</span>
               </h2>
             </div>
-            <p className="section-note">tap a card for the full story — what it does &amp; what it’s built with.</p>
+            <p className="section-note">tap a card for the full story: what it does &amp; what it’s built with.</p>
           </div>
 
           <WorkGrid items={featured} />
@@ -376,7 +374,7 @@ export default async function Home() {
                 <span className="word">the</span> <span className="word amber">gallery</span>
               </h2>
             </div>
-            <p className="section-note">a wall of frames — shot, cut &amp; graded by me.</p>
+            <p className="section-note">a wall of frames: shot, cut &amp; graded by me.</p>
           </div>
 
           <div className="portfolio">
@@ -429,7 +427,7 @@ export default async function Home() {
             </div>
 
             <div className="contact-content">
-              <h3 className="gmailTxt">drop a line — <a href={`mailto:${contactEmail}`}>{contactEmail}</a></h3>
+              <h3 className="gmailTxt">drop a line: <a href={`mailto:${contactEmail}`}>{contactEmail}</a></h3>
 
               <form id="contactForm">
                 <div className="form-row">
@@ -489,7 +487,7 @@ export default async function Home() {
 
               <p className="about-quote">
                 When things <span className="accent">fall</span>,<br />
-                Don&apos;t quit —<br />
+                Don&apos;t quit,<br />
                 Instead <span className="highlight">redesign</span>..!
               </p>
             </div>

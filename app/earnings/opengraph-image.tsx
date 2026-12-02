@@ -48,7 +48,7 @@ export default async function Image() {
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', marginLeft: 'auto', width: 540, background: INK, borderRadius: 28, padding: 34, color: PAPER }}>
-          <div style={{ display: 'flex', fontSize: 20, color: AMBER }}>where the revenue comes from — live</div>
+          <div style={{ display: 'flex', fontSize: 20, color: AMBER }}>where the revenue comes from · live</div>
           <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-around', flex: 1, marginTop: 14 }}>
             {colored.map((r) => (
               <div key={r.key} style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>

@@ -29,7 +29,7 @@ const DESCRIPTION =
   'Everything Veeshal D. Bodosa has earned from his work since November 2024: client projects, products and hackathon prizes, counted as his own share, with the total revenue the work brought in beside it. Updated live.';
 
 export const metadata: Metadata = {
-  title: 'Lifetime earnings — Veeshal D. Bodosa',
+  title: 'Lifetime earnings · Veeshal D. Bodosa',
   description: DESCRIPTION,
   keywords: [
     'Veeshal D. Bodosa',
@@ -52,12 +52,12 @@ export const metadata: Metadata = {
     url: 'https://veeshal.me/earnings',
     siteName: 'Veeshal D. Bodosa',
     locale: 'en_IN',
-    title: 'Lifetime earnings, in rupees — and where the revenue comes from',
+    title: 'Lifetime earnings in rupees, and where the revenue comes from',
     description: DESCRIPTION,
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Lifetime earnings, in rupees — and where the revenue comes from',
+    title: 'Lifetime earnings in rupees, and where the revenue comes from',
     description: DESCRIPTION,
   },
 };
@@ -103,7 +103,7 @@ export default async function EarningsPage() {
               What my work has earned: client projects, products and hackathon prizes. <b>My earnings</b> count only my share; <b>total revenue</b> is everything the work brought in, from a team&apos;s whole prize to FlopShop&apos;s sales.
             </p>
             <span className="garage-count mono">
-              <span className="amber">{inr(board.lifetime.earned)}</span> mine — {inr(board.lifetime.revenue)} total — {inr(prizeTotal)} in prizes
+              <span className="amber">{inr(board.lifetime.earned)}</span> mine · {inr(board.lifetime.revenue)} total · {inr(prizeTotal)} in prizes
             </span>
           </div>
         </section>
@@ -164,7 +164,7 @@ function earningsLd(board: Awaited<ReturnType<typeof getEarnings>>, sameAs: stri
         '@type': 'WebPage',
         '@id': `${url}#page`,
         url,
-        name: 'Lifetime earnings — Veeshal D. Bodosa',
+        name: 'Lifetime earnings · Veeshal D. Bodosa',
         description: DESCRIPTION,
         inLanguage: 'en-IN',
         dateModified: board.updated,

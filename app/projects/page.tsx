@@ -26,7 +26,7 @@ const DESCRIPTION =
   'Every project by Veeshal D. Bodosa, a full-stack developer and video editor from Kokrajhar, Assam: web platforms, apps, films and design work, with what each one earns, updated live.';
 
 export const metadata: Metadata = {
-  title: 'Projects & earnings — Veeshal D. Bodosa',
+  title: 'Projects & earnings · Veeshal D. Bodosa',
   description: DESCRIPTION,
   keywords: [
     'Veeshal D. Bodosa',
@@ -48,12 +48,12 @@ export const metadata: Metadata = {
     url: 'https://veeshal.me/projects',
     siteName: 'Veeshal D. Bodosa',
     locale: 'en_IN',
-    title: 'All projects, in detail — and what they earn',
+    title: 'All projects in detail, and what they earn',
     description: DESCRIPTION,
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'All projects, in detail — and what they earn',
+    title: 'All projects in detail, and what they earn',
     description: DESCRIPTION,
   },
 };
@@ -73,7 +73,7 @@ export default async function Projects() {
         '@type': 'CollectionPage',
         '@id': 'https://veeshal.me/projects#page',
         url: 'https://veeshal.me/projects',
-        name: 'Projects & earnings — Veeshal D. Bodosa',
+        name: 'Projects & earnings · Veeshal D. Bodosa',
         description: DESCRIPTION,
         about: { '@id': 'https://veeshal.me/#person' },
         mainEntity: {
@@ -111,12 +111,12 @@ export default async function Projects() {
           </h1>
           <div className="garage-sub">
             <p>
-              Every build and every cut — web platforms, apps, travel films, event recaps
+              Every build and every cut: web platforms, apps, travel films, event recaps
               and design work. Each entry below is the full story: what it is, what I did,
               and what it shipped with.
             </p>
             <span className="garage-count mono">
-              <span className="amber">{pad2(counts.all)}</span> entries — &apos;24 to &apos;26
+              <span className="amber">{pad2(counts.all)}</span> entries · &apos;24 to &apos;26
             </span>
           </div>
         </section>

@@ -68,7 +68,7 @@ export default function Loader() {
 
       <div className="loader-meta">
         <span className="loader-brand">vee<span className="amber">.</span></span>
-        <span className="loader-tag">code &amp; cinema — &apos;26</span>
+        <span className="loader-tag">code &amp; cinema · &apos;26</span>
       </div>
 
       <div className="loader-line"><i></i></div>

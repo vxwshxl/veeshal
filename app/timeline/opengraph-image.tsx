@@ -62,7 +62,7 @@ export default async function Image() {
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', marginLeft: 'auto', width: 560, background: INK, borderRadius: 28, padding: '30px 32px', color: PAPER }}>
-          <div style={{ display: 'flex', fontSize: 20, color: AMBER }}>internship &amp; hackathons — my share</div>
+          <div style={{ display: 'flex', fontSize: 20, color: AMBER }}>internship &amp; hackathons · my share</div>
           <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', flex: 1, marginTop: 14 }}>
             {rows.map((r, i) => (
               <div

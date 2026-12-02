@@ -27,7 +27,7 @@ const DESCRIPTION =
   'The timeline of Veeshal D. Bodosa, a full-stack developer from Kokrajhar, Assam: a software development internship at IIT Guwahati Technology Incubation Centre and five hackathon podiums across Assam and Meghalaya, with the prize money and his share of each.';
 
 export const metadata: Metadata = {
-  title: 'Timeline: internship & hackathons — Veeshal D. Bodosa',
+  title: 'Timeline: internship & hackathons · Veeshal D. Bodosa',
   description: DESCRIPTION,
   keywords: [
     'Veeshal D. Bodosa',
@@ -212,7 +212,7 @@ function timelineLd(items: TimelineEntry[], sameAs: string[], stipend: number) {
         '@type': 'CollectionPage',
         '@id': `${url}#page`,
         url,
-        name: 'Timeline: internship & hackathons — Veeshal D. Bodosa',
+        name: 'Timeline: internship & hackathons · Veeshal D. Bodosa',
         description: DESCRIPTION,
         inLanguage: 'en-IN',
         about: { '@id': `${SITE}/#person` },

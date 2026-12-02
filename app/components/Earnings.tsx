@@ -39,6 +39,8 @@ function monthsBetween(from: string, to: string): string[] {
   return out;
 }
 
+const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+
 const earning = (p: ProjectEarnings) => p.total > 0 || p.runRate > 0;
 
 /** What a source brought in that month: the business's sales, a whole prize, or what I was paid. */
@@ -142,29 +144,34 @@ export default function Earnings({
     <section className={'earn' + (className ? ` ${className}` : '')} id="earnings" aria-label="Earnings">
       <div className="earn-panel">
         <div className="earn-head">
-          {scope === 'projects' ? (
-            <div>
-              <p className="earn-kicker">earnings — live</p>
-              <h2 className="earn-total">
-                {inr(inChart)} <span>{byRevenue ? 'revenue in 12 months' : 'in 12 months'}</span>
-              </h2>
-              <p className="earn-sub">
-                {rate > 0 ? <><b>{inr(rate)}</b>/mo recurring · </> : null}
-                {inr(mine)} all time
-              </p>
-            </div>
-          ) : (
-            <div>
-              <p className="earn-kicker">{scope === 'timeline' ? 'internship & hackathons — live' : 'lifetime earnings — live'}</p>
-              <h2 className="earn-total">
-                {inr(mine)} <span>my earnings since {monthName(since, 'long')}</span>
-              </h2>
-              <p className="earn-sub">
-                <b>{inr(revenue)}</b> total revenue
-                {rate > 0 ? <> · <b>{inr(rate)}</b>/mo recurring</> : null}
-              </p>
-            </div>
-          )}
+          {/* The figure on its own line, what it is under it, then the smaller facts. */}
+          <div className="earn-summary">
+            <p className="earn-kicker">
+              {scope === 'projects' ? 'Project earnings' : scope === 'timeline' ? 'Internship & hackathons' : 'Lifetime earnings'}
+              <span className="earn-live"><i aria-hidden /> live</span>
+            </p>
+            <h2 className="earn-total">{inr(scope === 'projects' ? inChart : mine)}</h2>
+            <p className="earn-total-label">
+              {scope === 'projects'
+                ? byRevenue
+                  ? 'revenue in the last 12 months'
+                  : 'earned in the last 12 months'
+                : `my earnings since ${monthName(since, 'long')}`}
+            </p>
+            <p className="earn-sub">
+              {scope === 'projects' ? (
+                <>
+                  {rate > 0 ? <span><b>{inr(rate)}</b>/mo recurring</span> : null}
+                  <span><b>{inr(mine)}</b> earned all time</span>
+                </>
+              ) : (
+                <>
+                  <span><b>{inr(revenue)}</b> total revenue</span>
+                  {rate > 0 ? <span><b>{inr(rate)}</b>/mo recurring</span> : null}
+                </>
+              )}
+            </p>
+          </div>
           <div className="earn-controls">
           {hasRevenue ? (
             <div className="earn-view" role="group" aria-label="Show">
@@ -175,7 +182,7 @@ export default function Earnings({
           <label className="earn-pick">
             <span className="sr-only">Project</span>
             <select value={pick} onChange={(e) => setPick(e.target.value)}>
-              <option value="all">{scope === 'projects' ? `${paying.length} projects` : `All ${paying.length}`}</option>
+              <option value="all">{scope === 'projects' ? `All ${paying.length} projects` : `All ${paying.length} sources`}</option>
               {paying.map((p) => (
                 <option key={p.key} value={p.key}>
                   {p.name}
@@ -285,7 +292,7 @@ export default function Earnings({
 
         <div className="earn-legend">
           {byRevenue ? (
-            <span className="earn-legend-note">{inr(revTotal)} revenue · {inr(mine)} of it mine</span>
+            <span className="earn-legend-note">{inr(mine)} of the {inr(revTotal)} is mine</span>
           ) : (
             <>
               {has.rec ? <span><i className="earn-key-rec" /> Recurring</span> : null}
@@ -443,7 +450,7 @@ function Card({ p, icon, window, rank, dialog }: { p: ProjectEarnings; icon: str
         {icon ? <img className="earn-icon" src={icon} alt="" loading="lazy" /> : null}
         <h4>{p.name}</h4>
         <span className={'earn-badge' + (p.kind === 'one_time' ? ' is-once' : '')}>
-          {p.kind === 'recurring' ? <>{inr(p.runRate)}/mo</> : <>{inr(p.total)} {p.badge ?? 'one-time'}</>}
+          {p.kind === 'recurring' ? <>{inr(p.runRate)}/mo</> : cap(p.badge ?? 'one-time')}
         </span>
       </div>
       <p className="earn-line">{p.line}</p>

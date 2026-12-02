@@ -62,7 +62,7 @@ export default async function Image() {
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', marginLeft: 'auto', width: 500, background: INK, borderRadius: 28, padding: 32, color: PAPER }}>
-          <div style={{ display: 'flex', fontSize: 20, color: AMBER }}>earnings — live</div>
+          <div style={{ display: 'flex', fontSize: 20, color: AMBER }}>earnings · live</div>
           <div style={{ display: 'flex', alignItems: 'baseline', gap: 12, marginTop: 10 }}>
             <span style={{ fontFamily: 'Clash', fontSize: 64, letterSpacing: -2 }}>{inr(board.total12)}</span>
             <span style={{ fontSize: 22, color: '#a39f92' }}>in 12 months</span>

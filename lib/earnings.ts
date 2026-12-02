@@ -61,7 +61,7 @@ export const SOURCES: Source[] = [
   {
     key: 'iitgtic.itsjeu.com',
     name: 'IIT Guwahati TIC',
-    line: 'Internship, Jul – Oct 2026: the admin console, APIs and database',
+    line: 'Internship, July to October 2026: the admin console, APIs and database',
     url: 'https://iitgtic.itsjeu.com',
     kind: 'one_time',
     badge: 'stipend',
