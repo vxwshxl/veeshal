@@ -17,21 +17,44 @@ import Earnings from '../components/Earnings';
 import { getEarnings, type ProjectEarnings } from '@/lib/earnings';
 import { WORK, workKey } from '@/lib/work';
 import { sbAsset } from '@/lib/supabase';
+import { personLd, projectLd, socialLinks } from '@/lib/seo';
 
 // Always render with fresh Supabase data, so an edit shows on the next load.
 export const dynamic = 'force-dynamic';
 
+const DESCRIPTION =
+  'Every project by Veeshal D. Bodosa, a full-stack developer and video editor from Kokrajhar, Assam: web platforms, apps, films and design work, with what each one earns, updated live.';
+
 export const metadata: Metadata = {
-  title: 'Projects — Veeshal D. Bodosa',
-  description:
-    'All projects by Veeshal D. Bodosa — web development, video editing and design work, each one in detail.',
+  title: 'Projects & earnings — Veeshal D. Bodosa',
+  description: DESCRIPTION,
+  keywords: [
+    'Veeshal D. Bodosa',
+    'portfolio',
+    'full-stack developer',
+    'video editor',
+    'Next.js',
+    'Supabase',
+    'Kokrajhar',
+    'Assam',
+    'Northeast India',
+    'web development',
+    'documentary editing',
+    'earnings',
+  ],
   alternates: { canonical: 'https://veeshal.me/projects' },
   openGraph: {
     type: 'website',
     url: 'https://veeshal.me/projects',
-    title: 'Projects — Veeshal D. Bodosa',
-    description: 'Every build and every cut — the full garage of projects, in detail.',
-    images: ['https://veeshal.me/assets/vee-og.webp'],
+    siteName: 'Veeshal D. Bodosa',
+    locale: 'en_IN',
+    title: 'All projects, in detail — and what they earn',
+    description: DESCRIPTION,
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'All projects, in detail — and what they earn',
+    description: DESCRIPTION,
   },
 };
 
@@ -41,6 +64,26 @@ export default async function Projects() {
   const [projects, board] = await Promise.all([allWork(), getEarnings()]);
   const icons = Object.fromEntries(board.projects.map((p) => [p.key, WORK[p.key] ? sbAsset(WORK[p.key].icon) : null]));
   const earningsByHost = new Map(board.projects.map((p) => [p.key, p]));
+  const sameAs = await socialLinks();
+  const ld = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      personLd(sameAs),
+      {
+        '@type': 'CollectionPage',
+        '@id': 'https://veeshal.me/projects#page',
+        url: 'https://veeshal.me/projects',
+        name: 'Projects & earnings — Veeshal D. Bodosa',
+        description: DESCRIPTION,
+        about: { '@id': 'https://veeshal.me/#person' },
+        mainEntity: {
+          '@type': 'ItemList',
+          numberOfItems: projects.length,
+          itemListElement: projects.map((p, i) => ({ '@type': 'ListItem', position: i + 1, item: projectLd(p) })),
+        },
+      },
+    ],
+  };
 
   const counts: Record<string, number> = { all: projects.length, development: 0, video: 0, design: 0 };
   for (const p of projects) counts[p.cat]++;
@@ -50,6 +93,11 @@ export default async function Projects() {
       <script dangerouslySetInnerHTML={{ __html: "document.body.classList.add('is-loading');" }} />
       <Loader />
       <Chrome />
+      <script
+        type="application/ld+json"
+        // Structured data for search and answer engines: who made these, and every project.
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, '\\u003c') }}
+      />
 
       <div className="page">
         <SiteHeader active="projects" base="/" />
