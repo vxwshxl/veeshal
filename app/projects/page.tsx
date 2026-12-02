@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import '@/styles/css/v2.css';
 import '@/styles/css/projectsPage.css';
 import '@/styles/css/work.css';
+import '@/styles/css/earnings.css';
 import { allWork, type WorkItem } from '@/lib/projects';
 import { ASSET_VERSION } from '@/lib/version';
 import Scripts from '../Scripts';
@@ -10,6 +11,10 @@ import Chrome from '../components/Chrome';
 import SiteHeader from '../components/SiteHeader';
 import { ToolLogo } from '../components/TechStack';
 import { WorkDialog } from '../components/Work';
+import Earnings from '../components/Earnings';
+import { getEarnings, type ProjectEarnings } from '@/lib/earnings';
+import { WORK } from '@/lib/work';
+import { sbAsset } from '@/lib/supabase';
 
 // Always render with fresh Supabase data, so an edit shows on the next load.
 export const dynamic = 'force-dynamic';
@@ -31,7 +36,9 @@ export const metadata: Metadata = {
 const pad2 = (n: number) => String(n).padStart(2, '0');
 
 export default async function Projects() {
-  const projects = await allWork();
+  const [projects, board] = await Promise.all([allWork(), getEarnings()]);
+  const icons = Object.fromEntries(board.projects.map((p) => [p.key, WORK[p.key] ? sbAsset(WORK[p.key].icon) : null]));
+  const earningsByHost = new Map(board.projects.map((p) => [p.key, p]));
 
   const counts: Record<string, number> = { all: projects.length, development: 0, video: 0, design: 0 };
   for (const p of projects) counts[p.cat]++;
@@ -64,6 +71,8 @@ export default async function Projects() {
           </div>
         </section>
 
+        <Earnings board={board} icons={icons} />
+
         <div className="filter-bar">
           <span className="lbl">filter /</span>
           <button className="filter-btn active" data-filter="all">all <span className="n">{counts.all}</span></button>
@@ -74,7 +83,7 @@ export default async function Projects() {
 
         <div className="cases">
           {projects.map((p, i) => (
-            <Case key={p.id} item={p} num={pad2(i + 1)} />
+            <Case key={p.id} item={p} num={pad2(i + 1)} earns={p.host ? earningsByHost.get(p.host) : undefined} />
           ))}
         </div>
 
@@ -102,7 +111,7 @@ export default async function Projects() {
 /** Up to this many logos in a case's toolkit row; the popup lists them all. */
 const TOOLKIT_MAX = 6;
 
-function Case({ item, num }: { item: WorkItem; num: string }) {
+function Case({ item, num, earns }: { item: WorkItem; num: string; earns?: ProjectEarnings }) {
   const tools = [...new Map(item.stack.flatMap((g) => g.tools).map((t) => [t.name, t])).values()];
   const more = tools.length - TOOLKIT_MAX;
   const play = item.video ? { 'data-work-play': '' } : {};
@@ -122,6 +131,16 @@ function Case({ item, num }: { item: WorkItem; num: string }) {
           {item.role ? <div><dt>role</dt><dd dangerouslySetInnerHTML={{ __html: item.role }} /></div> : null}
           {item.platforms.length ? <div><dt>ships as</dt><dd>{item.platforms.join(' · ')}</dd></div> : null}
           {item.year ? <div><dt>year</dt><dd dangerouslySetInnerHTML={{ __html: item.year }} /></div> : null}
+          {earns && earns.total > 0 ? (
+            <div>
+              <dt>earns</dt>
+              <dd>
+                {earns.kind === 'recurring'
+                  ? `₹${Math.round(earns.runRate).toLocaleString('en-IN')}/mo`
+                  : `₹${Math.round(earns.total).toLocaleString('en-IN')} one-time`}
+              </dd>
+            </div>
+          ) : null}
         </dl>
         {tools.length ? (
           <ul className="case-tools" aria-label="Toolkit">

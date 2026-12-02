@@ -24,8 +24,11 @@ import {
   siRazorpay,
   siReact,
   siReactquery,
+  siResend,
+  siSass,
   siShadcnui,
   siSupabase,
+  siSvelte,
   siTailwindcss,
   siTurborepo,
   siTypescript,
@@ -95,6 +98,10 @@ const T = {
   hostinger: { name: 'Hostinger', icon: siHostinger, note: 'VPS' },
   nginx: { name: 'NGINX', icon: siNginx },
   pm2: { name: 'PM2', icon: siPm2 },
+  svelte: { name: 'SvelteKit', icon: siSvelte, note: 'Svelte 5' },
+  sass: { name: 'Sass', icon: siSass },
+  turnstile: { name: 'Turnstile', icon: siCloudflare, note: 'Bot defence' },
+  resend: { name: 'Resend', icon: siResend, note: 'Email' },
 } satisfies Record<string, Tool>;
 
 const VPS: Tool[] = [T.hostinger, T.nginx, T.pm2];
@@ -202,6 +209,23 @@ export const WORK: Record<string, WorkDetail> = {
       { title: 'App', tools: [T.next, T.react, T.ts, T.tailwind, T.zod, T.pwa] },
       { title: 'Backend', tools: [T.supabase, T.postgres] },
       { title: 'Hosting', tools: VPS },
+    ],
+  },
+  'iitgtic.itsjeu.com': {
+    banner: 'assets/work/iitgtic-banner.webp',
+    icon: 'assets/work/iitgtic.webp',
+    platforms: ['Website', 'Founder console', 'Admin console'],
+    features: [
+      'The centre’s public site, every page edited from the console',
+      'Jobs board for TIC and its startups, with applications and resumes',
+      'Eight-step incubation application that saves as you go',
+      'Six-step review chain with scores and screening calls',
+      'Email, storage and page impressions in the admin console',
+    ],
+    stack: [
+      { title: 'Web app', tools: [T.svelte, T.ts, T.sass, T.gsap] },
+      { title: 'Backend', tools: [T.supabaseCloud, T.postgres, T.turnstile, T.resend] },
+      { title: 'Hosting', tools: [T.vercel] },
     ],
   },
   'crewspace-ai.vercel.app': {

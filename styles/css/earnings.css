@@ -1,0 +1,287 @@
+/* ============================================================
+   EARNINGS BOARD (/projects): an ink panel with the year in bars,
+   then a card per paying project. Recurring income is solid amber,
+   one-off payments are hatched.
+   ============================================================ */
+
+.earn {
+  padding: clamp(40px, 6vw, 88px) var(--gutter) clamp(24px, 4vw, 48px);
+}
+
+.earn .sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+.earn-panel {
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: var(--radius);
+  padding: clamp(20px, 3vw, 36px);
+  box-shadow: 0 30px 60px -36px rgba(17, 17, 16, 0.55);
+}
+
+.earn-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px 24px;
+}
+.earn-kicker {
+  font-family: var(--font-label);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin: 0 0 10px;
+}
+.earn-total {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(34px, 5.2vw, 60px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.earn-total span {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: clamp(15px, 1.4vw, 18px);
+  letter-spacing: 0;
+  color: var(--muted-dark);
+}
+.earn-sub {
+  margin: 12px 0 0;
+  color: var(--muted-dark);
+  font-size: 15px;
+}
+.earn-sub b { color: var(--amber); font-weight: 600; }
+
+.earn-pick select {
+  appearance: none;
+  background: var(--ink-3) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23a39f92' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center;
+  color: var(--paper);
+  border: 1px solid var(--line-dark);
+  border-radius: 12px;
+  padding: 10px 36px 10px 14px;
+  font: 500 14px var(--font-body);
+  cursor: pointer;
+}
+.earn-pick select:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+
+/* --- the chart --- */
+.earn-chart {
+  position: relative;
+  height: clamp(200px, 26vw, 280px);
+  margin-top: clamp(20px, 3vw, 32px);
+  padding-left: 52px;
+}
+.earn-grid-lines {
+  position: absolute;
+  inset: 0 0 24px 52px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.earn-grid-lines span {
+  position: relative;
+  border-top: 1px dashed rgba(248, 247, 243, 0.1);
+}
+.earn-grid-lines span::before {
+  content: attr(data-v);
+  position: absolute;
+  right: calc(100% + 10px);
+  top: -8px;
+  font: 500 11px var(--font-body);
+  color: var(--muted-dark);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.earn-bars {
+  position: absolute;
+  inset: 0 0 0 52px;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(4px, 1vw, 14px);
+}
+.earn-col {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-bottom: 24px;
+  outline: none;
+}
+.earn-stack {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-radius: 6px 6px 2px 2px;
+  overflow: hidden;
+  transition: filter 0.2s;
+}
+.earn-rec { background: var(--amber); min-height: 3px; }
+.earn-once {
+  min-height: 3px;
+  background: repeating-linear-gradient(135deg, rgba(249, 182, 70, 0.9) 0 3px, rgba(249, 182, 70, 0.25) 3px 7px);
+}
+.earn-col:hover .earn-stack,
+.earn-col:focus-visible .earn-stack { filter: brightness(1.12); }
+.earn-x {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font: 500 11px var(--font-body);
+  color: var(--muted-dark);
+}
+
+.earn-tip {
+  position: absolute;
+  bottom: calc(100% - 12px);
+  left: 50%;
+  z-index: 3;
+  min-width: 190px;
+  transform: translate(-50%, 6px);
+  opacity: 0;
+  pointer-events: none;
+  background: var(--ink-3);
+  border: 1px solid var(--line-dark);
+  border-radius: 12px;
+  padding: 10px 12px;
+  box-shadow: 0 16px 32px -16px rgba(0, 0, 0, 0.7);
+  transition: opacity 0.12s, transform 0.12s;
+}
+.earn-col:first-child .earn-tip, .earn-col:nth-child(2) .earn-tip { left: 0; transform: translate(0, 6px); }
+.earn-col:last-child .earn-tip, .earn-col:nth-last-child(2) .earn-tip { left: auto; right: 0; transform: translate(0, 6px); }
+.earn-col:hover .earn-tip,
+.earn-col:focus-visible .earn-tip { opacity: 1; transform: translate(-50%, 0); }
+.earn-col:first-child:hover .earn-tip, .earn-col:nth-child(2):hover .earn-tip,
+.earn-col:last-child:hover .earn-tip, .earn-col:nth-last-child(2):hover .earn-tip,
+.earn-col:first-child:focus-visible .earn-tip, .earn-col:nth-child(2):focus-visible .earn-tip,
+.earn-col:last-child:focus-visible .earn-tip, .earn-col:nth-last-child(2):focus-visible .earn-tip { transform: translate(0, 0); }
+.earn-tip-h { margin: 0 0 6px; font-size: 12px; color: var(--muted-dark); }
+.earn-tip-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 2px 0 0;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.earn-tip-row b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.earn-tip-sum { border-top: 1px solid var(--line-dark); padding-top: 6px; margin-top: 6px; }
+.earn-tip-sum b { color: var(--amber); }
+
+.earn-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--muted-dark);
+}
+.earn-legend span { display: inline-flex; align-items: center; gap: 8px; }
+.earn-legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+.earn-key-rec { background: var(--amber); }
+.earn-key-once { background: repeating-linear-gradient(135deg, rgba(249, 182, 70, 0.95) 0 2px, rgba(249, 182, 70, 0.25) 2px 4px); }
+.earn-toggle { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; }
+.earn-toggle input { accent-color: var(--amber); width: 15px; height: 15px; cursor: pointer; }
+
+/* --- the cards --- */
+.earn-cards-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: clamp(28px, 4vw, 44px) 0 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.earn-cards-head h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 20px;
+}
+.earn-cards-head span { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.earn-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 16px;
+}
+.earn-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 20px;
+  padding: 20px 20px 0;
+  text-decoration: none;
+  overflow: hidden;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.earn-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 22px 40px -26px rgba(17, 17, 16, 0.6);
+}
+.earn-card:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+.earn-card-top { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.earn-rank { font: 500 12px var(--font-body); color: var(--muted-dark); font-variant-numeric: tabular-nums; }
+.earn-icon {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  border-radius: 8px;
+  background: #fff;
+  padding: 3px;
+  flex-shrink: 0;
+}
+.earn-card h4 {
+  margin: 0;
+  min-width: 0;
+  flex: 1;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 19px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.earn-badge {
+  flex-shrink: 0;
+  background: var(--amber);
+  color: var(--ink);
+  font: 600 13px var(--font-body);
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+}
+.earn-badge.is-once {
+  background: transparent;
+  color: var(--amber);
+  box-shadow: inset 0 0 0 1.5px var(--amber);
+}
+.earn-line { margin: 0; color: var(--muted-dark); font-size: 14px; }
+.earn-figs { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0; }
+.earn-figs div { min-width: 0; }
+.earn-figs dt { font-size: 12px; color: var(--muted-dark); }
+.earn-figs dd { margin: 2px 0 0; font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.earn-figs div:first-child dd { color: var(--amber); }
+.earn-off { color: var(--coral) !important; font-size: 14px !important; }
+.earn-spark { display: block; width: calc(100% + 40px); height: 64px; margin: 4px -20px 0; }
+.earn-spark-fill { fill: rgba(249, 182, 70, 0.16); }
+.earn-spark-line { fill: none; stroke: var(--amber); stroke-width: 2; vector-effect: non-scaling-stroke; }
+
+@media (max-width: 640px) {
+  .earn-chart { padding-left: 40px; }
+  .earn-grid-lines, .earn-bars { left: 40px; }
+  .earn-x { font-size: 10px; }
+  .earn-tip { min-width: 160px; }
+}
