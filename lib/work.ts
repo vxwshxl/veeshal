@@ -188,7 +188,7 @@ export const WORK: Record<string, WorkDetail> = {
       { title: 'Hosting', tools: VPS },
     ],
   },
-  'flopshop.vercel.app': {
+  'flopshop.okhrang.com': {
     banner: 'assets/projects/12.webp',
     icon: 'assets/work/flopshop.webp',
     platforms: ['Installable PWA', 'Admin console', 'Delivery view'],
@@ -200,7 +200,8 @@ export const WORK: Record<string, WorkDetail> = {
     ],
     stack: [
       { title: 'App', tools: [T.next, T.react, T.ts, T.tailwind, T.zod, T.pwa] },
-      { title: 'Backend & hosting', tools: [T.supabaseCloud, T.postgres, T.vercel] },
+      { title: 'Backend', tools: [T.supabase, T.postgres] },
+      { title: 'Hosting', tools: VPS },
     ],
   },
   'crewspace-ai.vercel.app': {
