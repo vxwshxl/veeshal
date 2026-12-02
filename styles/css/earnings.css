@@ -359,3 +359,148 @@
 .earn-cards-head.is-sub { margin-top: 0; }
 .earn-cards-head .earn-cards-sub { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
 .earn-cards-head .earn-cards-sub b { color: var(--ink); font-weight: 600; }
+
+/* Tooltips at the ends of a long chart open inwards (a third from each edge). */
+.earn-col.is-early .earn-tip { left: 0; transform: translate(0, 6px); }
+.earn-col.is-late .earn-tip { left: auto; right: 0; transform: translate(0, 6px); }
+.earn-col.is-early:is(:hover, :focus-visible) .earn-tip,
+.earn-col.is-late:is(:hover, :focus-visible) .earn-tip { transform: translate(0, 0); }
+
+/* --- the view switch: my earnings / total revenue, next to the project pick --- */
+.earn-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.earn-view {
+  display: inline-flex;
+  padding: 3px;
+  gap: 2px;
+  border-radius: 12px;
+  background: var(--ink-3);
+  border: 1px solid var(--line-dark);
+}
+.earn-view button {
+  appearance: none;
+  border: 0;
+  border-radius: 9px;
+  padding: 8px 14px;
+  background: transparent;
+  color: var(--muted-dark);
+  font: 500 14px var(--font-body);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s, color 0.15s;
+}
+.earn-view button:hover { color: var(--paper); }
+.earn-view button[aria-pressed='true'] { background: var(--amber); color: var(--ink); }
+.earn-view button:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+@media (max-width: 640px) {
+  .earn-controls { width: 100%; }
+  .earn-view { width: 100%; }
+  .earn-view button { flex: 1 1 0; }
+}
+
+/* --- revenue view: bars split by source, then the split as one bar and a list --- */
+.earn-seg { min-height: 3px; }
+.earn-seg + .earn-seg { box-shadow: 0 -1px 0 rgba(17, 17, 16, 0.55); }
+.earn-dot { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 8px; vertical-align: 1px; }
+.earn-tip-mine { color: var(--muted-dark); }
+.earn-tip-mine b { color: var(--paper); }
+
+.earn-share { margin-top: 20px; }
+.earn-share-bar {
+  display: flex;
+  height: 10px;
+  border-radius: 6px;
+  overflow: hidden;
+  gap: 2px;
+}
+.earn-share-bar span { min-width: 3px; }
+.earn-share-list {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 32px;
+  font-size: 14px;
+}
+.earn-share-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line-dark);
+  font-variant-numeric: tabular-nums;
+}
+.earn-share-list i { flex: none; width: 10px; height: 10px; border-radius: 3px; }
+.earn-share-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted-dark); }
+.earn-share-list b { font-weight: 600; color: var(--paper); }
+.earn-share-pct { width: 40px; text-align: right; color: var(--muted-dark); font-size: 13px; }
+.earn-legend-note { color: var(--muted-dark); }
+@media (max-width: 900px) { .earn-share-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; } }
+@media (max-width: 560px) { .earn-share-list { grid-template-columns: minmax(0, 1fr); } }
+
+/* --- timeline entries as popups (hackathon and internship cards) --- */
+.tl-dialog .wd-bar-icon svg { width: 18px; height: 18px; }
+.tl-gallery {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  background: var(--ink);
+  scrollbar-width: thin;
+}
+.tl-gallery img {
+  flex: 0 0 100%;
+  height: min(60dvh, 560px) !important;
+  max-height: none !important;
+  width: 100% !important;
+  object-fit: contain;
+  scroll-snap-align: center;
+}
+.tl-gallery.is-many img { flex-basis: 86%; }
+.tl-gallery:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+.tl-meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.tl-meta .wd-meta-wide { grid-column: 1 / -1; }
+.tl-main { display: block; }
+.tl-sub { display: block; margin-top: 2px; font-weight: 500; font-size: 13px; color: var(--muted); }
+.tl-meta .wd-platforms { margin-top: 2px; }
+.tl-link { color: var(--amber-deep); text-decoration: none; }
+.tl-link:hover { text-decoration: underline; }
+.tl-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.tl-actions .btn-pill { flex: 1 1 0; min-width: fit-content; justify-content: center; }
+.tl-actions .btn-pill.is-dark { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+@media (max-width: 520px) {
+  .tl-meta { grid-template-columns: minmax(0, 1fr); }
+}
+.tl-gallery-wrap { position: relative; }
+.tl-gallery-nav {
+  position: absolute;
+  right: 22px;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(17, 17, 16, 0.78);
+  color: var(--paper);
+  backdrop-filter: blur(6px);
+}
+.tl-gallery-nav button {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+.tl-gallery-nav button:hover { background: var(--amber); color: var(--ink); }
+.tl-gallery-nav button:focus-visible { outline: 2px solid var(--amber); }
+.tl-gallery-count { min-width: 44px; text-align: center; font: 500 13px var(--font-body); font-variant-numeric: tabular-nums; }
+/* A long chart on a phone: label the years and quarters only, so letters don't collide. */
+@media (max-width: 640px) {
+  .earn-x.is-minor { visibility: hidden; }
+}

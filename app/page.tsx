@@ -4,7 +4,9 @@ import '@/styles/css/work.css';
 import '@/styles/css/rework.css';
 import SiteHeader from './components/SiteHeader';
 import SiteFooter from './components/SiteFooter';
-import { PayingProjects } from './components/Earnings';
+import Earnings from './components/Earnings';
+import { TimelineDialog, earnEventDialogs } from './components/TimelineDialog';
+import { timelineEntries } from '@/lib/timeline-data';
 import { getEarnings } from '@/lib/earnings';
 import { WORK, workKey } from '@/lib/work';
 import '@/styles/css/earnings.css';
@@ -117,9 +119,12 @@ export default async function Home() {
     ];
   }
 
-  const [featured, board] = await Promise.all([featuredWork(), getEarnings()]);
-  // Each paying card opens its project's popup (rendered with the featured work).
-  const earnDialogs = Object.fromEntries(featured.map((it) => [workKey({ url: it.url, video: it.video }), it.id]));
+  const [featured, board, entries] = await Promise.all([featuredWork(), getEarnings(), timelineEntries()]);
+  // Each paying card opens its project's popup (rendered with the featured work);
+  // a hackathon card opens its timeline entry.
+  const workDialogs = Object.fromEntries(featured.map((it) => [workKey({ url: it.url, video: it.video }), it.id]));
+  const pop = earnEventDialogs(entries, Object.keys(workDialogs));
+  const earnDialogs = { ...pop.dialogs, ...workDialogs };
   const earnIcons = Object.fromEntries(board.projects.map((p) => [p.key, WORK[p.key] ? sbAsset(WORK[p.key].icon) : null]));
 
   let gallery = await sbFetch<Gallery>('gallery', 'select=*&visible=eq.true&order=sort');
@@ -320,9 +325,9 @@ export default async function Home() {
               <a href="/earnings" className="btn-pill">view more <span className="arr">→</span></a>
             </div>
           </div>
-          <div className="earn earn-home">
-            <PayingProjects board={board} icons={earnIcons} cardsOnly dialogs={earnDialogs} scope="lifetime" />
-          </div>
+          {/* Everything in one chart (switch to total revenue to see where it comes from), then the cards. */}
+          <Earnings board={board} icons={earnIcons} dialogs={earnDialogs} scope="lifetime" className="earn-home" />
+          {pop.entries.map((e) => <TimelineDialog key={e.title} entry={e} />)}
         </section>
 
         {/* marquee band */}

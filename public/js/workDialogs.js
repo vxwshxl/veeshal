@@ -33,8 +33,30 @@
             return;
         }
 
+        /* Timeline popups: step the photo strip one photo at a time. */
+        const step = e.target.closest('[data-tl-step]');
+        if (step) {
+            const strip = step.closest('.tl-gallery-wrap').querySelector('.tl-gallery');
+            const img = strip.querySelector('img');
+            strip.scrollBy({ left: Number(step.dataset.tlStep) * (img ? img.offsetWidth + 8 : strip.clientWidth), behavior: 'smooth' });
+            return;
+        }
+
         const closer = e.target.closest('[data-work-close]');
         if (closer) closer.closest('dialog').close();
+    });
+
+    /* Keep the "2 / 3" count in step with the strip, however it was scrolled. */
+    document.querySelectorAll('.tl-gallery-wrap').forEach((wrap) => {
+        const strip = wrap.querySelector('.tl-gallery');
+        const count = wrap.querySelector('.tl-gallery-count');
+        if (!count) return;
+        const imgs = strip.querySelectorAll('img');
+        strip.addEventListener('scroll', () => {
+            const w = imgs[0] ? imgs[0].offsetWidth + 8 : strip.clientWidth;
+            const i = Math.min(imgs.length - 1, Math.round(strip.scrollLeft / w));
+            count.textContent = (i + 1) + ' / ' + imgs.length;
+        }, { passive: true });
     });
 
     dialogs.forEach((dialog) => {

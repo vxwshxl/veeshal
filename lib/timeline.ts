@@ -64,3 +64,18 @@ export const TIMELINE_EXTRAS: Record<string, TimelineExtra> = {
     },
   },
 };
+
+/** Anchor ids for the entries the earnings cards point at (/timeline#<slug>). */
+export const IITGTIC_SLUG = 'iitg-tic';
+export const EVENT_SLUG: Record<string, string> = {
+  [IITGTIC_TITLE]: IITGTIC_SLUG,
+  ...Object.fromEntries(HACKATHONS.map((h) => [h.title, h.slug])),
+};
+
+/** Earnings card key -> the timeline entry whose popup it opens. */
+export const EARN_EVENT: Record<string, string> = {
+  'iitgtic.itsjeu.com': IITGTIC_TITLE,
+  ...Object.fromEntries(HACKATHONS.map((h) => [`hackathon/${h.slug}`, h.title])),
+};
+
+export const eventDialogId = (title: string) => `tl-${EVENT_SLUG[title] ?? title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;

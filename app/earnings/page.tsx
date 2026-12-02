@@ -17,6 +17,8 @@ import SiteHeader from '../components/SiteHeader';
 import SiteFooter from '../components/SiteFooter';
 import { WorkDialog } from '../components/Work';
 import Earnings from '../components/Earnings';
+import { TimelineDialog, earnEventDialogs } from '../components/TimelineDialog';
+import { timelineEntries } from '@/lib/timeline-data';
 
 // Live figures from every project's feed (each cached for ten minutes).
 export const dynamic = 'force-dynamic';
@@ -43,12 +45,15 @@ export const metadata: Metadata = {
 const inr = (n: number) => '₹' + Math.round(n).toLocaleString('en-IN');
 
 export default async function EarningsPage() {
-  const [board, work] = await Promise.all([getEarnings(), allWork()]);
+  const [board, work, entries] = await Promise.all([getEarnings(), allWork(), timelineEntries()]);
   const icons = Object.fromEntries(board.projects.map((p) => [p.key, WORK[p.key] ? sbAsset(WORK[p.key].icon) : null]));
   // Cards for projects open the same details popups as on /projects.
   const paidKeys = new Set(board.projects.filter((p) => p.group === 'project').map((p) => p.key));
   const items = work.filter((it) => paidKeys.has(workKey({ url: it.url, video: it.video })));
-  const dialogs = Object.fromEntries(items.map((it) => [workKey({ url: it.url, video: it.video }), it.id]));
+  const workDialogs = Object.fromEntries(items.map((it) => [workKey({ url: it.url, video: it.video }), it.id]));
+  // Hackathon cards open their timeline entry; projects keep their project popup.
+  const pop = earnEventDialogs(entries, Object.keys(workDialogs));
+  const dialogs = { ...pop.dialogs, ...workDialogs };
   const prizeTotal = HACKATHONS.reduce((s, h) => s + h.prize, 0);
 
   return (
@@ -58,7 +63,7 @@ export default async function EarningsPage() {
       <Chrome />
 
       <div className="page">
-        <SiteHeader base="/" />
+        <SiteHeader base="/" active="earnings" />
 
         <section className="garage-hero">
           <div className="hero-ghost" aria-hidden="true">the ledger — the ledger</div>
@@ -88,6 +93,7 @@ export default async function EarningsPage() {
       </div>
 
       {items.map((p) => <WorkDialog key={p.id} item={p} />)}
+      {pop.entries.map((e) => <TimelineDialog key={e.title} entry={e} />)}
 
       <Scripts src={['/js/loader.js', '/js/projectsPage.js', '/js/workDialogs.js']} version={ASSET_VERSION} />
     </>
