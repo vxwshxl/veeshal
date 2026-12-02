@@ -67,7 +67,14 @@ export const SOURCES: Source[] = [
     kind: 'recurring',
     feed: 'https://nbsskokrajhar.com/api/earnings',
   },
-  // Okhrang (Razorpay subscriptions) joins here once okhrang.com serves /api/earnings.
+  {
+    key: 'okhrang.com',
+    name: 'Okhrang',
+    line: 'A.I. language platform, Pro subscriptions',
+    url: 'https://okhrang.com',
+    kind: 'recurring',
+    feed: 'https://okhrang.com/api/earnings',
+  },
 ];
 
 export type ProjectEarnings = {

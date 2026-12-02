@@ -131,7 +131,9 @@ export default function Earnings({ board, icons }: { board: EarningsBoard; icons
 }
 
 function Card({ p, icon, window, rank }: { p: ProjectEarnings; icon: string | null; window: string[]; rank: number }) {
-  const series = window.map((m) => p.months.find((x) => x.month === m)?.earned ?? 0);
+  const [at, setAt] = useState<number | null>(null);
+  const rows = window.map((m) => p.months.find((x) => x.month === m) ?? { month: m, earned: 0 });
+  const series = rows.map((r) => r.earned);
   const max = Math.max(1, ...series);
   const W = 300;
   const H = 64;
@@ -167,10 +169,53 @@ function Card({ p, icon, window, rank }: { p: ProjectEarnings; icon: string | nu
           </div>
         ) : null}
       </dl>
-      <svg className="earn-spark" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden>
-        <path d={`${line} L${W},${H} L0,${H} Z`} className="earn-spark-fill" />
-        <path d={line} className="earn-spark-line" />
-      </svg>
+      {/* Hover (or touch) the graph: the nearest month's figures, at once. */}
+      <div
+        className="earn-spark-wrap"
+        onPointerMove={(e) => {
+          const r = e.currentTarget.getBoundingClientRect();
+          const i = Math.round(((e.clientX - r.left) / r.width) * (series.length - 1));
+          setAt(Math.min(series.length - 1, Math.max(0, i)));
+        }}
+        onPointerLeave={() => setAt(null)}
+      >
+        <svg className="earn-spark" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden>
+          <path d={`${line} L${W},${H} L0,${H} Z`} className="earn-spark-fill" />
+          <path d={line} className="earn-spark-line" />
+        </svg>
+        {at !== null ? (
+          <>
+            <span className="earn-spark-guide" style={{ left: `${(at / (series.length - 1)) * 100}%` }} />
+            <span className="earn-spark-dot" style={{ left: `${(at / (series.length - 1)) * 100}%`, top: `${(pts[at][1] / H) * 100}%` }} />
+            <div
+              className={'earn-spark-tip' + (at > series.length / 2 ? ' is-left' : '')}
+              style={{ left: `${(at / (series.length - 1)) * 100}%` }}
+              role="tooltip"
+            >
+              <p className="earn-tip-h">{monthName(rows[at].month, 'long')}</p>
+              <p className="earn-tip-row">
+                <span>{p.labels.earned}</span>
+                <b>{inr(rows[at].earned)}</b>
+              </p>
+              {p.labels.gross && rows[at].gross != null ? (
+                <p className="earn-tip-row">
+                  <span>{p.labels.gross}</span>
+                  <b>{inr(rows[at].gross ?? 0)}</b>
+                </p>
+              ) : null}
+              {at > 0 && series[at - 1] > 0 && rows[at].earned > 0 ? (
+                <p className="earn-tip-row earn-tip-sum">
+                  <span>vs {monthName(rows[at - 1].month)}</span>
+                  <b className={rows[at].earned >= series[at - 1] ? 'is-up' : 'is-down'}>
+                    {rows[at].earned >= series[at - 1] ? '+' : '−'}
+                    {Math.abs(Math.round(((rows[at].earned - series[at - 1]) / series[at - 1]) * 100))}%
+                  </b>
+                </p>
+              ) : null}
+            </div>
+          </>
+        ) : null}
+      </div>
     </a>
   );
 }
