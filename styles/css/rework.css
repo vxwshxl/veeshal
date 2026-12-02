@@ -207,3 +207,15 @@ html, body { overflow-x: clip; }
 /* Projects: one case follows the next without a screen of air between. */
 .case { padding: clamp(32px, 6vh, 72px) var(--gutter); }
 
+
+/* Footer line: once the three items no longer fit one row, each takes its own
+   line, centred (measured against the footer's width, so it holds on every page). */
+.site-footer { container-type: inline-size; }
+@container (max-width: 700px) {
+  .footer-bottom {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    padding-right: 0;
+  }
+}
