@@ -55,6 +55,8 @@ type Source = {
   /** Card wording for a one-off, e.g. 'stipend' (default 'one-time'), and its figure's label. */
   badge?: string;
   earnedLabel?: string;
+  /** The label for the whole, when mine is a share of it. */
+  revenueLabel?: string;
 };
 
 export const SOURCES: Source[] = [
@@ -65,8 +67,10 @@ export const SOURCES: Source[] = [
     url: 'https://iitgtic.itsjeu.com',
     kind: 'one_time',
     badge: 'stipend',
-    earnedLabel: 'Stipend',
-    manual: [{ month: '2026-12', earned: 80000, note: 'Internship stipend, paid after handover' }],
+    earnedLabel: 'My stipend',
+    revenueLabel: 'Paid to the team (2)',
+    // ₹1,60,000 for the work, split between the two interns.
+    manual: [{ month: '2026-12', earned: 80000, revenue: 160000, note: 'Internship stipend, paid after handover' }],
   },
   {
     key: 'flopshop.okhrang.com',
@@ -216,7 +220,7 @@ export async function getEarnings(): Promise<EarningsBoard> {
             : {
                 earned: feed?.labels?.earned ?? src.earnedLabel ?? 'Earned',
                 gross: hasGross ? feed?.labels?.gross ?? 'Gross' : null,
-                revenue: hasRevenue ? feed?.labels?.revenue ?? 'Revenue' : null,
+                revenue: hasRevenue ? feed?.labels?.revenue ?? src.revenueLabel ?? 'Revenue' : null,
               },
         available: !src.feed || !!feed,
         group: src.group ?? 'project',

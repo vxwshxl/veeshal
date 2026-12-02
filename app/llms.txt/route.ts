@@ -50,7 +50,7 @@ ${paying.map((p) => `- ${p.name}: ${p.kind === 'recurring' ? `${inr(p.runRate)}/
 
 ## Internship
 
-- Software Development Intern at IIT Guwahati Technology Incubation Centre (IITG-TIC), 13 July to October 2026, a two-intern team. Built the TIC admin console, its backend APIs and the Supabase database (SvelteKit, TypeScript, Supabase, PostgreSQL). Stipend: ₹80,000. Details: ${SITE}/timeline#iitg-tic
+- Software Development Intern at IIT Guwahati Technology Incubation Centre (IITG-TIC), 13 July to October 2026, a two-intern team. Built the TIC admin console, its backend APIs and the Supabase database (SvelteKit, TypeScript, Supabase, PostgreSQL). Stipend: ₹80,000, my half of the ₹1,60,000 paid to the two-intern team. Details: ${SITE}/timeline#iitg-tic
 
 ## Hackathon prizes
 

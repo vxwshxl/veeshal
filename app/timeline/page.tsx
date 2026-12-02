@@ -274,7 +274,7 @@ function timelineLd(items: TimelineEntry[], sameAs: string[], stipend: number) {
           ...(intern
             ? [{
                 q: `Where did ${NAME} intern?`,
-                a: `At IIT Guwahati Technology Incubation Centre (IITG-TIC), as a Software Development Intern from 13 July to October 2026, in a two-intern team. He built the TIC admin console, its backend APIs and the Supabase database. The stipend was ${inr(stipend)}.`,
+                a: `At IIT Guwahati Technology Incubation Centre (IITG-TIC), as a Software Development Intern from 13 July to October 2026, in a two-intern team. He built the TIC admin console, its backend APIs and the Supabase database. The stipend was ${inr(stipend)}, his half of the ₹1,60,000 paid to the team.`,
               }]
             : []),
         ].map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),

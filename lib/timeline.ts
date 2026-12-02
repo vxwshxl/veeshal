@@ -47,7 +47,7 @@ export const TIMELINE_EXTRAS: Record<string, TimelineExtra> = {
     details: [
       { label: 'Role', value: 'Software Development Intern', sub: 'Admin console, backend and database' },
       { label: 'Duration', value: '3 months', sub: '13 July to October 2026' },
-      { label: 'Stipend', value: '₹80,000', sub: 'per intern' },
+      { label: 'Stipend', value: '₹80,000', sub: 'my share of ₹1,60,000 for the team' },
       { label: 'Team', value: 'With [Jeu Machahary](http://itsjeu.com/)', sub: 'Two-intern team' },
       { label: 'What we built', wide: true, chips: ['Public website', 'Founder console', 'Incubation review + screening calls', 'Job board', 'Admin console'] },
       { label: 'My part', wide: true, value: 'The TIC admin console, its backend APIs and the Supabase database' },

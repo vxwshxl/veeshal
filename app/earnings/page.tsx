@@ -76,6 +76,10 @@ export default async function EarningsPage() {
   const dialogs = { ...pop.dialogs, ...workDialogs };
   const prizeTotal = HACKATHONS.reduce((s, h) => s + h.prize, 0);
   const ld = earningsLd(board, sameAs);
+  // The figures themselves sit in the panel below; the intro only says what it covers.
+  const sourceCount = board.projects.filter((p) => p.total > 0 || p.runRate > 0).length;
+  const LONG_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const sinceLabel = board.lifetime.since ? `${LONG_MONTHS[Number(board.lifetime.since.slice(5)) - 1]} ${board.lifetime.since.slice(0, 4)}` : 'the start';
 
   return (
     <>
@@ -95,7 +99,7 @@ export default async function EarningsPage() {
           <div className="hero-ghost" aria-hidden="true">the ledger — the ledger</div>
           <h1 className="garage-title">
             <span className="line"><span className="word">lifetime</span></span>
-            <span className="line"><span className="word amp" style={{ color: 'var(--amber)', fontStyle: 'italic' }}>earnings,</span></span>
+            <span className="line"><span className="word amp" style={{ color: 'var(--amber)' }}>earnings,</span></span>
             <span className="line"><span className="word">in rupees.</span></span>
           </h1>
           <div className="garage-sub">
@@ -103,7 +107,7 @@ export default async function EarningsPage() {
               What my work has earned: client projects, products and hackathon prizes. <b>My earnings</b> count only my share; <b>total revenue</b> is everything the work brought in, from a team&apos;s whole prize to FlopShop&apos;s sales.
             </p>
             <span className="garage-count mono">
-              <span className="amber">{inr(board.lifetime.earned)}</span> mine · {inr(board.lifetime.revenue)} total · {inr(prizeTotal)} in prizes
+              <span className="amber">{sourceCount}</span> sources · since {sinceLabel}
             </span>
           </div>
         </section>

@@ -25,7 +25,7 @@ export default async function Image() {
 
   const rows = [
     ...(intern
-      ? [{ key: 'iitg', name: 'IIT Guwahati TIC', tag: 'Internship', when: 'Jul – Oct 2026', amount: inr(intern.total), of: 'stipend', tagColor: AMBER }]
+      ? [{ key: 'iitg', name: 'IIT Guwahati TIC', tag: 'Internship', when: 'Jul to Oct 2026', amount: inr(intern.total), of: intern.totalRevenue ? `of ${inr(intern.totalRevenue)}` : 'stipend', tagColor: AMBER }]
       : []),
     ...HACKATHONS.map((h) => ({
       key: h.slug,

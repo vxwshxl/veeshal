@@ -39,7 +39,17 @@ function monthsBetween(from: string, to: string): string[] {
   return out;
 }
 
-const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+/** The next round step above n: 1, 2, 2.5, 5 or 10 times a power of ten. */
+function niceCeil(n: number) {
+  const pow = 10 ** Math.floor(Math.log10(n));
+  return ([1, 2, 2.5, 5, 10].find((m) => m * pow >= n) ?? 10) * pow;
+}
+
+/** A one-off's badge says when it was paid; the amount is already in the card. */
+const paidOn = (p: ProjectEarnings) => {
+  const last = [...p.months].reverse().find((m) => m.earned > 0)?.month;
+  return last ? `Paid ${SHORT[Number(last.slice(5)) - 1]} ${last.slice(0, 4)}` : 'One-time';
+};
 
 const earning = (p: ProjectEarnings) => p.total > 0 || p.runRate > 0;
 
@@ -128,7 +138,8 @@ export default function Earnings({
   const revTotal = sources.reduce((s, x) => s + x.total, 0);
   const byRevenue = view === 'revenue';
   const totals = byRevenue ? revColumns.map((c) => c.total) : columns.map((c) => c.total);
-  const peak = Math.max(1, ...totals);
+  // The axis tops out at a round figure (₹90k, not ₹83k), so the gridlines read.
+  const peak = niceCeil(Math.max(1, ...totals));
   const inChart = totals.reduce((s, v) => s + v, 0);
   const rate = shown.reduce((s, p) => s + p.runRate, 0);
   const mine = shown.reduce((s, p) => s + p.total, 0);
@@ -291,9 +302,7 @@ export default function Earnings({
         ) : null}
 
         <div className="earn-legend">
-          {byRevenue ? (
-            <span className="earn-legend-note">{inr(mine)} of the {inr(revTotal)} is mine</span>
-          ) : (
+          {byRevenue ? null : (
             <>
               {has.rec ? <span><i className="earn-key-rec" /> Recurring</span> : null}
               {has.once ? <span><i className="earn-key-once" /> One-time</span> : null}
@@ -435,7 +444,13 @@ function PrizeCard({ p, rank, dialog }: { p: ProjectEarnings; rank: number; dial
 
 function Card({ p, icon, window, rank, dialog }: { p: ProjectEarnings; icon: string | null; window: string[]; rank: number; dialog?: string }) {
   const [at, setAt] = useState<number | null>(null);
-  const rows = window.map((m) => p.months.find((x) => x.month === m) ?? { month: m, earned: 0 });
+  // A one-off is a single spike: its figure says it all, so only recurring income
+  // gets a line, and the line starts at its first payment rather than the board's.
+  const first = p.months.find((m) => m.earned > 0)?.month;
+  const span = first ? window.filter((m) => m >= first) : window;
+  const months = span.length >= 2 ? span : window.slice(-2);
+  const rows = months.map((m) => p.months.find((x) => x.month === m) ?? { month: m, earned: 0 });
+  const spark = p.kind === 'recurring' && rows.some((r) => r.earned > 0);
   const series = rows.map((r) => r.earned);
   const max = Math.max(1, ...series);
   const W = 300;
@@ -444,13 +459,13 @@ function Card({ p, icon, window, rank, dialog }: { p: ProjectEarnings; icon: str
   const line = pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
 
   return (
-    <CardShell url={p.url} dialog={dialog} name={p.name}>
+    <CardShell url={p.url} dialog={dialog} name={p.name} className={spark ? '' : 'is-flat'}>
       <div className="earn-card-top">
         <span className="earn-rank">{String(rank).padStart(2, '0')}</span>
         {icon ? <img className="earn-icon" src={icon} alt="" loading="lazy" /> : null}
         <h4>{p.name}</h4>
         <span className={'earn-badge' + (p.kind === 'one_time' ? ' is-once' : '')}>
-          {p.kind === 'recurring' ? <>{inr(p.runRate)}/mo</> : cap(p.badge ?? 'one-time')}
+          {p.kind === 'recurring' ? <>{inr(p.runRate)}/mo</> : paidOn(p)}
         </span>
       </div>
       <p className="earn-line">{p.line}</p>
@@ -479,6 +494,7 @@ function Card({ p, icon, window, rank, dialog }: { p: ProjectEarnings; icon: str
         ) : null}
       </dl>
       {/* Hover (or touch) the graph: the nearest month's figures, at once. */}
+      {spark ? (
       <div
         className="earn-spark-wrap"
         onPointerMove={(e) => {
@@ -531,6 +547,7 @@ function Card({ p, icon, window, rank, dialog }: { p: ProjectEarnings; icon: str
           </>
         ) : null}
       </div>
+      ) : null}
     </CardShell>
   );
 }
