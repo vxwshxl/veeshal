@@ -75,7 +75,7 @@ export default function Earnings({
 }) {
   const [pick, setPick] = useState<string>('all');
   // What the bars count: my earnings, or the whole revenue split by where it came from.
-  const [view, setView] = useState<'earned' | 'revenue'>('earned');
+  const [view, setView] = useState<'earned' | 'revenue'>('revenue');
   // Like "show investments": hide one-off payments to see the monthly trend at its own scale.
   const [withOnce, setWithOnce] = useState(true);
   const paying = board.projects.filter((p) => inScope(scope, p) && earning(p));

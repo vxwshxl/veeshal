@@ -32,7 +32,7 @@ export async function GET() {
 - [Lifetime earnings](${SITE}/earnings): everything earned, projects and hackathon prizes, with total revenue beside it
 - [Projects and earnings](${SITE}/projects): every project in detail, with what each one earns, updated live
 - [Earnings API](${SITE}/api/earnings): the same earnings as JSON
-- [Timeline](${SITE}/timeline): milestones and achievements
+- [Timeline](${SITE}/timeline): the IIT Guwahati TIC internship and five hackathon podiums, with prize money
 - [Blogs](${SITE}/blogs): writing on JavaScript and web development
 - [ChaiCode](${SITE}/chaicode): notes from the ChaiCode cohort
 
@@ -47,6 +47,10 @@ export async function GET() {
 - Earned from projects so far: ${inr(board.total)}; in the last 12 months: ${inr(board.total12)}
 - Recurring: ${inr(board.monthlyRate)} a month
 ${paying.map((p) => `- ${p.name}: ${p.kind === 'recurring' ? `${inr(p.runRate)}/month recurring, ${inr(p.total)} so far` : `${inr(p.total)} one-time`}. ${p.line}.`).join('\n')}
+
+## Internship
+
+- Software Development Intern at IIT Guwahati Technology Incubation Centre (IITG-TIC), 13 July to October 2026, a two-intern team. Built the TIC admin console, its backend APIs and the Supabase database (SvelteKit, TypeScript, Supabase, PostgreSQL). Stipend: ₹80,000. Details: ${SITE}/timeline#iitg-tic
 
 ## Hackathon prizes
 

@@ -1,6 +1,7 @@
 import { ImageResponse } from 'next/og';
 import { getEarnings } from '@/lib/earnings';
 import { allWork } from '@/lib/projects';
+import { AMBER, INK, MUTED, PAPER, inr, ogFonts } from '@/lib/og';
 
 /**
  * The share banner for /projects, drawn from live data: the page's headline
@@ -13,31 +14,9 @@ export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 export const revalidate = 3600;
 
-const PAPER = '#f8f7f3';
-const INK = '#111110';
-const AMBER = '#F9B646';
-const MUTED = '#6f6c62';
-
-/** Fontshare serves a TTF for each family; the renderer cannot read woff2. */
-async function font(family: string, weight: number): Promise<ArrayBuffer | null> {
-  try {
-    const css = await (await fetch(`https://api.fontshare.com/v2/css?f[]=${family}@${weight}`, { next: { revalidate: 86400 } })).text();
-    const url = css.match(/url\('([^']+\.ttf)'\)/)?.[1];
-    if (!url) return null;
-    return await (await fetch(url.startsWith('//') ? `https:${url}` : url, { next: { revalidate: 86400 } })).arrayBuffer();
-  } catch {
-    return null;
-  }
-}
-
-const inr = (n: number) => '₹' + Math.round(n).toLocaleString('en-IN');
 
 export default async function Image() {
-  const [board, work, display, body] = await Promise.all([getEarnings(), allWork(), font('clash-display', 600), font('general-sans', 500)]);
-  const fonts = [
-    ...(display ? [{ name: 'Clash', data: display, weight: 600 as const }] : []),
-    ...(body ? [{ name: 'General', data: body, weight: 500 as const }] : []),
-  ];
+  const [board, work, fonts] = await Promise.all([getEarnings(), allWork(), ogFonts()]);
 
   const cols = board.window.map((month) => {
     let rec = 0;

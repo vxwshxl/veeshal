@@ -1,7 +1,7 @@
 /* ============================================================
    REWORK (loaded last on every page)
    One pass over the whole site: less dead space, labels in
-   sentence case, a menu button on phones, and button rows that
+   sentence case, and button rows that
    share the width 50/50 and stack only when a label needs more.
    Brand stays: paper, ink, amber, Clash Display.
    ============================================================ */
@@ -10,8 +10,6 @@
 html, body { overflow-x: clip; }
 
 /* ---------- labels: sentence case, not shouting caps ---------- */
-.site-header nav a,
-.site-footer nav a,
 .btn-pill,
 .resume-btn,
 .filter-btn,
@@ -27,8 +25,6 @@ html, body { overflow-x: clip; }
   text-transform: none;
   letter-spacing: 0;
 }
-.site-header nav a,
-.site-footer nav a { font-size: 14px; }
 .hero-eyebrow,
 .section-kicker,
 .case-kicker,
@@ -51,73 +47,6 @@ html, body { overflow-x: clip; }
   height: 48px;
   padding: 0 26px;
   font-size: 14px;
-}
-
-/* ---------- header ---------- */
-.header-end { display: flex; align-items: center; gap: 12px; }
-.menu-btn { display: none; }
-
-@media (max-width: 1024px) {
-  .site-header {
-    flex-wrap: nowrap;
-    padding: 12px var(--gutter);
-  }
-  .site-header .brand img { height: 36px; width: 76px; }
-  .header-flag img { height: 30px; width: 60px; }
-
-  .menu-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    height: 44px;
-    padding: 0 18px;
-    border-radius: 99px;
-    border: 1.5px solid var(--ink);
-    background: var(--ink);
-    color: var(--paper);
-    font: 500 14px var(--font-label);
-    cursor: pointer;
-  }
-  .menu-btn:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
-  .menu-btn-icon { display: grid; gap: 4px; }
-  .menu-btn-icon i {
-    display: block;
-    width: 14px;
-    height: 1.5px;
-    background: currentColor;
-    transition: transform 0.2s ease;
-  }
-  .site-header.is-open .menu-btn-icon i:first-child { transform: translateY(2.75px) rotate(45deg); }
-  .site-header.is-open .menu-btn-icon i:last-child { transform: translateY(-2.75px) rotate(-45deg); }
-
-  /* The links fold into a panel under the header: two equal tiles a row. */
-  .site-header nav {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    order: initial;
-    width: auto;
-    padding: 12px var(--gutter) 16px;
-    background: var(--paper);
-    border-bottom: 1px solid var(--line);
-    box-shadow: 0 24px 40px -28px rgba(17, 17, 16, 0.35);
-  }
-  .site-header.is-open nav { display: block; }
-  .site-header nav ul {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-  }
-  .site-header nav a {
-    display: flex;
-    justify-content: center;
-    padding: 14px 12px;
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    font-size: 15px;
-  }
 }
 
 /* ---------- button rows: 50/50, stacked only when a label needs more ---------- */
@@ -278,20 +207,3 @@ html, body { overflow-x: clip; }
 /* Projects: one case follows the next without a screen of air between. */
 .case { padding: clamp(32px, 6vh, 72px) var(--gutter); }
 
-/* Footer menu on phones: the same equal tiles as the header menu. */
-@media (max-width: 640px) {
-  .site-footer nav ul {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-    width: 100%;
-  }
-  .site-footer nav a {
-    display: flex;
-    justify-content: center;
-    padding: 12px;
-    border: 1px solid var(--line-dark);
-    border-radius: 14px;
-  }
-  .site-footer .footer-top nav { width: 100%; }
-}
