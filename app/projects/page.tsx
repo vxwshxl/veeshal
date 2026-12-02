@@ -3,6 +3,7 @@ import '@/styles/css/v2.css';
 import '@/styles/css/projectsPage.css';
 import '@/styles/css/work.css';
 import '@/styles/css/earnings.css';
+import '@/styles/css/rework.css';
 import { allWork, type WorkItem } from '@/lib/projects';
 import { ASSET_VERSION } from '@/lib/version';
 import Scripts from '../Scripts';

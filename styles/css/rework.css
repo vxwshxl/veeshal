@@ -1,0 +1,279 @@
+/* ============================================================
+   REWORK (loaded last on every page)
+   One pass over the whole site: less dead space, labels in
+   sentence case, a menu button on phones, and button rows that
+   share the width 50/50 and stack only when a label needs more.
+   Brand stays: paper, ink, amber, Clash Display.
+   ============================================================ */
+
+/* Nothing scrolls sideways (timeline items and sliders used to). */
+html, body { overflow-x: clip; }
+
+/* ---------- labels: sentence case, not shouting caps ---------- */
+.site-header nav a,
+.site-footer nav a,
+.btn-pill,
+.resume-btn,
+.filter-btn,
+.filter-bar .lbl,
+.garage-count,
+.hero-eyebrow,
+.section-kicker,
+.portrait-badge,
+.case-kicker,
+.case-meta dt,
+.pill-btn,
+.submit-btn {
+  text-transform: none;
+  letter-spacing: 0;
+}
+.site-header nav a,
+.site-footer nav a { font-size: 14px; }
+.hero-eyebrow,
+.section-kicker,
+.case-kicker,
+.garage-count { font-size: 13px; }
+.case-meta dt { font-size: 13px; }
+
+/* ---------- buttons: calmer size, hover without layout shift ---------- */
+.btn-pill {
+  padding: 14px 28px;
+  font-size: 14px;
+  gap: 10px;
+  justify-content: center;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.btn-pill:hover { gap: 10px; }
+.btn-pill .arr { display: inline-block; transition: transform 0.2s ease; }
+.btn-pill:hover .arr { transform: translateX(4px); }
+.resume-btn,
+.cta-row .btn-pill.cta-secondary {
+  height: 48px;
+  padding: 0 26px;
+  font-size: 14px;
+}
+
+/* ---------- header ---------- */
+.header-end { display: flex; align-items: center; gap: 12px; }
+.menu-btn { display: none; }
+
+@media (max-width: 1024px) {
+  .site-header {
+    flex-wrap: nowrap;
+    padding: 12px var(--gutter);
+  }
+  .site-header .brand img { height: 36px; width: 76px; }
+  .header-flag img { height: 30px; width: 60px; }
+
+  .menu-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    height: 44px;
+    padding: 0 18px;
+    border-radius: 99px;
+    border: 1.5px solid var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+    font: 500 14px var(--font-label);
+    cursor: pointer;
+  }
+  .menu-btn:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+  .menu-btn-icon { display: grid; gap: 4px; }
+  .menu-btn-icon i {
+    display: block;
+    width: 14px;
+    height: 1.5px;
+    background: currentColor;
+    transition: transform 0.2s ease;
+  }
+  .site-header.is-open .menu-btn-icon i:first-child { transform: translateY(2.75px) rotate(45deg); }
+  .site-header.is-open .menu-btn-icon i:last-child { transform: translateY(-2.75px) rotate(-45deg); }
+
+  /* The links fold into a panel under the header: two equal tiles a row. */
+  .site-header nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    order: initial;
+    width: auto;
+    padding: 12px var(--gutter) 16px;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 24px 40px -28px rgba(17, 17, 16, 0.35);
+  }
+  .site-header.is-open nav { display: block; }
+  .site-header nav ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .site-header nav a {
+    display: flex;
+    justify-content: center;
+    padding: 14px 12px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    font-size: 15px;
+  }
+}
+
+/* ---------- button rows: 50/50, stacked only when a label needs more ---------- */
+@media (max-width: 760px) {
+  .cta-row,
+  .case-actions,
+  .garage-outro .btn-row {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 10px;
+  }
+  /* flex-basis 0 splits the row equally; min-width keeps each label whole,
+     so a pair that cannot fit side by side wraps to full-width rows. */
+  .cta-row > *,
+  .case-actions > * {
+    flex: 1 1 0;
+    min-width: fit-content;
+    width: auto;
+    margin-left: 0;
+    justify-content: center;
+    text-align: center;
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+}
+
+/* ---------- home hero ---------- */
+@media (max-width: 1024px) {
+  /* The headline and actions come first; the portrait follows, smaller. */
+  .hero-inner { gap: 28px; padding-top: 24px; }
+  .hero-right { order: 2; }
+  .portrait-card { max-width: 380px; }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    flex-direction: row;
+    align-items: start;
+    text-align: left;
+    gap: 12px;
+  }
+  .social-row { justify-content: flex-start; }
+}
+@media (max-width: 640px) {
+  .hero-title { font-size: clamp(56px, 17vw, 84px); }
+  .portrait-card { max-width: 300px; }
+  .stat-item h2 { font-size: 30px; }
+  .stat-item p { font-size: 12px; }
+}
+
+/* ---------- section rhythm: less dead space between sections ---------- */
+.section-head {
+  padding: clamp(40px, 6vh, 72px) var(--gutter) clamp(20px, 3vh, 32px);
+}
+.reel-stagewrap { padding-bottom: clamp(16px, 3vh, 32px); }
+
+/* ---------- projects page: a compact intro, the earnings right under it ---------- */
+.garage-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 16px 48px;
+  padding: clamp(28px, 5vh, 56px) var(--gutter) 0;
+}
+.garage-hero .hero-ghost { font-size: clamp(120px, 18vw, 260px); }
+.garage-title {
+  font-size: clamp(44px, 6.4vw, 104px);
+  line-height: 0.95;
+}
+.garage-title .line { display: inline-block; vertical-align: bottom; }
+/* The gap sits after a line, so a line that wraps starts flush left. */
+.garage-title .line:not(:last-child) { margin-right: 0.24em; }
+.garage-sub {
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: flex-end;
+  margin-top: 0;
+  max-width: 34rem;
+  text-align: right;
+}
+.earn { padding-top: clamp(24px, 4vh, 40px); }
+
+@media (max-width: 900px) {
+  .garage-hero { grid-template-columns: 1fr; }
+  .garage-sub { align-items: flex-start; text-align: left; }
+}
+
+/* Filters: one row on desktop; on phones a 2x2 grid of equal buttons. */
+@media (max-width: 640px) {
+  .filter-bar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding: 10px var(--gutter);
+  }
+  .filter-bar .lbl { display: none; }
+  .filter-btn {
+    width: 100%;
+    padding: 11px 10px;
+    font-size: 14px;
+  }
+}
+
+/* ---------- contact form: choices share the row, send spans it ---------- */
+@media (max-width: 640px) {
+  .pills {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .pills .pill-btn { width: 100%; justify-content: center; text-align: center; }
+  .submit-btn { width: 100%; justify-content: center; }
+}
+
+/* ---------- project popup on phones: the main action spans the sheet ---------- */
+@media (max-width: 640px) {
+  .wd-main .wd-primary,
+  .wd-body .wd-primary { width: 100%; justify-content: center; }
+}
+
+/* The social circles overlap each other by design; keep them off the buttons. */
+.social-row { margin-bottom: 20px; }
+
+/* Every remaining label in sentence case. The showreel's camera overlay
+   (REC, SHOWREEL '26, 16:9 / 4K) and the loader keep their caps: that is
+   the camera's own type. */
+.case-body .case-kicker,
+.mono,
+.form-group label,
+.selection-group label,
+.stack-tool-note,
+.wd-group h4,
+.wd-kicker,
+.work-kicker,
+.blog-category-tag,
+.chaicode-category-tag,
+.meta-category,
+.sidebar-title,
+.date,
+.tag,
+.timeline-content .tag,
+.timeline-content h2,
+.timeline-detail dt,
+.timeline-title h1,
+.pdf-modal-title,
+.chaicode-categories a,
+.blog-categories a,
+.wd-meta dt,
+.wd-label,
+.error-title,
+.menu p {
+  text-transform: none;
+  letter-spacing: 0;
+}
+.reel-bar, .reel-chip, .reel-ctrl-spec, .loader-tag, .loader-unit { text-transform: uppercase; }
+
+/* Projects: one case follows the next without a screen of air between. */
+.case { padding: clamp(32px, 6vh, 72px) var(--gutter); }

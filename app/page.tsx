@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import '@/styles/css/v2.css';
 import '@/styles/css/work.css';
+import '@/styles/css/rework.css';
+import SiteHeader from './components/SiteHeader';
 import { sbFetch, sbSetting, sbAsset } from '@/lib/supabase';
 import { ASSET_VERSION } from '@/lib/version';
 import Scripts from './Scripts';
@@ -154,22 +156,7 @@ export default async function Home() {
       <div className="page">
         {/* ===================== HERO ===================== */}
         <section id="home" className="hero" data-nav-section>
-          <header className="site-header">
-            <a className="brand" href="/"><img src="/assets/logo.svg" alt="vee logo" /></a>
-            <nav>
-              <ul>
-                <li><a href="#home">Home</a></li>
-                <li><a href="#intro">Intro</a></li>
-                <li><a href="/projects">Projects</a></li>
-                <li><a href="/timeline">Timeline</a></li>
-                <li><a href="/chaicode">ChaiCode</a></li>
-                <li><a href="/blogs">Blogs</a></li>
-                <li><a href="#contact">Contact</a></li>
-                <li><a href="#about">About</a></li>
-              </ul>
-            </nav>
-            <div className="header-flag"><img src="/assets/india.svg" alt="Made in India" /></div>
-          </header>
+          <SiteHeader active="home" base="/" />
 
           <div className="hero-ghost" aria-hidden="true">veeshal — veeshal</div>
 

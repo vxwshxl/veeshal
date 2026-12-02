@@ -4,6 +4,7 @@ import '@/styles/css/v2.css';
 import '@/styles/css/v2-sub.css';
 import '@/styles/css/timelineStyles.css';
 import '@/styles/css/errorStyles.css';
+import '@/styles/css/rework.css';
 import { ASSET_VERSION } from '@/lib/version';
 import Scripts from './Scripts';
 import SubShell from './components/SubShell';

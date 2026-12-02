@@ -3,6 +3,7 @@ import Script from 'next/script';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import '@/styles/css/vee.css';
+import '@/styles/css/rework.css';
 import { ASSET_VERSION } from '@/lib/version';
 
 export const metadata: Metadata = {

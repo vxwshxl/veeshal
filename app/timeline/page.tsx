@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import '@/styles/css/v2.css';
 import '@/styles/css/v2-sub.css';
 import '@/styles/css/timelineStyles.css';
+import '@/styles/css/rework.css';
 import { sbFetch } from '@/lib/supabase';
 import { ASSET_VERSION } from '@/lib/version';
 import { IITGTIC_TITLE, TIMELINE_EXTRAS } from '@/lib/timeline';

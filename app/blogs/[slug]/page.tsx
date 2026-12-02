@@ -6,6 +6,7 @@ import '@/styles/css/v2.css';
 import '@/styles/css/v2-sub.css';
 import '@/styles/css/blogsStyles.css';
 import '@/styles/css/singleBlogStyles.css';
+import '@/styles/css/rework.css';
 import { ASSET_VERSION } from '@/lib/version';
 import Scripts from '../../Scripts';
 import Mermaid from '../../components/Mermaid';
