@@ -10,7 +10,9 @@ import { inScope, type Scope } from '@/lib/earnings-scope';
  * card per source, most earned first. `scope` picks the board:
  *   projects  the last 12 months of client work and products (/projects)
  *   timeline  the internship and hackathon prizes, since the first (/timeline)
- *   lifetime  everything since the first rupee (/earnings, home)
+ *   lifetime  everything since the first rupee (/earnings, home), with a
+ *             Yearly view beside All time: the same month last year to this
+ *             one, the way GitHub shows a year of contributions
  * Lifetime and timeline lead with my earnings and show total revenue beside
  * it: a team's whole prize, FlopShop's sales, or what I was paid.
  */
@@ -53,6 +55,8 @@ const paidOn = (p: ProjectEarnings) => {
 
 const earning = (p: ProjectEarnings) => p.total > 0 || p.runRate > 0;
 
+type Range = 'year' | 'all';
+
 /** What a source brought in that month: the business's sales, a whole prize, or what I was paid. */
 const revenueIn = (p: ProjectEarnings, month: string) => {
   const m = p.months.find((x) => x.month === month);
@@ -64,8 +68,13 @@ const PALETTE = ['#F9B646', '#6fd39a', '#7aa8ff', '#c792ea', '#5fd0d0', '#f3a3c4
 const PRIZE_COLOR = '#ff5f6d';
 
 /** The months a board spans: the last year for projects, else since the first earning. */
-function windowFor(board: EarningsBoard, scope: Scope, items: ProjectEarnings[]) {
+function windowFor(board: EarningsBoard, scope: Scope, items: ProjectEarnings[], range: Range = 'all') {
   if (scope === 'projects') return board.window;
+  if (range === 'year') {
+    // This month and the twelve before it: in March 2027, March 2026 to March 2027.
+    const now = board.window[board.window.length - 1];
+    return monthsBetween(`${Number(now.slice(0, 4)) - 1}${now.slice(4)}`, now);
+  }
   const first = items.flatMap((p) => p.months.filter((m) => m.earned > 0).map((m) => m.month)).sort()[0];
   const last = board.window[board.window.length - 1];
   return first && first < last ? monthsBetween(first, last) : board.window;
@@ -90,9 +99,13 @@ export default function Earnings({
   const [view, setView] = useState<'earned' | 'revenue'>('revenue');
   // Like "show investments": hide one-off payments to see the monthly trend at its own scale.
   const [withOnce, setWithOnce] = useState(true);
+  // Yearly (the last twelve months and this one) or All time; /projects is always its last year.
+  const [range, setRange] = useState<Range>('year');
+  const ranged = scope !== 'projects';
   const paying = board.projects.filter((p) => inScope(scope, p) && earning(p));
   const shown = pick === 'all' ? paying : paying.filter((p) => p.key === pick);
-  const window = useMemo(() => windowFor(board, scope, paying), [board, scope, paying]);
+  const window = useMemo(() => windowFor(board, scope, paying, ranged ? range : 'all'), [board, scope, paying, ranged, range]);
+  const inWindow = useMemo(() => new Set(window), [window]);
 
   const columns = useMemo(
     () =>
@@ -142,8 +155,10 @@ export default function Earnings({
   const peak = niceCeil(Math.max(1, ...totals));
   const inChart = totals.reduce((s, v) => s + v, 0);
   const rate = shown.reduce((s, p) => s + p.runRate, 0);
-  const mine = shown.reduce((s, p) => s + p.total, 0);
-  const revenue = shown.reduce((s, p) => s + (p.totalRevenue ?? p.total), 0);
+  // My earnings and the revenue in the months shown (all of them, for All time).
+  const mine = shown.reduce((s, p) => s + p.months.filter((m) => inWindow.has(m.month)).reduce((t, m) => t + m.earned, 0), 0);
+  const revenue = shown.reduce((s, p) => s + window.reduce((t, m) => t + revenueIn(p, m), 0), 0);
+  const allTime = shown.reduce((s, p) => s + p.total, 0);
   const hasRevenue = paying.some((p) => p.totalRevenue != null && p.totalRevenue !== p.total);
   const has = { rec: paying.some((p) => p.kind === 'recurring'), once: paying.some((p) => p.kind === 'one_time' && p.group === 'project'), prize: paying.some((p) => p.group === 'hackathon') };
   const long = window.length > 14;
@@ -167,13 +182,15 @@ export default function Earnings({
                 ? byRevenue
                   ? 'revenue in the last 12 months'
                   : 'earned in the last 12 months'
-                : `my earnings since ${monthName(since, 'long')}`}
+                : range === 'year'
+                  ? `my earnings, ${SHORT[Number(since.slice(5)) - 1]} ${since.slice(0, 4)} to ${SHORT[Number(window[window.length - 1].slice(5)) - 1]} ${window[window.length - 1].slice(0, 4)}`
+                  : `my earnings since ${monthName(since, 'long')}`}
             </p>
             <p className="earn-sub">
               {scope === 'projects' ? (
                 <>
                   {rate > 0 ? <span><b>{inr(rate)}</b>/mo recurring</span> : null}
-                  <span><b>{inr(mine)}</b> earned all time</span>
+                  <span><b>{inr(allTime)}</b> earned all time</span>
                 </>
               ) : (
                 <>
@@ -184,6 +201,12 @@ export default function Earnings({
             </p>
           </div>
           <div className="earn-controls">
+          {ranged ? (
+            <div className="earn-view" role="group" aria-label="Period">
+              <button type="button" aria-pressed={range === 'year'} onClick={() => setRange('year')}>Yearly</button>
+              <button type="button" aria-pressed={range === 'all'} onClick={() => setRange('all')}>All time</button>
+            </div>
+          ) : null}
           {hasRevenue ? (
             <div className="earn-view" role="group" aria-label="Show">
               <button type="button" aria-pressed={!byRevenue} onClick={() => setView('earned')}>My earnings</button>

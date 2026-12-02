@@ -3,28 +3,23 @@ import '@/styles/css/v2.css';
 import '@/styles/css/v2-sub.css';
 import '@/styles/css/timelineStyles.css';
 import '@/styles/css/work.css';
-import '@/styles/css/earnings.css';
 import '@/styles/css/rework.css';
 import { ASSET_VERSION } from '@/lib/version';
 import { EVENT_SLUG, TIMELINE_EXTRAS } from '@/lib/timeline';
 import { timelineEntries } from '@/lib/timeline-data';
-import { Inline, TimelineDialog, earnEventDialogs } from '../components/TimelineDialog';
+import { Inline } from '../components/TimelineDialog';
 import Scripts from '../Scripts';
 import SubShell from '../components/SubShell';
-import Earnings from '../components/Earnings';
-import { getEarnings } from '@/lib/earnings';
-import { HACKATHONS, myShare } from '@/lib/prizes';
+import { HACKATHONS } from '@/lib/prizes';
 import { NAME, SITE, personLd, socialLinks } from '@/lib/seo';
 import { IITGTIC_TITLE, IITGTIC_SLUG } from '@/lib/timeline';
 import type { TimelineEntry } from '@/lib/timeline-data';
-import { WORK } from '@/lib/work';
-import { sbAsset } from '@/lib/supabase';
 
 // Always render with fresh Supabase data, so an edit shows on the next load.
 export const dynamic = 'force-dynamic';
 
 const DESCRIPTION =
-  'The timeline of Veeshal D. Bodosa, a full-stack developer from Kokrajhar, Assam: a software development internship at IIT Guwahati Technology Incubation Centre and five hackathon podiums across Assam and Meghalaya, with the prize money and his share of each.';
+  'The timeline of Veeshal D. Bodosa, a full-stack developer from Kokrajhar, Assam: a software development internship at IIT Guwahati Technology Incubation Centre and five hackathon podiums across Assam and Meghalaya.';
 
 export const metadata: Metadata = {
   title: 'Timeline: internship & hackathons · Veeshal D. Bodosa',
@@ -60,11 +55,8 @@ export const metadata: Metadata = {
 };
 
 export default async function Timeline() {
-  const [board, items, sameAs] = await Promise.all([getEarnings(), timelineEntries(), socialLinks()]);
-  const ld = timelineLd(items, sameAs, board.projects.find((p) => p.key === 'iitgtic.itsjeu.com')?.total ?? 0);
-  const icons = Object.fromEntries(board.projects.map((p) => [p.key, WORK[p.key] ? sbAsset(WORK[p.key].icon) : null]));
-  // Every card on this board opens its entry as a popup.
-  const pop = earnEventDialogs(items);
+  const [items, sameAs] = await Promise.all([timelineEntries(), socialLinks()]);
+  const ld = timelineLd(items, sameAs);
 
   return (
     <>
@@ -82,9 +74,6 @@ export default async function Timeline() {
             <h1>Glory<br />Logged.</h1>
           </div>
 
-          {/* What the internship and the hackathons earned: my share, and the whole. */}
-          <Earnings board={board} icons={icons} dialogs={pop.dialogs} scope="timeline" />
-
           <div className="timeline-progress-wrapper" id="timelineProgressWrapper">
             <svg id="snakeSvg" className="snake-svg" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
               <path id="snakePathBase" className="snake-path-base" fill="none" stroke="#d1d1d1" strokeWidth="4" />
@@ -96,7 +85,10 @@ export default async function Timeline() {
             {items.map((ev, ti) => {
               const side = ti % 2 === 0 ? 'left' : 'right';
               const imgs = ev.images;
-              const extra = TIMELINE_EXTRAS[ev.title];
+              // The page is the record, not the money: rupee rows stay in the /earnings popups.
+              const base = TIMELINE_EXTRAS[ev.title];
+              const shown = base?.details?.filter((d) => !d.money);
+              const extra = base && { ...base, details: shown?.length ? shown : undefined };
               return (
                 <div id={EVENT_SLUG[ev.title]} className={`timeline-item ${side}` + (extra?.details ? ' has-details' : '')} data-images={JSON.stringify(imgs)} key={ti}>
                   <div className="timeline-content">
@@ -184,24 +176,18 @@ export default async function Timeline() {
         </div>
       </SubShell>
 
-      {pop.entries.map((e) => <TimelineDialog key={e.title} entry={e} onTimeline />)}
-
       <Scripts src={['/js/loader.js', '/js/subpage.js', '/js/timelineScript.js', '/js/workDialogs.js']} version={ASSET_VERSION} />
     </>
   );
 }
 
-const inr = (n: number) => '₹' + Math.round(n).toLocaleString('en-IN');
-
 /**
- * Structured data: Veeshal with his awards, every hackathon as an Event (with
- * the prize and his share), the internship, and FAQ answers that quote them.
+ * Structured data: Veeshal with his awards, every hackathon as an Event, the
+ * internship, and FAQ answers that quote them.
  */
-function timelineLd(items: TimelineEntry[], sameAs: string[], stipend: number) {
+function timelineLd(items: TimelineEntry[], sameAs: string[]) {
   const url = `${SITE}/timeline`;
   const byTitle = new Map(items.map((e) => [e.title, e]));
-  const prizes = HACKATHONS.reduce((s, h) => s + h.prize, 0);
-  const mine = HACKATHONS.reduce((s, h) => s + myShare(h), 0);
   const award = (h: (typeof HACKATHONS)[number]) => `${h.result}, ${h.name} (${h.place}, ${h.month.slice(0, 4)})`;
   const intern = byTitle.get(IITGTIC_TITLE);
   return {
@@ -233,7 +219,7 @@ function timelineLd(items: TimelineEntry[], sameAs: string[], stipend: number) {
                   position: 1,
                   url: `${url}#${IITGTIC_SLUG}`,
                   name: intern.title,
-                  description: `${intern.description} Software Development Intern, 13 July to October 2026; stipend ${inr(stipend)}.`,
+                  description: `${intern.description} Software Development Intern, 13 July to October 2026.`,
                   image: intern.images[0],
                 }]
               : []),
@@ -250,7 +236,7 @@ function timelineLd(items: TimelineEntry[], sameAs: string[], stipend: number) {
                   eventStatus: 'https://schema.org/EventScheduled',
                   eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
                   location: { '@type': 'Place', name: h.place, address: { '@type': 'PostalAddress', addressRegion: h.place.includes('USTM') ? 'Meghalaya' : 'Assam', addressCountry: 'IN' } },
-                  description: `${ev?.description ?? ''} ${NAME}: ${h.result}. Prize ${inr(h.prize)}${h.team > 1 ? `, team of ${h.team}, his share ${inr(myShare(h))}` : ', solo'}.`.trim(),
+                  description: `${ev?.description ?? ''} ${NAME}: ${h.result}${h.team > 1 ? `, in a team of ${h.team}` : ', solo'}.`.trim(),
                   image: ev?.images[0],
                   performer: { '@id': `${SITE}/#person` },
                 },
@@ -267,14 +253,10 @@ function timelineLd(items: TimelineEntry[], sameAs: string[], stipend: number) {
             q: `Which hackathons has ${NAME} won?`,
             a: HACKATHONS.map((h) => `${h.result} at ${h.title} (${h.month.slice(0, 4)})`).join('; ') + '.',
           },
-          {
-            q: `How much prize money has ${NAME} won at hackathons?`,
-            a: `${inr(prizes)} in prizes with his teams across ${HACKATHONS.length} hackathons; his own share is ${inr(mine)}.`,
-          },
           ...(intern
             ? [{
                 q: `Where did ${NAME} intern?`,
-                a: `At IIT Guwahati Technology Incubation Centre (IITG-TIC), as a Software Development Intern from 13 July to October 2026, in a two-intern team. He built the TIC admin console, its backend APIs and the Supabase database. The stipend was ${inr(stipend)}, his half of the ₹1,60,000 paid to the team.`,
+                a: `At IIT Guwahati Technology Incubation Centre (IITG-TIC), as a Software Development Intern from 13 July to October 2026, in a two-intern team. He built the TIC admin console, its backend APIs and the Supabase database.`,
               }]
             : []),
         ].map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),

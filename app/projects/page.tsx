@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import '@/styles/css/v2.css';
 import '@/styles/css/projectsPage.css';
 import '@/styles/css/work.css';
-import '@/styles/css/earnings.css';
 import '@/styles/css/rework.css';
 import { allWork, type WorkItem } from '@/lib/projects';
 import { ASSET_VERSION } from '@/lib/version';
@@ -13,20 +12,16 @@ import SiteHeader from '../components/SiteHeader';
 import SiteFooter from '../components/SiteFooter';
 import { ToolLogo } from '../components/TechStack';
 import { WorkDialog } from '../components/Work';
-import Earnings from '../components/Earnings';
-import { getEarnings, type ProjectEarnings } from '@/lib/earnings';
-import { WORK, workKey } from '@/lib/work';
-import { sbAsset } from '@/lib/supabase';
 import { personLd, projectLd, socialLinks } from '@/lib/seo';
 
 // Always render with fresh Supabase data, so an edit shows on the next load.
 export const dynamic = 'force-dynamic';
 
 const DESCRIPTION =
-  'Every project by Veeshal D. Bodosa, a full-stack developer and video editor from Kokrajhar, Assam: web platforms, apps, films and design work, with what each one earns, updated live.';
+  'Every project by Veeshal D. Bodosa, a full-stack developer and video editor from Kokrajhar, Assam: web platforms, apps, films and design work: what each one is, what I did, and what it shipped with.';
 
 export const metadata: Metadata = {
-  title: 'Projects & earnings · Veeshal D. Bodosa',
+  title: 'Projects · Veeshal D. Bodosa',
   description: DESCRIPTION,
   keywords: [
     'Veeshal D. Bodosa',
@@ -40,7 +35,6 @@ export const metadata: Metadata = {
     'Northeast India',
     'web development',
     'documentary editing',
-    'earnings',
   ],
   alternates: { canonical: 'https://veeshal.me/projects' },
   openGraph: {
@@ -48,12 +42,12 @@ export const metadata: Metadata = {
     url: 'https://veeshal.me/projects',
     siteName: 'Veeshal D. Bodosa',
     locale: 'en_IN',
-    title: 'All projects in detail, and what they earn',
+    title: 'All projects, in detail',
     description: DESCRIPTION,
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'All projects in detail, and what they earn',
+    title: 'All projects, in detail',
     description: DESCRIPTION,
   },
 };
@@ -61,10 +55,7 @@ export const metadata: Metadata = {
 const pad2 = (n: number) => String(n).padStart(2, '0');
 
 export default async function Projects() {
-  const [projects, board] = await Promise.all([allWork(), getEarnings()]);
-  const icons = Object.fromEntries(board.projects.map((p) => [p.key, WORK[p.key] ? sbAsset(WORK[p.key].icon) : null]));
-  const earningsByHost = new Map(board.projects.map((p) => [p.key, p]));
-  const sameAs = await socialLinks();
+  const [projects, sameAs] = await Promise.all([allWork(), socialLinks()]);
   const ld = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -73,7 +64,7 @@ export default async function Projects() {
         '@type': 'CollectionPage',
         '@id': 'https://veeshal.me/projects#page',
         url: 'https://veeshal.me/projects',
-        name: 'Projects & earnings · Veeshal D. Bodosa',
+        name: 'Projects · Veeshal D. Bodosa',
         description: DESCRIPTION,
         about: { '@id': 'https://veeshal.me/#person' },
         mainEntity: {
@@ -121,8 +112,6 @@ export default async function Projects() {
           </div>
         </section>
 
-        <Earnings board={board} icons={icons} dialogs={Object.fromEntries(projects.map((it) => [workKey({ url: it.url, video: it.video }), it.id]))} />
-
         <div className="filter-bar">
           <span className="lbl">filter /</span>
           <button className="filter-btn active" data-filter="all">all <span className="n">{counts.all}</span></button>
@@ -133,7 +122,7 @@ export default async function Projects() {
 
         <div className="cases">
           {projects.map((p, i) => (
-            <Case key={p.id} item={p} num={pad2(i + 1)} earns={earningsByHost.get(workKey({ url: p.url, video: p.video }))} />
+            <Case key={p.id} item={p} num={pad2(i + 1)} />
           ))}
         </div>
 
@@ -155,7 +144,7 @@ export default async function Projects() {
 /** Up to this many logos in a case's toolkit row; the popup lists them all. */
 const TOOLKIT_MAX = 6;
 
-function Case({ item, num, earns }: { item: WorkItem; num: string; earns?: ProjectEarnings }) {
+function Case({ item, num }: { item: WorkItem; num: string }) {
   const tools = [...new Map(item.stack.flatMap((g) => g.tools).map((t) => [t.name, t])).values()];
   const more = tools.length - TOOLKIT_MAX;
   const play = item.video ? { 'data-work-play': '' } : {};
@@ -175,16 +164,6 @@ function Case({ item, num, earns }: { item: WorkItem; num: string; earns?: Proje
           {item.role ? <div><dt>role</dt><dd dangerouslySetInnerHTML={{ __html: item.role }} /></div> : null}
           {item.platforms.length ? <div><dt>ships as</dt><dd>{item.platforms.join(' · ')}</dd></div> : null}
           {item.year ? <div><dt>year</dt><dd dangerouslySetInnerHTML={{ __html: item.year }} /></div> : null}
-          {earns && earns.total > 0 ? (
-            <div>
-              <dt>earns</dt>
-              <dd>
-                {earns.kind === 'recurring'
-                  ? `₹${Math.round(earns.runRate).toLocaleString('en-IN')}/mo`
-                  : `₹${Math.round(earns.total).toLocaleString('en-IN')} ${earns.badge ?? 'one-time'}`}
-              </dd>
-            </div>
-          ) : null}
         </dl>
         {tools.length ? (
           <ul className="case-tools" aria-label="Toolkit">

@@ -1,42 +1,40 @@
 import { ImageResponse } from 'next/og';
-import { getEarnings } from '@/lib/earnings';
 import { allWork } from '@/lib/projects';
-import { AMBER, INK, MUTED, PAPER, inr, ogFonts } from '@/lib/og';
+import { AMBER, INK, MUTED, MUTED_DARK, PAPER, ogFonts } from '@/lib/og';
 
 /**
- * The share banner for /projects, drawn from live data: the page's headline
- * on paper, the counts and earnings beside it, and the year's earnings as
- * amber bars on an ink card (recurring solid, one-off payments lighter).
+ * The share banner for /projects, drawn from the live project list: the
+ * page's headline on paper with the count, and on the ink card how the work
+ * splits between development, video and design, with the latest of each.
  * Re-drawn at most once an hour.
  */
-export const alt = 'All projects by Veeshal D. Bodosa: web platforms, apps, films and design, with what they earn';
+export const alt = 'All projects by Veeshal D. Bodosa: web platforms, apps, films and design work';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 export const revalidate = 3600;
 
+const CATS = [
+  { cat: 'development', label: 'Development', color: AMBER },
+  { cat: 'video', label: 'Video', color: '#7aa8ff' },
+  { cat: 'design', label: 'Design', color: '#6fd39a' },
+] as const;
+
+// Names arrive with a little markup (<em>, entities); the banner wants plain text.
+const plain = (html: string) =>
+  html.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&#39;|&rsquo;/g, '’').replace(/&[a-z]+;/g, ' ').trim();
 
 export default async function Image() {
-  const [board, work, fonts] = await Promise.all([getEarnings(), allWork(), ogFonts()]);
-
-  const cols = board.window.map((month) => {
-    let rec = 0;
-    let once = 0;
-    for (const p of board.projects.filter((x) => x.group === 'project')) {
-      const e = p.months.find((m) => m.month === month)?.earned ?? 0;
-      if (p.kind === 'recurring') rec += e;
-      else once += e;
-    }
-    return { month, rec, once };
-  });
-  // Scale to the recurring months so the monthly trend reads; a one-off taller
-  // than that is capped at the card's height.
-  const peak = Math.max(1, ...cols.map((c) => c.rec)) * 1.25;
-  const names = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
+  const [work, fonts] = await Promise.all([allWork(), ogFonts()]);
+  const top = Math.max(1, ...CATS.map((c) => work.filter((w) => w.cat === c.cat).length));
+  const rows = CATS.map((c) => {
+    const items = work.filter((w) => w.cat === c.cat);
+    return { ...c, n: items.length, latest: items.slice(0, 2).map((w) => plain(w.name)).join(' · ') };
+  }).filter((r) => r.n > 0);
 
   return new ImageResponse(
     (
       <div style={{ width: '100%', height: '100%', display: 'flex', background: PAPER, padding: 56, fontFamily: 'General', color: INK }}>
-        <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', width: 560 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', width: 540 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: 22, color: MUTED }}>
             <div style={{ width: 40, height: 2, background: AMBER }} />
             veeshal.me / projects
@@ -47,53 +45,27 @@ export default async function Image() {
             </div>
             <div style={{ display: 'flex' }}>in detail.</div>
           </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 10, fontSize: 24, color: MUTED }}>
-            <div style={{ display: 'flex' }}>
-              {work.length} builds, films &amp; designs by Veeshal D. Bodosa
-            </div>
-            <div style={{ display: 'flex', gap: 14, fontSize: 26, color: INK }}>
-              <span>{inr(board.total)} earned</span>
-              <span style={{ color: MUTED }}>·</span>
-              <span>
-                <span style={{ color: '#b8790d' }}>{inr(board.monthlyRate)}</span>/mo recurring
-              </span>
-            </div>
+          <div style={{ display: 'flex', alignItems: 'baseline', gap: 14, fontSize: 24, color: MUTED }}>
+            <span style={{ fontFamily: 'Clash', fontSize: 58, letterSpacing: -2, color: INK }}>{work.length}</span>
+            builds, films &amp; designs
           </div>
         </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column', marginLeft: 'auto', width: 500, background: INK, borderRadius: 28, padding: 32, color: PAPER }}>
-          <div style={{ display: 'flex', fontSize: 20, color: AMBER }}>earnings · live</div>
-          <div style={{ display: 'flex', alignItems: 'baseline', gap: 12, marginTop: 10 }}>
-            <span style={{ fontFamily: 'Clash', fontSize: 64, letterSpacing: -2 }}>{inr(board.total12)}</span>
-            <span style={{ fontSize: 22, color: '#a39f92' }}>in 12 months</span>
-          </div>
-          <div style={{ display: 'flex', alignItems: 'flex-end', gap: 8, flex: 1, marginTop: 24 }}>
-            {cols.map((c, i) => {
-              const recH = Math.min(1, c.rec / peak) * 260;
-              // A one-off sits on top at its own scale, clipped only if it outgrows the card.
-              const onceH = c.once ? Math.min((c.once / peak) * 260, 260 - recH) : 0;
-              return (
-                <div key={c.month} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', flex: 1, gap: 8 }}>
-                  <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', height: 260, width: '100%' }}>
-                    {onceH ? <div style={{ height: onceH, background: 'rgba(249,182,70,0.38)', borderRadius: '6px 6px 0 0' }} /> : null}
-                    {recH ? (
-                      <div style={{ height: Math.max(4, recH), background: AMBER, borderRadius: onceH ? 0 : '6px 6px 2px 2px' }} />
-                    ) : (
-                      <div style={{ height: 3, background: 'rgba(248,247,243,0.12)', borderRadius: 2 }} />
-                    )}
-                  </div>
-                  <span style={{ fontSize: 15, color: '#a39f92' }}>{names[Number(c.month.slice(5)) - 1]}</span>
+        <div style={{ display: 'flex', flexDirection: 'column', marginLeft: 'auto', width: 520, background: INK, borderRadius: 28, padding: 34, color: PAPER }}>
+          <div style={{ display: 'flex', fontSize: 20, color: AMBER }}>the garage</div>
+          <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-around', flex: 1, marginTop: 10 }}>
+            {rows.map((r) => (
+              <div key={r.cat} style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                <div style={{ display: 'flex', alignItems: 'baseline', fontSize: 26 }}>
+                  <span style={{ color: '#f3f1ea' }}>{r.label}</span>
+                  <span style={{ marginLeft: 'auto', fontFamily: 'Clash', fontSize: 36, color: r.color }}>{r.n}</span>
                 </div>
-              );
-            })}
-          </div>
-          <div style={{ display: 'flex', gap: 18, marginTop: 16, fontSize: 16, color: '#a39f92' }}>
-            <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <span style={{ width: 12, height: 12, borderRadius: 3, background: AMBER }} /> recurring
-            </span>
-            <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <span style={{ width: 12, height: 12, borderRadius: 3, background: 'rgba(249,182,70,0.38)' }} /> one-time
-            </span>
+                <div style={{ display: 'flex', height: 10, borderRadius: 5, background: 'rgba(248,247,243,0.08)' }}>
+                  <div style={{ width: Math.max(10, (r.n / top) * 452), height: 10, borderRadius: 5, background: r.color }} />
+                </div>
+                <div style={{ display: 'flex', fontSize: 17, color: MUTED_DARK }}>{r.latest}</div>
+              </div>
+            ))}
           </div>
         </div>
       </div>

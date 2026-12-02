@@ -7,14 +7,17 @@ import { AMBER, CORAL, INK, MUTED, MUTED_DARK, PALETTE, PAPER, inr, monthLabel, 
  * The share banner for /earnings, from live figures: the headline and my
  * lifetime earnings on paper, and on the ink card where the revenue comes
  * from, one bar per source (the same colours as the page's revenue chart).
- * Re-drawn at most once an hour.
+ *
+ * A route rather than opengraph-image.tsx so the page can link it with a
+ * version drawn from the figures (see bannerVersion): when an amount changes
+ * the image URL changes too, and link previews fetch the new banner instead
+ * of keeping a cached one. Drawn on each request from the same cached feeds
+ * the page reads (ten minutes), so a new version never gets an old picture.
  */
-export const alt = 'Lifetime earnings of Veeshal D. Bodosa in rupees: what he earned, the total revenue his work brought in, and where it comes from';
-export const size = { width: 1200, height: 630 };
-export const contentType = 'image/png';
-export const revalidate = 3600;
+const size = { width: 1200, height: 630 };
+export const dynamic = 'force-dynamic';
 
-export default async function Image() {
+export async function GET() {
   const [board, fonts] = await Promise.all([getEarnings(), ogFonts()]);
   const rows = revenueBySource(board.projects, 'lifetime').slice(0, 6);
   const total = rows.reduce((s, r) => s + r.revenue, 0) || 1;

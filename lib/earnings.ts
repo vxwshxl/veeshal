@@ -106,7 +106,8 @@ export const SOURCES: Source[] = [
     feed: 'https://okhrang.com/api/earnings',
   },
   // Hackathon prizes: my share counts as earnings, the full prize as revenue.
-  ...HACKATHONS.map(
+  // The 2024 Ideathon's ₹2,000 is left out, so the count starts in February 2026.
+  ...HACKATHONS.filter((h) => h.counted !== false).map(
     (h): Source => ({
       key: `hackathon/${h.slug}`,
       name: h.name,

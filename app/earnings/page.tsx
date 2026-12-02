@@ -26,9 +26,35 @@ import { timelineEntries } from '@/lib/timeline-data';
 export const dynamic = 'force-dynamic';
 
 const DESCRIPTION =
-  'Everything Veeshal D. Bodosa has earned from his work since November 2024: client projects, products and hackathon prizes, counted as his own share, with the total revenue the work brought in beside it. Updated live.';
+  'Everything Veeshal D. Bodosa has earned from his work since February 2026: client projects, products and hackathon prizes, counted as his own share, with the total revenue the work brought in beside it. Updated live.';
 
-export const metadata: Metadata = {
+const BANNER_ALT =
+  'Lifetime earnings of Veeshal D. Bodosa in rupees: what he earned, the total revenue his work brought in, and where it comes from';
+
+/** A short fingerprint of what the banner shows, so its URL changes with the figures. */
+function bannerVersion(board: Awaited<ReturnType<typeof getEarnings>>) {
+  const shown = [
+    board.lifetime.earned,
+    board.lifetime.revenue,
+    board.monthlyRate,
+    ...revenueBySource(board.projects, 'lifetime').slice(0, 6).map((r) => `${r.key}:${Math.round(r.revenue)}`),
+  ].join('|');
+  let h = 5381;
+  for (let i = 0; i < shown.length; i++) h = ((h * 33) ^ shown.charCodeAt(i)) >>> 0;
+  return h.toString(36);
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const board = await getEarnings();
+  const banner = { url: `/earnings/og.png?v=${bannerVersion(board)}`, width: 1200, height: 630, alt: BANNER_ALT, type: 'image/png' };
+  return {
+    ...metadata,
+    openGraph: { ...metadata.openGraph, images: [banner] },
+    twitter: { ...metadata.twitter, images: [banner] },
+  };
+}
+
+const metadata: Metadata = {
   title: 'Lifetime earnings · Veeshal D. Bodosa',
   description: DESCRIPTION,
   keywords: [
@@ -46,7 +72,7 @@ export const metadata: Metadata = {
     'Assam',
   ],
   alternates: { canonical: 'https://veeshal.me/earnings' },
-  // The share banner is app/earnings/opengraph-image.tsx, drawn from live figures.
+  // The share banner is app/earnings/og.png/route.tsx, linked in generateMetadata.
   openGraph: {
     type: 'website',
     url: 'https://veeshal.me/earnings',

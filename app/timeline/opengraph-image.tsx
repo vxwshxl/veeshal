@@ -1,39 +1,29 @@
 import { ImageResponse } from 'next/og';
-import { getEarnings } from '@/lib/earnings';
-import { HACKATHONS, myShare } from '@/lib/prizes';
-import { AMBER, CORAL, INK, MUTED, MUTED_DARK, PAPER, inr, monthLabel, ogFonts } from '@/lib/og';
+import { HACKATHONS } from '@/lib/prizes';
+import { AMBER, CORAL, INK, MUTED, MUTED_DARK, PAPER, monthLabel, ogFonts } from '@/lib/og';
 
 /**
  * The share banner for /timeline: the page's "Glory Logged." on paper with
- * what it earned, and the record on the ink card: the internship, then each
- * hackathon with its placing, my share and the whole prize.
- * Re-drawn at most once an hour.
+ * the counts, and the record on the ink card: the internship, then each
+ * hackathon with its placing and where it was held.
  */
-export const alt = 'Timeline of Veeshal D. Bodosa: an internship at IIT Guwahati Technology Incubation Centre and five hackathon podiums, with the prize money';
+export const alt = 'Timeline of Veeshal D. Bodosa: an internship at IIT Guwahati Technology Incubation Centre and five hackathon podiums';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
-export const revalidate = 3600;
 
 export default async function Image() {
-  const [board, fonts] = await Promise.all([getEarnings(), ogFonts()]);
-  const intern = board.projects.find((p) => p.key === 'iitgtic.itsjeu.com');
-  const prizeTotal = HACKATHONS.reduce((s, h) => s + h.prize, 0);
-  const prizeMine = HACKATHONS.reduce((s, h) => s + myShare(h), 0);
-  const mine = prizeMine + (intern?.total ?? 0);
-  const whole = prizeTotal + (intern?.totalRevenue ?? intern?.total ?? 0);
+  const fonts = await ogFonts();
   const wins = HACKATHONS.filter((h) => h.result === 'Winner').length;
 
   const rows = [
-    ...(intern
-      ? [{ key: 'iitg', name: 'IIT Guwahati TIC', tag: 'Internship', when: 'Jul to Oct 2026', amount: inr(intern.total), of: intern.totalRevenue ? `of ${inr(intern.totalRevenue)}` : 'stipend', tagColor: AMBER }]
-      : []),
+    { key: 'iitg', name: 'IIT Guwahati TIC', tag: 'Internship', when: 'Jul to Oct 2026', right: 'Software Development', sub: 'two-intern team', tagColor: AMBER },
     ...HACKATHONS.map((h) => ({
       key: h.slug,
       name: h.name,
       tag: h.result,
       when: monthLabel(h.month),
-      amount: inr(myShare(h)),
-      of: h.team > 1 ? `of ${inr(h.prize)}` : 'solo',
+      right: h.place.length > 26 ? h.place.split(', ').pop()! : h.place,
+      sub: h.team > 1 ? `team of ${h.team}` : 'solo',
       tagColor: CORAL,
     })),
   ];
@@ -51,18 +41,16 @@ export default async function Image() {
             <div style={{ display: 'flex', color: AMBER }}>Logged.</div>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-            <div style={{ display: 'flex', fontSize: 24, color: MUTED }}>
-              1 internship · {HACKATHONS.length} hackathon podiums, {wins} wins
-            </div>
             <div style={{ display: 'flex', alignItems: 'baseline', gap: 12, fontSize: 24, color: MUTED }}>
-              <span style={{ fontFamily: 'Clash', fontSize: 46, letterSpacing: -1.5, color: INK }}>{inr(mine)}</span>
-              earned · {inr(whole)} in all
+              <span style={{ fontFamily: 'Clash', fontSize: 46, letterSpacing: -1.5, color: INK }}>{HACKATHONS.length} podiums</span>
+              {wins} wins
             </div>
+            <div style={{ display: 'flex', fontSize: 24, color: MUTED }}>1 internship at IIT Guwahati TIC</div>
           </div>
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', marginLeft: 'auto', width: 560, background: INK, borderRadius: 28, padding: '30px 32px', color: PAPER }}>
-          <div style={{ display: 'flex', fontSize: 20, color: AMBER }}>internship &amp; hackathons · my share</div>
+          <div style={{ display: 'flex', fontSize: 20, color: AMBER }}>internship &amp; hackathons</div>
           <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', flex: 1, marginTop: 14 }}>
             {rows.map((r, i) => (
               <div
@@ -76,8 +64,8 @@ export default async function Image() {
                   </span>
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', marginLeft: 'auto', gap: 4 }}>
-                  <span style={{ fontSize: 24, color: AMBER }}>{r.amount}</span>
-                  <span style={{ fontSize: 15, color: MUTED_DARK }}>{r.of}</span>
+                  <span style={{ fontSize: 18, color: '#e9e6dc' }}>{r.right}</span>
+                  <span style={{ fontSize: 15, color: MUTED_DARK }}>{r.sub}</span>
                 </div>
               </div>
             ))}

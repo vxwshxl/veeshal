@@ -30,9 +30,9 @@ export async function GET() {
 
 - [Home](${SITE}/): introduction, showreel, lifetime earnings, selected work, gallery, tech stack, contact
 - [Lifetime earnings](${SITE}/earnings): everything earned, projects and hackathon prizes, with total revenue beside it
-- [Projects and earnings](${SITE}/projects): every project in detail, with what each one earns, updated live
+- [Projects](${SITE}/projects): every project in detail
 - [Earnings API](${SITE}/api/earnings): the same earnings as JSON
-- [Timeline](${SITE}/timeline): the IIT Guwahati TIC internship and five hackathon podiums, with prize money
+- [Timeline](${SITE}/timeline): the IIT Guwahati TIC internship and five hackathon podiums
 - [Blogs](${SITE}/blogs): writing on JavaScript and web development
 - [ChaiCode](${SITE}/chaicode): notes from the ChaiCode cohort
 

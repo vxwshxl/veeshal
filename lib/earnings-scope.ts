@@ -1,8 +1,8 @@
 /**
  * Which earnings each board shows. Kept apart from lib/earnings.ts so the
  * client board can import it without the feed-reading server code.
- *   projects  client work and products (/projects)
- *   timeline  the internship and the hackathon prizes (/timeline)
+ *   projects  client work and products
+ *   timeline  the internship and the hackathon prizes
  *   lifetime  everything (/earnings, the home page)
  */
 export type Scope = 'projects' | 'timeline' | 'lifetime';
