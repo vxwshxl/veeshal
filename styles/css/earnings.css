@@ -282,7 +282,9 @@
 @media (max-width: 640px) {
   .earn-head > div { width: 100%; }
   .earn-pick, .earn-pick select { width: 100%; }
-  .earn-card h4 { white-space: normal; overflow: visible; line-height: 1.1; }
+  /* The name keeps its line; the badge moves under it when they don't fit. */
+  .earn-card-top { flex-wrap: wrap; row-gap: 10px; }
+  .earn-card h4 { flex: 1 0 auto; overflow: visible; }
   .earn-chart { padding-left: 40px; }
   .earn-grid-lines, .earn-bars { left: 40px; }
   .earn-x { font-size: 10px; }
