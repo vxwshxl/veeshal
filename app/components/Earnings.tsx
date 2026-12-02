@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import type { EarningsBoard, ProjectEarnings } from '@/lib/earnings';
 import { inScope, type Scope } from '@/lib/earnings-scope';
 
@@ -12,7 +12,9 @@ import { inScope, type Scope } from '@/lib/earnings-scope';
  *   timeline  the internship and hackathon prizes, since the first (/timeline)
  *   lifetime  everything since the first rupee (/earnings, home), with a
  *             Yearly view beside All time: the same month last year to this
- *             one, the way GitHub shows a year of contributions
+ *             one, the way GitHub shows a year of contributions. A source
+ *             with nothing in those months (the 2024 Ideathon) only shows
+ *             under All time.
  * Lifetime and timeline lead with my earnings and show total revenue beside
  * it: a team's whole prize, FlopShop's sales, or what I was paid.
  */
@@ -57,6 +59,116 @@ const earning = (p: ProjectEarnings) => p.total > 0 || p.runRate > 0;
 
 type Range = 'year' | 'all';
 
+/**
+ * A dropdown drawn by the page rather than the browser's own menu, so it
+ * matches the panel. Focus stays on the button; the arrow keys move through
+ * the options (aria-activedescendant), Enter or Space picks, Escape closes.
+ */
+function Dropdown<T extends string>({
+  value,
+  options,
+  onChange,
+  label,
+  className = '',
+}: {
+  value: T;
+  options: { value: T; label: string }[];
+  onChange: (v: T) => void;
+  /** What it picks, for screen readers ("Period"). */
+  label: string;
+  className?: string;
+}) {
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState(0);
+  const root = useRef<HTMLDivElement>(null);
+  const list = useRef<HTMLUListElement>(null);
+  const id = useId();
+  const selected = Math.max(0, options.findIndex((o) => o.value === value));
+
+  useEffect(() => {
+    if (!open) return;
+    const away = (e: PointerEvent) => {
+      if (!root.current?.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener('pointerdown', away);
+    return () => document.removeEventListener('pointerdown', away);
+  }, [open]);
+
+  // Keep the highlighted option in view in a long list.
+  useEffect(() => {
+    if (open) list.current?.children[active]?.scrollIntoView({ block: 'nearest' });
+  }, [open, active]);
+
+  const show = () => {
+    setActive(selected);
+    setOpen(true);
+  };
+  const choose = (i: number) => {
+    onChange(options[i].value);
+    setOpen(false);
+  };
+  const onKey = (e: KeyboardEvent<HTMLButtonElement>) => {
+    const last = options.length - 1;
+    if (!open) {
+      if (['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(e.key)) {
+        e.preventDefault();
+        show();
+      }
+      return;
+    }
+    if (e.key === 'ArrowDown') setActive((i) => Math.min(last, i + 1));
+    else if (e.key === 'ArrowUp') setActive((i) => Math.max(0, i - 1));
+    else if (e.key === 'Home') setActive(0);
+    else if (e.key === 'End') setActive(last);
+    else if (e.key === 'Enter' || e.key === ' ') choose(active);
+    else if (e.key === 'Escape' || e.key === 'Tab') {
+      setOpen(false);
+      if (e.key === 'Tab') return;
+    } else return;
+    e.preventDefault();
+  };
+
+  return (
+    <div ref={root} className={'earn-menu' + (open ? ' is-open' : '') + (className ? ` ${className}` : '')}>
+      <button
+        type="button"
+        role="combobox"
+        aria-label={label}
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-controls={`${id}-list`}
+        aria-activedescendant={open ? `${id}-${active}` : undefined}
+        className="earn-menu-btn"
+        onClick={() => (open ? setOpen(false) : show())}
+        onKeyDown={onKey}
+      >
+        <span>{options[selected]?.label}</span>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden>
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </button>
+      <ul ref={list} id={`${id}-list`} role="listbox" aria-label={label} className="earn-menu-list">
+        {options.map((o, i) => (
+          <li
+            key={o.value}
+            id={`${id}-${i}`}
+            role="option"
+            aria-selected={i === selected}
+            className={i === active ? 'is-active' : undefined}
+            onPointerMove={() => setActive(i)}
+            onClick={() => choose(i)}
+          >
+            {o.label}
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden>
+              <path d="M20 6 9 17l-5-5" />
+            </svg>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 /** What a source brought in that month: the business's sales, a whole prize, or what I was paid. */
 const revenueIn = (p: ProjectEarnings, month: string) => {
   const m = p.months.find((x) => x.month === month);
@@ -99,13 +211,16 @@ export default function Earnings({
   const [view, setView] = useState<'earned' | 'revenue'>('revenue');
   // Like "show investments": hide one-off payments to see the monthly trend at its own scale.
   const [withOnce, setWithOnce] = useState(true);
-  // Yearly (the last twelve months and this one) or All time; /projects is always its last year.
-  const [range, setRange] = useState<Range>('year');
+  // All time, or Yearly (this month and the twelve before); /projects is always its last year.
+  const [range, setRange] = useState<Range>('all');
   const ranged = scope !== 'projects';
-  const paying = board.projects.filter((p) => inScope(scope, p) && earning(p));
-  const shown = pick === 'all' ? paying : paying.filter((p) => p.key === pick);
-  const window = useMemo(() => windowFor(board, scope, paying, ranged ? range : 'all'), [board, scope, paying, ranged, range]);
+  const everyone = board.projects.filter((p) => inScope(scope, p) && earning(p));
+  const window = useMemo(() => windowFor(board, scope, everyone, ranged ? range : 'all'), [board, scope, everyone, ranged, range]);
   const inWindow = useMemo(() => new Set(window), [window]);
+  // The sources with something in the months shown: Yearly leaves out what came before it.
+  const paying = everyone.filter((p) => p.runRate > 0 || p.months.some((m) => m.earned > 0 && inWindow.has(m.month)));
+  const picked = paying.some((p) => p.key === pick) ? pick : 'all';
+  const shown = picked === 'all' ? paying : paying.filter((p) => p.key === picked);
 
   const columns = useMemo(
     () =>
@@ -200,30 +315,49 @@ export default function Earnings({
               )}
             </p>
           </div>
+          {/* Wide screens: two switches and the source menu. Phones: the switches
+              become two half-width menus, the source menu a full line under them. */}
           <div className="earn-controls">
           {ranged ? (
-            <div className="earn-view" role="group" aria-label="Period">
-              <button type="button" aria-pressed={range === 'year'} onClick={() => setRange('year')}>Yearly</button>
-              <button type="button" aria-pressed={range === 'all'} onClick={() => setRange('all')}>All time</button>
-            </div>
+            <>
+              <div className="earn-view is-wide" role="group" aria-label="Period">
+                <button type="button" aria-pressed={range === 'all'} onClick={() => setRange('all')}>All time</button>
+                <button type="button" aria-pressed={range === 'year'} onClick={() => setRange('year')}>Yearly</button>
+              </div>
+              <Dropdown
+                className="is-narrow"
+                label="Period"
+                value={range}
+                onChange={setRange}
+                options={[{ value: 'all', label: 'All time' }, { value: 'year', label: 'Yearly' }]}
+              />
+            </>
           ) : null}
           {hasRevenue ? (
-            <div className="earn-view" role="group" aria-label="Show">
-              <button type="button" aria-pressed={!byRevenue} onClick={() => setView('earned')}>My earnings</button>
-              <button type="button" aria-pressed={byRevenue} onClick={() => setView('revenue')}>Total revenue</button>
-            </div>
+            <>
+              <div className="earn-view is-wide" role="group" aria-label="Show">
+                <button type="button" aria-pressed={!byRevenue} onClick={() => setView('earned')}>My earnings</button>
+                <button type="button" aria-pressed={byRevenue} onClick={() => setView('revenue')}>Total revenue</button>
+              </div>
+              <Dropdown
+                className="is-narrow"
+                label="Show"
+                value={view}
+                onChange={setView}
+                options={[{ value: 'revenue', label: 'Total revenue' }, { value: 'earned', label: 'My earnings' }]}
+              />
+            </>
           ) : null}
-          <label className="earn-pick">
-            <span className="sr-only">Project</span>
-            <select value={pick} onChange={(e) => setPick(e.target.value)}>
-              <option value="all">{scope === 'projects' ? `All ${paying.length} projects` : `All ${paying.length} sources`}</option>
-              {paying.map((p) => (
-                <option key={p.key} value={p.key}>
-                  {p.name}
-                </option>
-              ))}
-            </select>
-          </label>
+          <Dropdown
+            className="earn-pick"
+            label={scope === 'projects' ? 'Project' : 'Source'}
+            value={picked}
+            onChange={setPick}
+            options={[
+              { value: 'all', label: scope === 'projects' ? `All ${paying.length} projects` : `All ${paying.length} sources` },
+              ...paying.map((p) => ({ value: p.key, label: p.name })),
+            ]}
+          />
           </div>
         </div>
 

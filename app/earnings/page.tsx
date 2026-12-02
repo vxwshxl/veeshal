@@ -26,7 +26,7 @@ import { timelineEntries } from '@/lib/timeline-data';
 export const dynamic = 'force-dynamic';
 
 const DESCRIPTION =
-  'Everything Veeshal D. Bodosa has earned from his work since February 2026: client projects, products and hackathon prizes, counted as his own share, with the total revenue the work brought in beside it. Updated live.';
+  'Everything Veeshal D. Bodosa has earned from his work since November 2024: client projects, products and hackathon prizes, counted as his own share, with the total revenue the work brought in beside it. Updated live.';
 
 const BANNER_ALT =
   'Lifetime earnings of Veeshal D. Bodosa in rupees: what he earned, the total revenue his work brought in, and where it comes from';

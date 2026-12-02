@@ -1,5 +1,5 @@
 /* ============================================================
-   EARNINGS BOARD (/projects): an ink panel with the year in bars,
+   EARNINGS BOARD (/earnings, home): an ink panel with the months in bars,
    then a card per paying project. Recurring income is solid amber,
    one-off payments are hatched.
    ============================================================ */
@@ -79,17 +79,80 @@
 .earn-sub > span { white-space: nowrap; }
 .earn-sub b { color: var(--paper); font-weight: 600; }
 
-.earn-pick select {
+/* --- the page's own dropdown (source pick; on phones the two switches too) --- */
+.earn-menu { position: relative; }
+.earn-menu-btn {
   appearance: none;
-  background: var(--ink-3) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23a39f92' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 42px;
+  background: var(--ink-3);
   color: var(--paper);
   border: 1px solid var(--line-dark);
   border-radius: 12px;
-  padding: 10px 36px 10px 14px;
+  padding: 10px 14px;
   font: 500 14px var(--font-body);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+.earn-menu-btn span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.earn-menu-btn svg { flex: none; color: var(--muted-dark); transition: transform 0.2s cubic-bezier(0.23, 1, 0.32, 1); }
+.earn-menu-btn:hover { border-color: rgba(248, 247, 243, 0.28); }
+.earn-menu-btn:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+.earn-menu.is-open .earn-menu-btn { border-color: var(--amber); }
+.earn-menu.is-open .earn-menu-btn svg { transform: rotate(180deg); }
+
+.earn-menu-list {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 30;
+  min-width: 100%;
+  max-height: min(420px, 70vh);
+  overflow-y: auto;
+  margin: 0;
+  padding: 5px;
+  list-style: none;
+  background: var(--ink-2);
+  border: 1px solid var(--line-dark);
+  border-radius: 14px;
+  box-shadow: 0 24px 48px -16px rgba(0, 0, 0, 0.6);
+  /* Opens from the button: a short fade and drop, closes the same way. */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px) scale(0.98);
+  transform-origin: top right;
+  transition: opacity 0.14s ease-out, transform 0.14s ease-out, visibility 0s linear 0.14s;
+}
+.earn-menu.is-open .earn-menu-list {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 0.14s ease-out, transform 0.18s cubic-bezier(0.23, 1, 0.32, 1), visibility 0s;
+}
+.earn-menu-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  color: #e9e6dc;
+  font: 500 14px var(--font-body);
+  white-space: nowrap;
   cursor: pointer;
 }
-.earn-pick select:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+.earn-menu-list li.is-active { background: rgba(248, 247, 243, 0.07); color: var(--paper); }
+.earn-menu-list li svg { flex: none; color: var(--amber); visibility: hidden; }
+.earn-menu-list li[aria-selected='true'] { color: var(--amber); }
+.earn-menu-list li[aria-selected='true'] svg { visibility: visible; }
+@media (prefers-reduced-motion: reduce) {
+  .earn-menu-list, .earn-menu.is-open .earn-menu-list, .earn-menu-btn svg { transition: none; }
+}
 
 /* --- the chart --- */
 .earn-chart {
@@ -323,7 +386,6 @@
 
 @media (max-width: 640px) {
   .earn-head > div { width: 100%; }
-  .earn-pick, .earn-pick select { width: 100%; }
   /* The name keeps its line; the badge moves under it when they don't fit. */
   .earn-card-top { flex-wrap: wrap; row-gap: 10px; }
   .earn-card h4 { flex: 1 0 auto; overflow: visible; }
@@ -412,10 +474,21 @@
 .earn-view button:hover { color: var(--paper); }
 .earn-view button[aria-pressed='true'] { background: var(--amber); color: var(--ink); }
 .earn-view button:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+.earn-menu.is-narrow { display: none; }
+.earn-pick { min-width: 180px; }
+/* Tablets: the controls take their own line under the figure, the switches
+   at their size and the source menu filling the rest. */
+@media (max-width: 1024px) {
+  .earn-controls { width: 100%; flex-wrap: nowrap; }
+  .earn-pick { flex: 1 1 auto; min-width: 0; }
+}
+/* Phones: period and view as two half-width menus, the source menu under them. */
 @media (max-width: 640px) {
-  .earn-controls { width: 100%; }
-  .earn-view { width: 100%; }
-  .earn-view button { flex: 1 1 0; }
+  .earn-controls { flex-wrap: wrap; }
+  .earn-view.is-wide { display: none; }
+  .earn-menu.is-narrow { display: block; flex: 1 1 calc(50% - 4px); min-width: 0; }
+  .earn-menu.is-narrow .earn-menu-list { left: 0; right: auto; transform-origin: top left; }
+  .earn-pick { flex: 1 1 100%; }
 }
 
 /* --- revenue view: bars split by source, then the split as one bar and a list --- */
