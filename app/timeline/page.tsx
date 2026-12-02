@@ -2,12 +2,17 @@ import type { Metadata } from 'next';
 import '@/styles/css/v2.css';
 import '@/styles/css/v2-sub.css';
 import '@/styles/css/timelineStyles.css';
+import '@/styles/css/earnings.css';
 import '@/styles/css/rework.css';
 import { sbFetch } from '@/lib/supabase';
 import { ASSET_VERSION } from '@/lib/version';
 import { IITGTIC_TITLE, TIMELINE_EXTRAS } from '@/lib/timeline';
 import Scripts from '../Scripts';
 import SubShell from '../components/SubShell';
+import Earnings from '../components/Earnings';
+import { getEarnings } from '@/lib/earnings';
+import { WORK } from '@/lib/work';
+import { sbAsset } from '@/lib/supabase';
 
 // Always render with fresh Supabase data, so an edit shows on the next load.
 export const dynamic = 'force-dynamic';
@@ -79,6 +84,8 @@ function Inline({ text }: { text: string }) {
 }
 
 export default async function Timeline() {
+  const board = await getEarnings();
+  const icons = Object.fromEntries(board.projects.map((p) => [p.key, WORK[p.key] ? sbAsset(WORK[p.key].icon) : null]));
   let items = await sbFetch<Ev>('timeline_events', 'select=*&visible=eq.true&order=sort');
   if (!items) items = FALLBACK;
   const web = await webCopies([...new Set(items.flatMap((ev) => parseImages(ev.images)))]);
@@ -93,6 +100,9 @@ export default async function Timeline() {
             </div>
             <h1>Glory<br />Logged.</h1>
           </div>
+
+          {/* What the internship and the hackathons earned: my share, and the whole. */}
+          <Earnings board={board} icons={icons} scope="timeline" />
 
           <div className="timeline-progress-wrapper" id="timelineProgressWrapper">
             <svg id="snakeSvg" className="snake-svg" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">

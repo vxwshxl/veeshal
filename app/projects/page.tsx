@@ -181,7 +181,7 @@ function Case({ item, num, earns }: { item: WorkItem; num: string; earns?: Proje
               <dd>
                 {earns.kind === 'recurring'
                   ? `₹${Math.round(earns.runRate).toLocaleString('en-IN')}/mo`
-                  : `₹${Math.round(earns.total).toLocaleString('en-IN')} one-time`}
+                  : `₹${Math.round(earns.total).toLocaleString('en-IN')} ${earns.badge ?? 'one-time'}`}
               </dd>
             </div>
           ) : null}

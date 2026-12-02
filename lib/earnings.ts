@@ -14,12 +14,18 @@
  *   revenue  the business's own sales that month, when it is worth showing
  *   run_rate what a normal month brings now; else the last full month's earned
  *
- * A project with no feed (a one-off build) is entered by hand below. To add a
+ * Hackathon prizes come from lib/prizes.ts: my share is the earning, the
+ * full prize the revenue. A project with no feed (a one-off build) is entered
+ * by hand below. To add a
  * project: give it a feed that follows the contract, and a line in SOURCES.
  * A feed that is down is shown as unavailable, never as zero earnings.
  */
 
+import { HACKATHONS, myShare } from '@/lib/prizes';
+
 export type Kind = 'recurring' | 'one_time';
+/** A project (client work, a product) or a hackathon prize. */
+export type Group = 'project' | 'hackathon';
 export type EarnMonth = { month: string; earned: number; gross?: number; revenue?: number };
 
 type Feed = {
@@ -39,18 +45,28 @@ type Source = {
   kind: Kind;
   /** The project's own /api/earnings. */
   feed?: string;
-  /** Payments entered by hand, for work with no feed. */
-  manual?: { month: string; earned: number; note?: string }[];
+  /** Payments entered by hand, for work with no feed. `revenue` is the whole
+   *  amount when mine is a share of it (a prize split with a team). */
+  manual?: { month: string; earned: number; revenue?: number; note?: string }[];
+  group?: Group;
+  /** Hackathons: team size and placing. */
+  team?: number;
+  result?: string;
+  /** Card wording for a one-off, e.g. 'stipend' (default 'one-time'), and its figure's label. */
+  badge?: string;
+  earnedLabel?: string;
 };
 
 export const SOURCES: Source[] = [
   {
     key: 'iitgtic.itsjeu.com',
     name: 'IIT Guwahati TIC',
-    line: 'Website, jobs board and consoles for an incubator',
+    line: 'Internship, Jul – Oct 2026: the admin console, APIs and database',
     url: 'https://iitgtic.itsjeu.com',
     kind: 'one_time',
-    manual: [{ month: '2026-12', earned: 80000, note: 'Build and handover' }],
+    badge: 'stipend',
+    earnedLabel: 'Stipend',
+    manual: [{ month: '2026-12', earned: 80000, note: 'Internship stipend, paid after handover' }],
   },
   {
     key: 'flopshop.okhrang.com',
@@ -85,7 +101,22 @@ export const SOURCES: Source[] = [
     kind: 'recurring',
     feed: 'https://okhrang.com/api/earnings',
   },
+  // Hackathon prizes: my share counts as earnings, the full prize as revenue.
+  ...HACKATHONS.map(
+    (h): Source => ({
+      key: `hackathon/${h.slug}`,
+      name: h.name,
+      line: `${h.result} · ${h.place}`,
+      url: '/timeline',
+      kind: 'one_time',
+      group: 'hackathon',
+      team: h.team,
+      result: h.result,
+      manual: [{ month: h.month, earned: myShare(h), revenue: h.prize }],
+    })
+  ),
 ];
+
 
 export type ProjectEarnings = {
   key: string;
@@ -100,6 +131,10 @@ export type ProjectEarnings = {
   runRate: number;
   labels: { earned: string; gross: string | null; revenue: string | null };
   available: boolean;
+  group: Group;
+  team?: number;
+  result?: string;
+  badge?: string;
 };
 
 export type EarningsBoard = {
@@ -107,10 +142,14 @@ export type EarningsBoard = {
   updated: string;
   /** The last 12 months, oldest first (YYYY-MM, India time). */
   window: string[];
+  /** Every source: projects and hackathon prizes (see `group`). */
   projects: ProjectEarnings[];
+  /** Projects only: what /projects and its share banner show. */
   total: number;
   total12: number;
   monthlyRate: number;
+  /** Everything, hackathons included: mine, and the whole the work brought in. */
+  lifetime: { earned: number; revenue: number; since: string | null };
 };
 
 /** YYYY-MM in India time, `back` months before now. */
@@ -153,7 +192,7 @@ export async function getEarnings(): Promise<EarningsBoard> {
             ...(m.gross != null ? { gross: Number(m.gross) } : {}),
             ...(m.revenue != null ? { revenue: Number(m.revenue) } : {}),
           }))
-        : (src.manual ?? []).map((m) => ({ month: m.month, earned: m.earned }));
+        : (src.manual ?? []).map((m) => ({ month: m.month, earned: m.earned, ...(m.revenue != null ? { revenue: m.revenue } : {}) }));
       months.sort((a, b) => a.month.localeCompare(b.month));
       const total = round(months.reduce((s, m) => s + m.earned, 0));
       const hasGross = months.some((m) => m.gross != null);
@@ -171,12 +210,19 @@ export async function getEarnings(): Promise<EarningsBoard> {
         totalGross: hasGross ? round(months.reduce((s, m) => s + (m.gross ?? 0), 0)) : null,
         totalRevenue: hasRevenue ? round(months.reduce((s, m) => s + (m.revenue ?? 0), 0)) : null,
         runRate: kind === 'recurring' ? round(feed?.run_rate ?? lastFull?.earned ?? 0) : 0,
-        labels: {
-          earned: feed?.labels?.earned ?? 'Earned',
-          gross: hasGross ? feed?.labels?.gross ?? 'Gross' : null,
-          revenue: hasRevenue ? feed?.labels?.revenue ?? 'Revenue' : null,
-        },
+        labels:
+          src.group === 'hackathon'
+            ? { earned: (src.team ?? 1) > 1 ? `My share (1 of ${src.team})` : 'My prize', gross: null, revenue: (src.team ?? 1) > 1 ? 'Prize' : null }
+            : {
+                earned: feed?.labels?.earned ?? src.earnedLabel ?? 'Earned',
+                gross: hasGross ? feed?.labels?.gross ?? 'Gross' : null,
+                revenue: hasRevenue ? feed?.labels?.revenue ?? 'Revenue' : null,
+              },
         available: !src.feed || !!feed,
+        group: src.group ?? 'project',
+        team: src.team,
+        result: src.result,
+        badge: src.badge,
       };
     })
   );
@@ -185,13 +231,21 @@ export async function getEarnings(): Promise<EarningsBoard> {
   projects.sort((a, b) => b.total - a.total || (a.kind === 'recurring' ? -1 : 1) - (b.kind === 'recurring' ? -1 : 1));
 
   const inWindow = new Set(window);
+  const work = projects.filter((p) => p.group === 'project');
+  const firsts = projects.flatMap((p) => p.months.filter((m) => m.earned > 0).map((m) => m.month)).sort();
   return {
     currency: 'INR',
     updated: new Date().toISOString(),
     window,
     projects,
-    total: round(projects.reduce((s, p) => s + p.total, 0)),
-    total12: round(projects.reduce((s, p) => s + p.months.filter((m) => inWindow.has(m.month)).reduce((t, m) => t + m.earned, 0), 0)),
-    monthlyRate: round(projects.reduce((s, p) => s + p.runRate, 0)),
+    total: round(work.reduce((s, p) => s + p.total, 0)),
+    total12: round(work.reduce((s, p) => s + p.months.filter((m) => inWindow.has(m.month)).reduce((t, m) => t + m.earned, 0), 0)),
+    monthlyRate: round(work.reduce((s, p) => s + p.runRate, 0)),
+    lifetime: {
+      earned: round(projects.reduce((s, p) => s + p.total, 0)),
+      // The whole each one brought in: a full prize, FlopShop's sales, or what I was paid.
+      revenue: round(projects.reduce((s, p) => s + (p.totalRevenue ?? p.total), 0)),
+      since: firsts[0] ?? null,
+    },
   };
 }

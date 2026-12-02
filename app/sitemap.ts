@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     page('/', 1, 'weekly'),
     page('/projects', 0.9, 'daily'),
+    page('/earnings', 0.8, 'daily'),
     page('/timeline', 0.7, 'monthly'),
     page('/blogs', 0.7, 'weekly'),
     page('/chaicode', 0.6, 'monthly'),

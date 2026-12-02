@@ -304,22 +304,24 @@ export default async function Home() {
           </div>
         </section>
 
-        {/* ===================== PAYING PROJECTS ===================== */}
-        <section id="paying" className="paying-home" aria-label="Paying projects">
+        {/* ===================== LIFETIME EARNINGS ===================== */}
+        <section id="paying" className="paying-home" aria-label="Lifetime earnings">
           <div className="section-head">
             <div>
-              <p className="section-kicker"><span className="idx">02</span> paying projects</p>
+              <p className="section-kicker"><span className="idx">02</span> earnings</p>
               <h2 className="section-title">
-                <span className="word">work that</span> <span className="word amber">pays</span>
+                <span className="word">lifetime</span> <span className="word amber">earnings</span>
               </h2>
             </div>
             <div className="section-note paying-note">
-              <p><b>₹{Math.round(board.monthlyRate).toLocaleString('en-IN')}</b>/mo recurring · ₹{Math.round(board.total).toLocaleString('en-IN')} earned so far</p>
-              <a href="/projects#earnings" className="btn-pill">view more <span className="arr">→</span></a>
+              <p>
+                <b>₹{Math.round(board.lifetime.earned).toLocaleString('en-IN')}</b> my earnings · ₹{Math.round(board.lifetime.revenue).toLocaleString('en-IN')} total revenue
+              </p>
+              <a href="/earnings" className="btn-pill">view more <span className="arr">→</span></a>
             </div>
           </div>
           <div className="earn earn-home">
-            <PayingProjects board={board} icons={earnIcons} cardsOnly dialogs={earnDialogs} />
+            <PayingProjects board={board} icons={earnIcons} cardsOnly dialogs={earnDialogs} scope="lifetime" />
           </div>
         </section>
 

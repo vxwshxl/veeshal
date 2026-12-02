@@ -2,11 +2,17 @@
 
 import { useMemo, useState, type ReactNode } from 'react';
 import type { EarningsBoard, ProjectEarnings } from '@/lib/earnings';
+import { inScope, type Scope } from '@/lib/earnings-scope';
 
 /**
- * What the projects earn: the last twelve months as bars (recurring income
- * solid, one-off payments hatched), then one card per paying project, most
- * earned first. Figures come from veeshal.me/api/earnings.
+ * What the work earns, from veeshal.me/api/earnings. Bars by month (recurring
+ * income solid, one-off payments hatched, hackathon prizes in coral), then a
+ * card per source, most earned first. `scope` picks the board:
+ *   projects  the last 12 months of client work and products (/projects)
+ *   timeline  the internship and hackathon prizes, since the first (/timeline)
+ *   lifetime  everything since the first rupee (/earnings, home)
+ * Lifetime and timeline lead with my earnings and show total revenue beside
+ * it: a team's whole prize, FlopShop's sales, or what I was paid.
  */
 
 const inr = (n: number) => '₹' + Math.round(n).toLocaleString('en-IN');
@@ -20,37 +26,69 @@ const monthName = (key: string, style: 'short' | 'long' = 'short') => {
   return style === 'long' ? `${LONG[m - 1]} ${y}` : SHORT[m - 1];
 };
 
+/** Every month from `from` to `to`, inclusive (YYYY-MM). */
+function monthsBetween(from: string, to: string): string[] {
+  const out: string[] = [];
+  let [y, m] = from.split('-').map(Number);
+  const [ty, tm] = to.split('-').map(Number);
+  while (y < ty || (y === ty && m <= tm)) {
+    out.push(`${y}-${String(m).padStart(2, '0')}`);
+    m += 1;
+    if (m > 12) { m = 1; y += 1; }
+  }
+  return out;
+}
+
+const earning = (p: ProjectEarnings) => p.total > 0 || p.runRate > 0;
+
+/** The months a board spans: the last year for projects, else since the first earning. */
+function windowFor(board: EarningsBoard, scope: Scope, items: ProjectEarnings[]) {
+  if (scope === 'projects') return board.window;
+  const first = items.flatMap((p) => p.months.filter((m) => m.earned > 0).map((m) => m.month)).sort()[0];
+  const last = board.window[board.window.length - 1];
+  return first && first < last ? monthsBetween(first, last) : board.window;
+}
+
 export default function Earnings({
   board,
   icons,
   dialogs = {},
+  scope = 'projects',
 }: {
   board: EarningsBoard;
   icons: Record<string, string | null>;
   /** Project key -> the id of its details popup on this page. */
   dialogs?: Record<string, string>;
+  scope?: Scope;
 }) {
   const [pick, setPick] = useState<string>('all');
   // Like "show investments": hide one-off payments to see the monthly trend at its own scale.
   const [withOnce, setWithOnce] = useState(true);
-  const paying = board.projects.filter((p) => p.total > 0 || p.runRate > 0);
+  const paying = board.projects.filter((p) => inScope(scope, p) && earning(p));
   const shown = pick === 'all' ? paying : paying.filter((p) => p.key === pick);
+  const window = useMemo(() => windowFor(board, scope, paying), [board, scope, paying]);
 
   const columns = useMemo(
     () =>
-      board.window.map((month) => {
+      window.map((month) => {
         const parts = shown
           .map((p) => ({ p, earned: p.months.find((m) => m.month === month)?.earned ?? 0 }))
           .filter((x) => x.earned > 0 && (withOnce || x.p.kind === 'recurring'));
         const recurring = parts.filter((x) => x.p.kind === 'recurring').reduce((s, x) => s + x.earned, 0);
-        const once = parts.filter((x) => x.p.kind === 'one_time').reduce((s, x) => s + x.earned, 0);
-        return { month, parts, recurring, once, total: recurring + once };
+        const once = parts.filter((x) => x.p.kind === 'one_time' && x.p.group === 'project').reduce((s, x) => s + x.earned, 0);
+        const prize = parts.filter((x) => x.p.group === 'hackathon').reduce((s, x) => s + x.earned, 0);
+        return { month, parts, recurring, once, prize, total: recurring + once + prize };
       }),
-    [board.window, shown, withOnce]
+    [window, shown, withOnce]
   );
   const peak = Math.max(1, ...columns.map((c) => c.total));
-  const total12 = columns.reduce((s, c) => s + c.total, 0);
+  const inChart = columns.reduce((s, c) => s + c.total, 0);
   const rate = shown.reduce((s, p) => s + p.runRate, 0);
+  const mine = shown.reduce((s, p) => s + p.total, 0);
+  const revenue = shown.reduce((s, p) => s + (p.totalRevenue ?? p.total), 0);
+  const has = { rec: paying.some((p) => p.kind === 'recurring'), once: paying.some((p) => p.kind === 'one_time' && p.group === 'project'), prize: paying.some((p) => p.group === 'hackathon') };
+  const long = window.length > 14;
+  const since = window[0];
 
   if (!paying.length) return null;
 
@@ -58,20 +96,33 @@ export default function Earnings({
     <section className="earn" id="earnings" aria-label="Earnings">
       <div className="earn-panel">
         <div className="earn-head">
-          <div>
-            <p className="earn-kicker">earnings — live</p>
-            <h2 className="earn-total">
-              {inr(total12)} <span>in 12 months</span>
-            </h2>
-            <p className="earn-sub">
-              {rate > 0 ? <><b>{inr(rate)}</b>/mo recurring · </> : null}
-              {inr(shown.reduce((s, p) => s + p.total, 0))} all time
-            </p>
-          </div>
+          {scope === 'projects' ? (
+            <div>
+              <p className="earn-kicker">earnings — live</p>
+              <h2 className="earn-total">
+                {inr(inChart)} <span>in 12 months</span>
+              </h2>
+              <p className="earn-sub">
+                {rate > 0 ? <><b>{inr(rate)}</b>/mo recurring · </> : null}
+                {inr(mine)} all time
+              </p>
+            </div>
+          ) : (
+            <div>
+              <p className="earn-kicker">{scope === 'timeline' ? 'internship & hackathons — live' : 'lifetime earnings — live'}</p>
+              <h2 className="earn-total">
+                {inr(mine)} <span>my earnings since {monthName(since, 'long')}</span>
+              </h2>
+              <p className="earn-sub">
+                <b>{inr(revenue)}</b> total revenue
+                {rate > 0 ? <> · <b>{inr(rate)}</b>/mo recurring</> : null}
+              </p>
+            </div>
+          )}
           <label className="earn-pick">
             <span className="sr-only">Project</span>
             <select value={pick} onChange={(e) => setPick(e.target.value)}>
-              <option value="all">{paying.length} projects</option>
+              <option value="all">{scope === 'projects' ? `${paying.length} projects` : `All ${paying.length}`}</option>
               {paying.map((p) => (
                 <option key={p.key} value={p.key}>
                   {p.name}
@@ -87,14 +138,15 @@ export default function Earnings({
             <span data-v={compact(peak / 2)} />
             <span data-v="₹0" />
           </div>
-          <div className="earn-bars">
+          <div className="earn-bars" style={{ gridTemplateColumns: `repeat(${columns.length}, minmax(0, 1fr))` }}>
             {columns.map((c) => (
               <div key={c.month} className="earn-col" tabIndex={c.total ? 0 : -1}>
                 <div className="earn-stack" style={{ height: `${(c.total / peak) * 100}%` }}>
+                  {c.prize > 0 && <div className="earn-prize-bar" style={{ flexGrow: c.prize }} />}
                   {c.once > 0 && <div className="earn-once" style={{ flexGrow: c.once }} />}
                   {c.recurring > 0 && <div className="earn-rec" style={{ flexGrow: c.recurring }} />}
                 </div>
-                <span className="earn-x">{monthName(c.month)}</span>
+                <span className="earn-x">{long ? (c.month.endsWith('-01') ? `'${c.month.slice(2, 4)}` : monthName(c.month).slice(0, 1)) : monthName(c.month)}</span>
                 {c.total > 0 && (
                   <div className="earn-tip" role="tooltip">
                     <p className="earn-tip-h">{monthName(c.month, 'long')}</p>
@@ -118,22 +170,23 @@ export default function Earnings({
         </div>
 
         <div className="earn-legend">
-          <span><i className="earn-key-rec" /> Recurring</span>
-          <span><i className="earn-key-once" /> One-time</span>
+          {has.rec ? <span><i className="earn-key-rec" /> Recurring</span> : null}
+          {has.once ? <span><i className="earn-key-once" /> One-time</span> : null}
+          {has.prize ? <span><i className="earn-key-prize" /> Hackathon prizes</span> : null}
           <label className="earn-toggle">
             <input type="checkbox" checked={withOnce} onChange={(e) => setWithOnce(e.target.checked)} /> Show one-time
           </label>
         </div>
       </div>
 
-      <PayingProjects board={board} icons={icons} dialogs={dialogs} />
+      <PayingProjects board={board} icons={icons} dialogs={dialogs} scope={scope} window={window} />
     </section>
   );
 }
 
 /**
- * The paying projects as cards, most earned first. On /projects it sits under
- * the chart; the home page shows it on its own with a link to the full board.
+ * The cards, most earned first, grouped: projects, then hackathon prizes.
+ * On /projects they sit under the chart; the home page shows them on their own.
  */
 export function PayingProjects({
   board,
@@ -141,6 +194,8 @@ export function PayingProjects({
   moreHref,
   cardsOnly = false,
   dialogs = {},
+  scope = 'projects',
+  window,
 }: {
   board: EarningsBoard;
   icons: Record<string, string | null>;
@@ -148,36 +203,108 @@ export function PayingProjects({
   dialogs?: Record<string, string>;
   /** When set: a summary line and a "view more" link on the right. */
   moreHref?: string;
-  /** Just the cards (the home page puts its own heading above them). */
+  /** No top heading (the page puts its own above the cards). */
   cardsOnly?: boolean;
+  scope?: Scope;
+  /** The months the sparklines span; the board's own when left out. */
+  window?: string[];
 }) {
-  const paying = board.projects.filter((p) => p.total > 0 || p.runRate > 0);
+  const paying = board.projects.filter((p) => inScope(scope, p) && earning(p));
   if (!paying.length) return null;
+  const span = window ?? windowFor(board, scope, paying);
+  const projects = paying.filter((p) => p.group === 'project');
+  const prizes = paying.filter((p) => p.group === 'hackathon');
+  const groups =
+    scope === 'projects'
+      ? [{ title: 'Paying projects', items: projects }]
+      : [
+          { title: scope === 'timeline' ? 'Internship' : 'Projects', items: projects },
+          { title: 'Hackathon prizes', items: prizes },
+        ].filter((g) => g.items.length);
+  const single = groups.length === 1;
+
   return (
     <>
-      {cardsOnly ? null : <div className={'earn-cards-head' + (moreHref ? ' is-home' : '')}>
-        <div>
-          <h3>Paying projects</h3>
-          {moreHref ? (
-            <p className="earn-cards-sub">
-              <b>{inr(board.monthlyRate)}</b>/mo recurring · {inr(board.total)} earned so far
-            </p>
-          ) : null}
+      {groups.map((g, gi) => (
+        <div key={g.title} className="earn-group">
+          {cardsOnly && single ? null : (
+            <div className={'earn-cards-head' + (moreHref && gi === 0 ? ' is-home' : '') + (gi > 0 ? ' is-sub' : '')}>
+              <div>
+                <h3>{g.title}</h3>
+                {moreHref && gi === 0 ? (
+                  <p className="earn-cards-sub">
+                    <b>{inr(board.monthlyRate)}</b>/mo recurring · {inr(board.total)} earned so far
+                  </p>
+                ) : g.items[0]?.group === 'hackathon' ? (
+                  <p className="earn-cards-sub">
+                    My share <b>{inr(g.items.reduce((s, p) => s + p.total, 0))}</b> of {inr(g.items.reduce((s, p) => s + (p.totalRevenue ?? p.total), 0))} won with teams
+                  </p>
+                ) : null}
+              </div>
+              {moreHref && gi === 0 ? (
+                <a className="btn-pill earn-more" href={moreHref}>
+                  view more <span className="arr">→</span>
+                </a>
+              ) : (
+                <span>{g.items.length}</span>
+              )}
+            </div>
+          )}
+          <div className="earn-cards">
+            {g.items.map((p, i) =>
+              p.group === 'hackathon' ? (
+                <PrizeCard key={p.key} p={p} rank={i + 1} link={scope !== 'timeline'} />
+              ) : (
+                <Card key={p.key} p={p} icon={icons[p.key] ?? null} window={span} rank={i + 1} dialog={dialogs[p.key]} />
+              )
+            )}
+          </div>
         </div>
-        {moreHref ? (
-          <a className="btn-pill earn-more" href={moreHref}>
-            view more <span className="arr">→</span>
-          </a>
-        ) : (
-          <span>{paying.length}</span>
-        )}
-      </div>}
-      <div className="earn-cards">
-        {paying.map((p, i) => (
-          <Card key={p.key} p={p} icon={icons[p.key] ?? null} window={board.window} rank={i + 1} dialog={dialogs[p.key]} />
-        ))}
-      </div>
+      ))}
     </>
+  );
+}
+
+const SHORT_MONTH = (key: string) => `${SHORT[Number(key.slice(5, 7)) - 1]} ${key.slice(0, 4)}`;
+
+/** A hackathon prize: the placing, my share (what counts), the whole prize and the team. */
+function PrizeCard({ p, rank, link }: { p: ProjectEarnings; rank: number; link: boolean }) {
+  const won = p.months.find((m) => m.earned > 0)?.month;
+  const body = (
+    <>
+      <div className="earn-card-top">
+        <span className="earn-rank">{String(rank).padStart(2, '0')}</span>
+        <h4>{p.name}</h4>
+        <span className="earn-badge is-prize">{p.result}</span>
+      </div>
+      <p className="earn-line">
+        {p.line.split(' · ').slice(1).join(' · ')}
+        {won ? ` · ${SHORT_MONTH(won)}` : ''}
+      </p>
+      <dl className="earn-figs">
+        <div>
+          <dt>{p.labels.earned}</dt>
+          <dd>{inr(p.total)}</dd>
+        </div>
+        {p.labels.revenue && p.totalRevenue != null ? (
+          <div>
+            <dt>{p.labels.revenue}</dt>
+            <dd>{inr(p.totalRevenue)}</dd>
+          </div>
+        ) : null}
+        <div>
+          <dt>Team</dt>
+          <dd>{(p.team ?? 1) > 1 ? `${p.team} people` : 'Solo'}</dd>
+        </div>
+      </dl>
+    </>
+  );
+  return link ? (
+    <a className="earn-card earn-prize" href="/timeline">
+      {body}
+    </a>
+  ) : (
+    <div className="earn-card earn-prize is-static">{body}</div>
   );
 }
 
@@ -198,7 +325,7 @@ function Card({ p, icon, window, rank, dialog }: { p: ProjectEarnings; icon: str
         {icon ? <img className="earn-icon" src={icon} alt="" loading="lazy" /> : null}
         <h4>{p.name}</h4>
         <span className={'earn-badge' + (p.kind === 'one_time' ? ' is-once' : '')}>
-          {p.kind === 'recurring' ? <>{inr(p.runRate)}/mo</> : <>{inr(p.total)} one-time</>}
+          {p.kind === 'recurring' ? <>{inr(p.runRate)}/mo</> : <>{inr(p.total)} {p.badge ?? 'one-time'}</>}
         </span>
       </div>
       <p className="earn-line">{p.line}</p>

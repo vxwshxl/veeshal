@@ -340,3 +340,22 @@
 @media (max-width: 640px) {
   .paying-note, .paying-note .btn-pill { width: 100%; }
 }
+
+/* --- hackathon prizes: coral, the brand's second accent --- */
+.earn-prize-bar { min-height: 3px; background: var(--coral); }
+.earn-key-prize { background: var(--coral); }
+.earn-badge.is-prize {
+  background: transparent;
+  color: var(--coral);
+  box-shadow: inset 0 0 0 1.5px var(--coral);
+}
+.earn-card.earn-prize { padding-bottom: 20px; }
+.earn-card.earn-prize .earn-figs div:first-child dd { color: var(--amber); }
+.earn-card.is-static { cursor: default; }
+.earn-card.is-static:hover { transform: none; box-shadow: none; }
+
+/* groups of cards: projects, then hackathon prizes */
+.earn-group + .earn-group { margin-top: clamp(20px, 3vw, 32px); }
+.earn-cards-head.is-sub { margin-top: 0; }
+.earn-cards-head .earn-cards-sub { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
+.earn-cards-head .earn-cards-sub b { color: var(--ink); font-weight: 600; }

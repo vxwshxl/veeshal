@@ -13,7 +13,8 @@ const inr = (n: number) => '₹' + Math.round(n).toLocaleString('en-IN');
 
 export async function GET() {
   const [board, work, links] = await Promise.all([getEarnings(), allWork(), socialLinks()]);
-  const paying = board.projects.filter((p) => p.total > 0);
+  const paying = board.projects.filter((p) => p.total > 0 && p.group === 'project');
+  const prizes = board.projects.filter((p) => p.group === 'hackathon');
   const byCat = (cat: string) => work.filter((w) => w.cat === cat);
   const line = (w: (typeof work)[number]) => {
     const link = w.url ?? w.video ?? w.image ?? `${SITE}/projects`;
@@ -27,18 +28,29 @@ export async function GET() {
 
 ## Pages
 
-- [Home](${SITE}/): introduction, showreel, paying projects, selected work, gallery, tech stack, contact
+- [Home](${SITE}/): introduction, showreel, lifetime earnings, selected work, gallery, tech stack, contact
+- [Lifetime earnings](${SITE}/earnings): everything earned, projects and hackathon prizes, with total revenue beside it
 - [Projects and earnings](${SITE}/projects): every project in detail, with what each one earns, updated live
 - [Earnings API](${SITE}/api/earnings): the same earnings as JSON
 - [Timeline](${SITE}/timeline): milestones and achievements
 - [Blogs](${SITE}/blogs): writing on JavaScript and web development
 - [ChaiCode](${SITE}/chaicode): notes from the ChaiCode cohort
 
-## Earnings (live, in Indian rupees)
+## Lifetime earnings (live, in Indian rupees)
 
-- Earned so far: ${inr(board.total)}; in the last 12 months: ${inr(board.total12)}
+- My earnings, all sources: ${inr(board.lifetime.earned)} (only my share of team prizes)
+- Total revenue the work brought in: ${inr(board.lifetime.revenue)} (whole prizes, client payments, FlopShop's sales)
+- Full board: ${SITE}/earnings
+
+## Project earnings
+
+- Earned from projects so far: ${inr(board.total)}; in the last 12 months: ${inr(board.total12)}
 - Recurring: ${inr(board.monthlyRate)} a month
 ${paying.map((p) => `- ${p.name}: ${p.kind === 'recurring' ? `${inr(p.runRate)}/month recurring, ${inr(p.total)} so far` : `${inr(p.total)} one-time`}. ${p.line}.`).join('\n')}
+
+## Hackathon prizes
+
+${prizes.map((p) => `- ${p.name} (${p.result}): ${inr(p.totalRevenue ?? p.total)} prize${(p.team ?? 1) > 1 ? `, team of ${p.team}, my share ${inr(p.total)}` : ', solo'}. ${p.line.split(' · ').slice(1).join(' · ')}.`).join('\n')}
 
 ## Development
 

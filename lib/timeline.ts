@@ -21,9 +21,28 @@ export type TimelineExtra = {
   pdf?: { label: string; href: string; title: string };
 };
 
+import { HACKATHONS, myShare } from '@/lib/prizes';
+
 export const IITGTIC_TITLE = 'Internship at IIT Guwahati Technology Incubation Centre';
 
+const inr = (n: number) => '₹' + Math.round(n).toLocaleString('en-IN');
+
+/** Prize rows for each hackathon, from lib/prizes.ts (the same list the earnings board counts). */
+const PRIZE_EXTRAS: Record<string, TimelineExtra> = Object.fromEntries(
+  HACKATHONS.map((h) => [
+    h.title,
+    {
+      details: [
+        { label: 'Prize won', value: inr(h.prize), sub: h.result },
+        { label: 'Team', value: h.team > 1 ? `${h.team} people` : 'Solo' },
+        { label: 'My share', value: inr(myShare(h)), sub: h.team > 1 ? `1 of ${h.team}, counted in my earnings` : 'counted in my earnings', wide: true },
+      ],
+    },
+  ])
+);
+
 export const TIMELINE_EXTRAS: Record<string, TimelineExtra> = {
+  ...PRIZE_EXTRAS,
   [IITGTIC_TITLE]: {
     details: [
       { label: 'Role', value: 'Software Development Intern', sub: 'Admin console, backend and database' },

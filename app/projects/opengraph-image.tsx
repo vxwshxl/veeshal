@@ -42,7 +42,7 @@ export default async function Image() {
   const cols = board.window.map((month) => {
     let rec = 0;
     let once = 0;
-    for (const p of board.projects) {
+    for (const p of board.projects.filter((x) => x.group === 'project')) {
       const e = p.months.find((m) => m.month === month)?.earned ?? 0;
       if (p.kind === 'recurring') rec += e;
       else once += e;
