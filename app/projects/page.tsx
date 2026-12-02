@@ -73,7 +73,7 @@ export default async function Projects() {
           </div>
         </section>
 
-        <Earnings board={board} icons={icons} />
+        <Earnings board={board} icons={icons} dialogs={Object.fromEntries(projects.map((it) => [workKey({ url: it.url, video: it.video }), it.id]))} />
 
         <div className="filter-bar">
           <span className="lbl">filter /</span>

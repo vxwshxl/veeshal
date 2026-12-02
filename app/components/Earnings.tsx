@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import type { EarningsBoard, ProjectEarnings } from '@/lib/earnings';
 
 /**
@@ -20,7 +20,16 @@ const monthName = (key: string, style: 'short' | 'long' = 'short') => {
   return style === 'long' ? `${LONG[m - 1]} ${y}` : SHORT[m - 1];
 };
 
-export default function Earnings({ board, icons }: { board: EarningsBoard; icons: Record<string, string | null> }) {
+export default function Earnings({
+  board,
+  icons,
+  dialogs = {},
+}: {
+  board: EarningsBoard;
+  icons: Record<string, string | null>;
+  /** Project key -> the id of its details popup on this page. */
+  dialogs?: Record<string, string>;
+}) {
   const [pick, setPick] = useState<string>('all');
   // Like "show investments": hide one-off payments to see the monthly trend at its own scale.
   const [withOnce, setWithOnce] = useState(true);
@@ -117,7 +126,7 @@ export default function Earnings({ board, icons }: { board: EarningsBoard; icons
         </div>
       </div>
 
-      <PayingProjects board={board} icons={icons} />
+      <PayingProjects board={board} icons={icons} dialogs={dialogs} />
     </section>
   );
 }
@@ -130,17 +139,23 @@ export function PayingProjects({
   board,
   icons,
   moreHref,
+  cardsOnly = false,
+  dialogs = {},
 }: {
   board: EarningsBoard;
   icons: Record<string, string | null>;
-  /** When set (home page): a summary line and a "view more" link on the right. */
+  /** Project key -> the id of its details popup; a card with one opens it. */
+  dialogs?: Record<string, string>;
+  /** When set: a summary line and a "view more" link on the right. */
   moreHref?: string;
+  /** Just the cards (the home page puts its own heading above them). */
+  cardsOnly?: boolean;
 }) {
   const paying = board.projects.filter((p) => p.total > 0 || p.runRate > 0);
   if (!paying.length) return null;
   return (
     <>
-      <div className={'earn-cards-head' + (moreHref ? ' is-home' : '')}>
+      {cardsOnly ? null : <div className={'earn-cards-head' + (moreHref ? ' is-home' : '')}>
         <div>
           <h3>Paying projects</h3>
           {moreHref ? (
@@ -156,17 +171,17 @@ export function PayingProjects({
         ) : (
           <span>{paying.length}</span>
         )}
-      </div>
+      </div>}
       <div className="earn-cards">
         {paying.map((p, i) => (
-          <Card key={p.key} p={p} icon={icons[p.key] ?? null} window={board.window} rank={i + 1} />
+          <Card key={p.key} p={p} icon={icons[p.key] ?? null} window={board.window} rank={i + 1} dialog={dialogs[p.key]} />
         ))}
       </div>
     </>
   );
 }
 
-function Card({ p, icon, window, rank }: { p: ProjectEarnings; icon: string | null; window: string[]; rank: number }) {
+function Card({ p, icon, window, rank, dialog }: { p: ProjectEarnings; icon: string | null; window: string[]; rank: number; dialog?: string }) {
   const [at, setAt] = useState<number | null>(null);
   const rows = window.map((m) => p.months.find((x) => x.month === m) ?? { month: m, earned: 0 });
   const series = rows.map((r) => r.earned);
@@ -177,7 +192,7 @@ function Card({ p, icon, window, rank }: { p: ProjectEarnings; icon: string | nu
   const line = pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
 
   return (
-    <a className="earn-card" href={p.url} target="_blank" rel="noreferrer">
+    <CardShell url={p.url} dialog={dialog} name={p.name}>
       <div className="earn-card-top">
         <span className="earn-rank">{String(rank).padStart(2, '0')}</span>
         {icon ? <img className="earn-icon" src={icon} alt="" loading="lazy" /> : null}
@@ -264,6 +279,38 @@ function Card({ p, icon, window, rank }: { p: ProjectEarnings; icon: string | nu
           </>
         ) : null}
       </div>
-    </a>
+    </CardShell>
+  );
+}
+
+/**
+ * A card opens the project's details popup when the page has one for it
+ * (workDialogs.js listens for [data-work-open]); otherwise it links out.
+ */
+function CardShell({ url, dialog, name, children }: { url: string; dialog?: string; name: string; children: ReactNode }) {
+  if (!dialog) {
+    return (
+      <a className="earn-card" href={url} target="_blank" rel="noreferrer">
+        {children}
+      </a>
+    );
+  }
+  return (
+    <div
+      className="earn-card"
+      role="button"
+      tabIndex={0}
+      aria-haspopup="dialog"
+      aria-label={`${name}: details`}
+      data-work-open={dialog}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          (e.currentTarget as HTMLElement).click();
+        }
+      }}
+    >
+      {children}
+    </div>
   );
 }

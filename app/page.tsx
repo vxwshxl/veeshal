@@ -6,7 +6,7 @@ import SiteHeader from './components/SiteHeader';
 import SiteFooter from './components/SiteFooter';
 import { PayingProjects } from './components/Earnings';
 import { getEarnings } from '@/lib/earnings';
-import { WORK } from '@/lib/work';
+import { WORK, workKey } from '@/lib/work';
 import '@/styles/css/earnings.css';
 import { sbFetch, sbSetting, sbAsset } from '@/lib/supabase';
 import { ASSET_VERSION } from '@/lib/version';
@@ -118,6 +118,8 @@ export default async function Home() {
   }
 
   const [featured, board] = await Promise.all([featuredWork(), getEarnings()]);
+  // Each paying card opens its project's popup (rendered with the featured work).
+  const earnDialogs = Object.fromEntries(featured.map((it) => [workKey({ url: it.url, video: it.video }), it.id]));
   const earnIcons = Object.fromEntries(board.projects.map((p) => [p.key, WORK[p.key] ? sbAsset(WORK[p.key].icon) : null]));
 
   let gallery = await sbFetch<Gallery>('gallery', 'select=*&visible=eq.true&order=sort');
@@ -302,27 +304,22 @@ export default async function Home() {
           </div>
         </section>
 
-        {/* ===================== PORTFOLIO GRID ===================== */}
-        <section id="portfolio">
+        {/* ===================== PAYING PROJECTS ===================== */}
+        <section id="paying" className="paying-home" aria-label="Paying projects">
           <div className="section-head">
             <div>
-              <p className="section-kicker"><span className="idx">02</span> stills &amp; frames</p>
+              <p className="section-kicker"><span className="idx">02</span> paying projects</p>
               <h2 className="section-title">
-                <span className="word">the</span> <span className="word amber">gallery</span>
+                <span className="word">work that</span> <span className="word amber">pays</span>
               </h2>
             </div>
-            <p className="section-note">a wall of frames — shot, cut &amp; graded by me.</p>
-          </div>
-
-          <div className="portfolio">
-            <div className="portfolio-grid">
-              {gallery.map((g, gi) => (
-                <div className={'card' + (gi === gCount - 1 ? ' last-card' : '')} key={gi}>
-                  <img src={sbAsset(g.image_url)} alt={g.alt ?? 'Portfolio'} />
-                </div>
-              ))}
+            <div className="section-note paying-note">
+              <p><b>₹{Math.round(board.monthlyRate).toLocaleString('en-IN')}</b>/mo recurring · ₹{Math.round(board.total).toLocaleString('en-IN')} earned so far</p>
+              <a href="/projects#earnings" className="btn-pill">view more <span className="arr">→</span></a>
             </div>
-            <h2 className="portfolio-title">portfolio</h2>
+          </div>
+          <div className="earn earn-home">
+            <PayingProjects board={board} icons={earnIcons} cardsOnly dialogs={earnDialogs} />
           </div>
         </section>
 
@@ -363,9 +360,28 @@ export default async function Home() {
           </div>
         </section>
 
-        {/* ===================== PAYING PROJECTS ===================== */}
-        <section id="paying" className="earn earn-home" aria-label="Paying projects">
-          <PayingProjects board={board} icons={earnIcons} moreHref="/projects#earnings" />
+        {/* ===================== PORTFOLIO GRID ===================== */}
+        <section id="portfolio">
+          <div className="section-head">
+            <div>
+              <p className="section-kicker"><span className="idx">04</span> stills &amp; frames</p>
+              <h2 className="section-title">
+                <span className="word">the</span> <span className="word amber">gallery</span>
+              </h2>
+            </div>
+            <p className="section-note">a wall of frames — shot, cut &amp; graded by me.</p>
+          </div>
+
+          <div className="portfolio">
+            <div className="portfolio-grid">
+              {gallery.map((g, gi) => (
+                <div className={'card' + (gi === gCount - 1 ? ' last-card' : '')} key={gi}>
+                  <img src={sbAsset(g.image_url)} alt={g.alt ?? 'Portfolio'} />
+                </div>
+              ))}
+            </div>
+            <h2 className="portfolio-title">portfolio</h2>
+          </div>
         </section>
 
         {/* ===================== TECH STACK ===================== */}
@@ -391,7 +407,7 @@ export default async function Home() {
         <section id="contact" className="contact" data-nav-section>
           <div className="section-head on-dark">
             <div>
-              <p className="section-kicker"><span className="idx">05</span> contact</p>
+              <p className="section-kicker"><span className="idx">06</span> contact</p>
               <h2 className="section-title">
                 <span className="word">let&apos;s</span> <span className="word">build</span>
                 <span className="word amber">something<span className="coral">.</span></span>
@@ -444,7 +460,7 @@ export default async function Home() {
 
         {/* ===================== ABOUT ===================== */}
         <section id="about" className="about" data-nav-section>
-          <p className="section-kicker"><span className="idx">06</span> about</p>
+          <p className="section-kicker"><span className="idx">07</span> about</p>
 
           <div className="about-grid">
             <div className="about-copy">

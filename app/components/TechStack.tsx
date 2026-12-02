@@ -158,7 +158,7 @@ export default function TechStack() {
     <section id="stack" className="stack" data-nav-section>
       <div className="section-head">
         <div>
-          <p className="section-kicker"><span className="idx">04</span> tech stack</p>
+          <p className="section-kicker"><span className="idx">05</span> tech stack</p>
           <h2 className="section-title">
             <span className="word">tools</span> <span className="word">I</span>{' '}
             <span className="word amber">build with</span>

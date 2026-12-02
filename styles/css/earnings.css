@@ -226,6 +226,7 @@
   position: relative;
   transition: transform 0.25s, box-shadow 0.25s;
 }
+.earn-card { cursor: pointer; }
 .earn-card:hover {
   transform: translateY(-3px);
   box-shadow: 0 22px 40px -26px rgba(17, 17, 16, 0.6);
@@ -326,4 +327,16 @@
 @media (max-width: 640px) {
   .earn-cards-head.is-home { flex-direction: column; align-items: stretch; }
   .earn-more { width: 100%; }
+}
+
+/* home: the cards under the page's own numbered heading */
+.paying-home .earn-home { padding-top: 0; }
+.paying-note { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; text-align: right; }
+.paying-note p { margin: 0; }
+.paying-note b { color: var(--ink); font-weight: 600; }
+@media (max-width: 1024px) {
+  .paying-note { align-items: flex-start; text-align: left; }
+}
+@media (max-width: 640px) {
+  .paying-note, .paying-note .btn-pill { width: 100%; }
 }
