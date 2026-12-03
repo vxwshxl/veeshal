@@ -585,7 +585,9 @@ html:has(dialog.work-dialog[open]) :is(.cursor-dot, .cursor-ring) { display: non
 
     .wd-bar-text { font-size: 15px; }
 
-    .wd-bar .wd-primary { padding: 10px 16px; font-size: 11px; gap: 8px; }
+    /* The phone rule that stretches every pill to full width must not reach the bar,
+       or it pushes the close button off the screen. */
+    .wd-bar .wd-primary { width: auto; padding: 10px 16px; font-size: 11px; gap: 8px; }
 
     .wd-media { border-radius: 16px; }
 

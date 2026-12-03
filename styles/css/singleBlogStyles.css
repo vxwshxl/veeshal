@@ -110,6 +110,11 @@ header.blog-header {
     font-family: 'Inter', sans-serif;
 }
 
+/* Long unbroken tokens (hashes, URLs) in inline code wrap instead of running off a phone screen. */
+.article-content :not(pre) > code { overflow-wrap: anywhere; }
+/* Wide tables scroll inside the article on phones rather than widening the page. */
+.article-content table { display: block; max-width: 100%; overflow-x: auto; }
+
 .article-content .lead {
     font-size: 1.35rem;
     line-height: 1.6;

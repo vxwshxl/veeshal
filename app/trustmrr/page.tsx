@@ -78,12 +78,12 @@ const metadata: Metadata = {
     url: 'https://veeshal.me/trustmrr',
     siteName: 'Veeshal D. Bodosa',
     locale: 'en_IN',
-    title: 'TrustMRR: lifetime earnings in rupees, and where the revenue comes from',
+    title: 'TrustMRR: monthly recurring revenue in rupees, and where the revenue comes from',
     description: DESCRIPTION,
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'TrustMRR: lifetime earnings in rupees, and where the revenue comes from',
+    title: 'TrustMRR: monthly recurring revenue in rupees, and where the revenue comes from',
     description: DESCRIPTION,
   },
 };
@@ -124,8 +124,8 @@ export default async function EarningsPage() {
         <section className="garage-hero">
           <div className="hero-ghost" aria-hidden="true">the ledger — the ledger</div>
           <h1 className="garage-title">
-            <span className="line"><span className="word">lifetime</span></span>
-            <span className="line"><span className="word amp" style={{ color: 'var(--amber)' }}>earnings,</span></span>
+            <span className="line"><span className="word">trust</span></span>
+            <span className="line"><span className="word amp" style={{ color: 'var(--amber)' }}>mrr,</span></span>
             <span className="line"><span className="word">in rupees.</span></span>
           </h1>
           <div className="garage-sub">

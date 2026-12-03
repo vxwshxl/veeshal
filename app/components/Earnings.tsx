@@ -288,6 +288,11 @@ export default function Earnings({
   const has = { rec: paying.some((p) => p.kind === 'recurring'), once: paying.some((p) => p.kind === 'one_time' && p.group === 'project'), prize: paying.some((p) => p.group === 'hackathon') };
   const long = window.length > 14;
   const since = window[0];
+  const mrrLead = scope === 'lifetime' && rate > 0;
+  const earnedLabel =
+    range === 'year'
+      ? `my earnings, ${SHORT[Number(since.slice(5)) - 1]} ${since.slice(0, 4)} to ${SHORT[Number(window[window.length - 1].slice(5)) - 1]} ${window[window.length - 1].slice(0, 4)}`
+      : `my earnings since ${monthName(since, 'long')}`;
 
   if (!paying.length) return null;
 
@@ -301,15 +306,24 @@ export default function Earnings({
               {scope === 'projects' ? 'Project earnings' : scope === 'timeline' ? 'Internship & hackathons' : 'TrustMRR'}
               <span className="earn-live"><i aria-hidden /> live</span>
             </p>
-            <h2 className="earn-total">{inr(scope === 'projects' ? inChart : mine)}</h2>
+            {/* TrustMRR leads with the monthly recurring revenue; a one-off source
+                (no MRR) falls back to what it earned. */}
+            {mrrLead ? (
+              <h2 className="earn-total">
+                {inr(rate)}
+                <span className="earn-total-unit">/mo</span>
+              </h2>
+            ) : (
+              <h2 className="earn-total">{inr(scope === 'projects' ? inChart : mine)}</h2>
+            )}
             <p className="earn-total-label">
-              {scope === 'projects'
-                ? byRevenue
-                  ? 'revenue in the last 12 months'
-                  : 'earned in the last 12 months'
-                : range === 'year'
-                  ? `my earnings, ${SHORT[Number(since.slice(5)) - 1]} ${since.slice(0, 4)} to ${SHORT[Number(window[window.length - 1].slice(5)) - 1]} ${window[window.length - 1].slice(0, 4)}`
-                  : `my earnings since ${monthName(since, 'long')}`}
+              {mrrLead
+                ? 'monthly recurring revenue (MRR)'
+                : scope === 'projects'
+                  ? byRevenue
+                    ? 'revenue in the last 12 months'
+                    : 'earned in the last 12 months'
+                  : earnedLabel}
             </p>
             <p className="earn-sub">
               {scope === 'projects' ? (
@@ -319,8 +333,9 @@ export default function Earnings({
                 </>
               ) : (
                 <>
+                  {mrrLead ? <span><b>{inr(mine)}</b> {earnedLabel}</span> : null}
                   <span><b>{inr(revenue)}</b> total revenue</span>
-                  {rate > 0 ? <span><b>{inr(rate)}</b>/mo recurring</span> : null}
+                  {!mrrLead && rate > 0 ? <span><b>{inr(rate)}</b>/mo recurring</span> : null}
                 </>
               )}
             </p>

@@ -61,6 +61,13 @@
   margin: 0;
   font-variant-numeric: tabular-nums;
 }
+.earn-total-unit {
+  margin-left: 4px;
+  font-size: 0.42em;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--muted-dark);
+}
 .earn-total-label {
   margin: 8px 0 0;
   color: var(--muted-dark);
@@ -77,6 +84,8 @@
 }
 /* Each fact stays whole: a figure never parts from its unit. */
 .earn-sub > span { white-space: nowrap; }
+/* Narrow phones: let a long line (amount + "since Month Year") wrap instead of running off-screen. */
+@media (max-width: 400px) { .earn-sub > span { white-space: normal; } }
 .earn-sub b { color: var(--paper); font-weight: 600; }
 
 /* --- the page's own dropdown (source pick; on phones the two switches too) --- */
