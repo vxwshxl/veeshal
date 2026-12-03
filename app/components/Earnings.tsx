@@ -264,6 +264,16 @@ export default function Earnings({
     [window, sources, columns]
   );
   const revTotal = sources.reduce((s, x) => s + x.total, 0);
+  // My earnings by source, in the same groups and colours as the revenue split.
+  const mySources = useMemo(() => {
+    const color = new Map(sources.map((x) => [x.id, x.color]));
+    return sources
+      .map((g) => ({ ...g, total: g.members.reduce((s, p) => s + p.months.filter((m) => inWindow.has(m.month)).reduce((t, m) => t + m.earned, 0), 0) }))
+      .filter((g) => g.total > 0)
+      .sort((a, b) => b.total - a.total)
+      .map((g) => ({ ...g, color: color.get(g.id) ?? g.color }));
+  }, [sources, inWindow]);
+  const myTotal = mySources.reduce((s, x) => s + x.total, 0);
   const byRevenue = view === 'revenue';
   const totals = byRevenue ? revColumns.map((c) => c.total) : columns.map((c) => c.total);
   // The axis tops out at a round figure (₹90k, not ₹83k), so the gridlines read.
@@ -288,7 +298,7 @@ export default function Earnings({
           {/* The figure on its own line, what it is under it, then the smaller facts. */}
           <div className="earn-summary">
             <p className="earn-kicker">
-              {scope === 'projects' ? 'Project earnings' : scope === 'timeline' ? 'Internship & hackathons' : 'Lifetime earnings'}
+              {scope === 'projects' ? 'Project earnings' : scope === 'timeline' ? 'Internship & hackathons' : 'TrustMRR'}
               <span className="earn-live"><i aria-hidden /> live</span>
             </p>
             <h2 className="earn-total">{inr(scope === 'projects' ? inChart : mine)}</h2>
@@ -439,24 +449,29 @@ export default function Earnings({
           </div>
         </div>
 
-        {byRevenue ? (
-          // Where the revenue comes from: one bar split by source, then each source's share.
-          <div className="earn-share">
-            <div className="earn-share-bar" aria-hidden>
-              {sources.map((x) => <span key={x.id} style={{ flexGrow: x.total, background: x.color }} />)}
+        {(() => {
+          // Where it comes from: one bar split by source, then each source's share
+          // (of the revenue, or of my earnings).
+          const list = byRevenue ? sources : mySources;
+          const sum = byRevenue ? revTotal : myTotal;
+          return list.length ? (
+            <div className="earn-share">
+              <div className="earn-share-bar" aria-hidden>
+                {list.map((x) => <span key={x.id} style={{ flexGrow: x.total, background: x.color }} />)}
+              </div>
+              <ul className="earn-share-list">
+                {list.map((x) => (
+                  <li key={x.id}>
+                    <i style={{ background: x.color }} />
+                    <span className="earn-share-name">{x.name}</span>
+                    <b>{inr(x.total)}</b>
+                    <span className="earn-share-pct">{sum ? Math.round((x.total / sum) * 100) || '<1' : 0}%</span>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <ul className="earn-share-list">
-              {sources.map((x) => (
-                <li key={x.id}>
-                  <i style={{ background: x.color }} />
-                  <span className="earn-share-name">{x.name}</span>
-                  <b>{inr(x.total)}</b>
-                  <span className="earn-share-pct">{revTotal ? Math.round((x.total / revTotal) * 100) || '<1' : 0}%</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ) : null}
+          ) : null;
+        })()}
 
         <div className="earn-legend">
           {byRevenue ? null : (

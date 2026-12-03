@@ -310,12 +310,12 @@ export default async function Home() {
         </section>
 
         {/* ===================== LIFETIME EARNINGS ===================== */}
-        <section id="paying" className="paying-home" aria-label="Lifetime earnings">
+        <section id="paying" className="paying-home" aria-label="TrustMRR: monthly recurring revenue">
           <div className="section-head">
             <div>
-              <p className="section-kicker"><span className="idx">02</span> earnings</p>
+              <p className="section-kicker"><span className="idx">02</span> monthly recurring revenue</p>
               <h2 className="section-title">
-                <span className="word">lifetime</span> <span className="word amber">earnings</span>
+                <span className="word">trust</span> <span className="word amber">mrr</span>
               </h2>
             </div>
             <div className="section-note paying-note">
