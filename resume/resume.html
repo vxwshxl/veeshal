@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Resume · Veeshal D. Bodosa</title>
+<!--
+  Source of public/RESUME - VEESHAL.pdf. Edit this file, then run `node resume/build.mjs`
+  from the repo root: Chrome prints it to one US-letter page.
+-->
+<style>
+  @font-face { font-family: "Roboto"; src: url("fonts/roboto-latin.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+  @page { size: 8.5in 11in; margin: 0; }
+  :root {
+    --side: #2c6a5c;      /* sidebar */
+    --side-ink: #e9f2ef;
+    --side-muted: #b9d3cb;
+    --mint: #7fc5b2;
+    --amber: #f0ce8e;     /* sidebar labels and the tagline */
+    --green: #235a4d;     /* headings */
+    --green-2: #2f7a64;   /* kickers and links */
+    --ink: #1f2a27;
+    --text: #4f5c58;
+    --muted: #7a8784;
+    --rule: #d7e4e0;
+    --paper: #fcfcfa;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 8.5in; height: 11in; }
+  body { font-family: "Roboto", system-ui, sans-serif; color: var(--text); background: var(--paper); font-size: 9.5px; line-height: 1.42; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  a { color: inherit; text-decoration: none; }
+  svg { display: block; flex: none; }
+  .page { position: relative; display: grid; grid-template-columns: 220px 1fr; width: 8.5in; height: 11in; overflow: hidden; }
+
+  /* ---------- sidebar ---------- */
+  .side { position: relative; background: var(--side); color: var(--side-ink); padding: 40px 24px 28px 28px; }
+  .side::before { content: ""; position: absolute; top: 32px; left: 0; width: 44px; height: 24px; border-radius: 0 12px 12px 0; background: var(--mint); }
+  .photo { position: relative; width: 168px; height: 168px; border: 4px solid var(--mint); border-radius: 18px; overflow: hidden; background: var(--mint); }
+  .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .side h2 { margin-top: 20px; font-size: 13px; font-weight: 600; color: #fff; letter-spacing: 0; }
+  .side h2::after { content: ""; display: block; width: 52px; height: 2px; margin-top: 6px; background: var(--mint); opacity: 0.7; }
+  .contact { margin-top: 10px; display: grid; gap: 4px; }
+  .contact a { display: flex; align-items: center; gap: 8px; height: 20px; padding: 0 10px; border-radius: 10px; background: rgba(255, 255, 255, 0.1); font-size: 9px; color: var(--side-ink); }
+  .contact svg { width: 10px; height: 10px; }
+  .edu { margin-top: 10px; }
+  .edu b { display: block; font-size: 10px; font-weight: 600; color: #fff; line-height: 1.3; }
+  .edu p { margin-top: 2px; font-size: 9px; color: var(--side-muted); }
+  .kit { margin-top: 8px; }
+  .kit h3 { margin-top: 8px; font-size: 9.5px; font-weight: 600; color: var(--amber); }
+  .chips { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 4px; }
+  .chips span { padding: 1px 6px; border: 1px solid rgba(233, 242, 239, 0.45); border-radius: 8px; font-size: 8.5px; line-height: 13px; color: var(--side-ink); }
+  .focus { margin-top: 10px; display: grid; gap: 2px; list-style: none; font-size: 9px; color: var(--side-ink); }
+  .focus li { display: flex; align-items: center; gap: 8px; }
+  .focus li::before { content: ""; width: 4px; height: 4px; border-radius: 2px; background: var(--mint); }
+
+  /* ---------- main ---------- */
+  .main { position: relative; padding: 36px 36px 0 32px; display: flex; flex-direction: column; }
+  .name { font-size: 34px; font-weight: 700; letter-spacing: -0.5px; line-height: 1; color: var(--green); }
+  .tag { display: inline-block; margin-top: 8px; padding: 3px 10px; border-radius: 6px; background: var(--amber); color: var(--ink); font-size: 10.5px; font-weight: 600; }
+  .summary { margin-top: 12px; padding-top: 10px; border-top: 1.5px solid var(--rule); font-size: 9.5px; color: var(--text); }
+  .skills { display: flex; flex-wrap: wrap; gap: 4px 6px; margin-top: 10px; padding-bottom: 12px; border-bottom: 1.5px solid var(--rule); }
+  .skills span { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px 2px 6px; border-radius: 6px; background: #eef4f1; color: var(--ink); font-size: 8.75px; font-weight: 500; }
+  .skills svg { width: 10px; height: 10px; color: var(--green-2); }
+  .skills .lead { background: var(--green); color: #fff; }
+  .skills .lead svg { color: var(--amber); }
+
+  section { margin-top: 12px; }
+  section + section { padding-top: 12px; border-top: 1.5px solid var(--rule); }
+  section > h2 { display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; color: var(--green); }
+  section > h2 svg { width: 13px; height: 13px; }
+  .items { position: relative; margin-top: 8px; padding-left: 20px; display: grid; gap: 9px; }
+  .items::before { content: ""; position: absolute; left: 4px; top: 6px; bottom: 6px; width: 1px; background: var(--rule); }
+  .item { position: relative; }
+  .item::before { content: ""; position: absolute; left: -20px; top: 2px; width: 9px; height: 9px; border: 1.5px solid var(--green-2); border-radius: 50%; background: var(--paper); }
+  .kicker { display: flex; justify-content: space-between; gap: 12px; font-size: 8px; font-weight: 600; letter-spacing: 0.4px; text-transform: uppercase; color: var(--green-2); }
+  .kicker time { color: var(--muted); font-weight: 600; letter-spacing: 0.2px; font-variant-numeric: tabular-nums; }
+  .item h3 { font-size: 11.5px; font-weight: 600; color: var(--ink); line-height: 1.3; }
+  .head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .head time { font-size: 9px; font-weight: 600; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .where { font-size: 9px; color: var(--green-2); font-weight: 500; }
+  .item p { margin-top: 2px; }
+  .item p b { color: var(--ink); font-weight: 600; }
+  .meta { margin-top: 3px; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; font-size: 8.75px; color: var(--ink); }
+  .meta em { font-style: normal; font-weight: 600; color: var(--green); margin-right: 3px; }
+  .meta i { width: 1px; height: 9px; background: var(--rule); }
+  .meta a { font-weight: 600; color: var(--green-2); }
+  .money { display: inline-block; padding: 0 6px; border-radius: 5px; background: #fbf0d9; color: #7a5410; font-weight: 600; }
+
+  .pipeline { margin-top: auto; display: flex; justify-content: center; align-items: center; gap: 10px; padding: 10px 0 14px; border-top: 1.5px solid var(--rule); font-size: 8px; font-weight: 600; letter-spacing: 0.6px; color: var(--muted); }
+  .pipeline span:not(:last-child)::after { content: "→"; margin-left: 10px; font-weight: 400; }
+  .main::after { content: ""; position: absolute; left: -40px; bottom: 34px; width: 80px; height: 24px; border-radius: 12px; background: var(--mint); }
+</style>
+</head>
+<body>
+<div class="page">
+  <aside class="side">
+    <div class="photo"><img src="photo.jpg" alt="Veeshal D. Bodosa"></div>
+
+    <h2>Contact</h2>
+    <div class="contact">
+      <a href="https://veeshal.me"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg> veeshal.me</a>
+      <a href="https://github.com/vxwshxl"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg> github.com/vxwshxl</a>
+      <a href="https://linkedin.com/in/vxwshxl"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="4" fill="currentColor"/><path d="M6.5 9.5v8M6.5 6.2v.1M10.5 17.5v-8M10.5 13c0-2 1.2-3.5 3.2-3.5S17 10.8 17 13v4.5" stroke="#2c6a5c" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg> linkedin.com/in/vxwshxl</a>
+      <a href="https://youtube.com/@vxwshxl"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg> youtube.com/@vxwshxl</a>
+    </div>
+
+    <h2>Education</h2>
+    <div class="edu">
+      <b>B.Tech, Computer Science &amp; Engineering</b>
+      <p>The Assam Royal Global University<br>Guwahati, Assam · 2024 – 2028</p>
+    </div>
+
+    <h2>Toolkit</h2>
+    <div class="kit">
+      <h3>AI / ML</h3>
+      <div class="chips"><span>Python</span><span>PyTorch</span><span>scikit-learn</span><span>XGBoost</span><span>Pandas</span><span>NumPy</span><span>CNNs</span><span>Reinforcement Learning</span><span>Stable-Baselines3</span><span>ONNX Runtime</span><span>LLM APIs</span></div>
+      <h3>Development</h3>
+      <div class="chips"><span>TypeScript</span><span>Next.js</span><span>React</span><span>SvelteKit</span><span>React Native</span><span>Expo</span><span>FastAPI</span><span>PHP</span><span>Supabase</span><span>PostgreSQL</span><span>MySQL</span></div>
+      <h3>Creative</h3>
+      <div class="chips"><span>Figma</span><span>Final Cut Pro</span><span>DaVinci Resolve</span><span>Premiere Pro</span><span>Krita</span><span>Canva</span></div>
+      <h3>Tools</h3>
+      <div class="chips"><span>Git</span><span>GitHub Actions</span><span>Linux VPS</span><span>Vercel</span></div>
+    </div>
+
+    <h2>Focus</h2>
+    <ul class="focus">
+      <li>Web Experiences</li>
+      <li>Mobile Applications</li>
+      <li>Applied AI / ML</li>
+      <li>UI / UX Design</li>
+      <li>Cinematic Editing</li>
+      <li>Visual Storytelling</li>
+    </ul>
+  </aside>
+
+  <main class="main">
+    <h1 class="name">VEESHAL D. BODOSA</h1>
+    <div><span class="tag">Coder &amp; Cinematic Storyteller</span></div>
+    <p class="summary">I build web platforms, mobile apps and AI language tools for Northeast India, and cut cinematic video, taking work from concept and design through development, editing and deployment. Lately I train models too: a CNN digit recogniser in PyTorch and a reinforcement-learning agent (PPO) that lands a rocket.</p>
+    <div class="skills">
+      <span class="lead"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 18V5"></path><path d="M15 13a4.17 4.17 0 01-3-4 4.17 4.17 0 01-3 4"></path><path d="M17.707 6.294A3 3 0 1012 5a3 3 0 10-5.707 1.294"></path><path d="M17.996 5.125a4 4 0 012.526 5.77"></path><path d="M18 18a4 4 0 002-7.465"></path><path d="M19.967 17.482a4 4 0 11-7.967.517 4 4 0 11-7.967-.517"></path><path d="M6 18a4 4 0 01-2-7.465"></path><path d="M6.004 5.125a4 4 0 00-2.526 5.77"></path></svg> AI / ML</span>
+      <span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6"></path><path d="m8 6-6 6 6 6"></path></svg> Full-stack Web</span>
+      <span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2" ry="2"></rect><path d="M12 18h.01"></path></svg> Mobile Apps (React Native)</span>
+      <span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5v14a9 3 0 0 0 18 0V5"></path><path d="M3 12a9 3 0 0 0 18 0"></path></svg> Databases &amp; APIs</span>
+      <span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"></path><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle></svg> UI / UX Design</span>
+      <span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.296 3.464 3.02 3.956"></path><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z"></path><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="m6.18 5.276 3.1 3.899"></path></svg> Video Editing</span>
+      <span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"></rect><rect width="20" height="8" x="2" y="14" rx="2" ry="2"></rect><line x1="6" x2="6.01" y1="6" y2="6"></line><line x1="6" x2="6.01" y1="18" y2="18"></line></svg> Deployment &amp; VPS</span>
+    </div>
+
+    <section>
+      <h2><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12h.01"></path><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path><path d="M22 13a18.15 18.15 0 0 1-20 0"></path><rect width="20" height="14" x="2" y="6" rx="2"></rect></svg> Experience</h2>
+      <div class="items">
+        <div class="item">
+          <div class="head"><h3>Software Development Intern</h3><time>Jul – Oct 2026</time></div>
+          <div class="where">IIT Guwahati Technology Incubation Centre (IITG-TIC) · Paid internship</div>
+          <p>Rebuilt IITG-TIC’s web platform as a two-intern team: public site, opportunities board, eight-step incubation application, founder console and admin console. I owned the <b>admin console, its backend APIs and the Supabase database</b>: 16 console sections, 6 staff roles and 21 tables with Row Level Security.</p>
+          <div class="meta"><span class="money">Stipend ₹80,000</span><i></i><span><em>Stack</em>SvelteKit · Supabase · GSAP</span><i></i><a href="https://iitgtic.itsjeu.com">iitgtic.itsjeu.com</a></div>
+        </div>
+        <div class="item">
+          <div class="head"><h3>Freelance Web Developer &amp; Video Editor</h3><time>2019 – Present</time></div>
+          <div class="where">Remote, India</div>
+          <p>Full-stack websites, mobile app builds and cinematic edits for clients across the whole pipeline: concept, design, development, editing and deployment.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 19a5 5 0 0 1-5-5v8"></path><path d="M9 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v5"></path><circle cx="13" cy="12" r="2"></circle><circle cx="20" cy="19" r="2"></circle></svg> Projects</h2>
+      <div class="items">
+        <div class="item">
+          <div class="kicker"><span>01 / AI language platform</span><time>2024 – Live</time></div>
+          <h3>Okhrang</h3>
+          <p>An AI language platform for Northeast India: translate, chat and look words up in Bodo, Assamese, Manipuri, Khasi, Nepali, Bengali, Hindi and English. OkhranGPT chat, the OkhranGTR translator, the OkhranGSB Bodo dictionary and OkhranGTA text to speech, in one place.</p>
+          <div class="meta"><span><em>Role</em>Full-stack Developer</span><i></i><span><em>Stack</em>Next.js · Supabase · Sarvam AI</span><i></i><a href="https://okhrang.com">okhrang.com</a></div>
+        </div>
+        <div class="item">
+          <div class="kicker"><span>02 / E-commerce PWA</span><time>2025 – Live</time></div>
+          <h3>FlopShop</h3>
+          <p>An e-commerce progressive web app that installs and works offline on any device, with fast product browsing, a cart and a checkout that feels native.</p>
+          <div class="meta"><span><em>Role</em>Designer &amp; Developer</span><i></i><span><em>Stack</em>Next.js · Supabase · PWA</span><i></i><a href="https://flopshop.okhrang.com">flopshop.okhrang.com</a></div>
+        </div>
+        <div class="item">
+          <div class="kicker"><span>03 / Web, portal &amp; Android app</span><time>2026 – Live</time></div>
+          <h3>NBSS Kokrajhar</h3>
+          <p>Website, operations portal and Android app for National Bodo Security Service, a security agency in Kokrajhar. Guards start duty and raise an SOS from the app, supervisors watch live posts on a map, clients see their own sites, and recruitment runs on the web.</p>
+          <div class="meta"><span><em>Role</em>Full-stack Developer</span><i></i><span><em>Stack</em>Next.js · Expo · Supabase</span><i></i><a href="https://nbsskokrajhar.com">nbsskokrajhar.com</a></div>
+        </div>
+        <div class="item">
+          <div class="kicker"><span>04 / University web &amp; app</span><time>2024 – Live</time></div>
+          <h3>Kokrajhar University</h3>
+          <p>A website and companion app for Kokrajhar University that gives students notices, resources and campus information in one mobile-first place.</p>
+          <div class="meta"><span><em>Role</em>Web &amp; App Developer</span><i></i><span><em>Stack</em>React · PWA · Supabase</span><i></i><a href="https://ku-app.in">ku-app.in</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M7 3v18"></path><path d="M3 7.5h4"></path><path d="M3 12h18"></path><path d="M3 16.5h4"></path><path d="M17 3v18"></path><path d="M17 7.5h4"></path><path d="M17 16.5h4"></path></svg> Creative Work</h2>
+      <div class="items">
+        <div class="item">
+          <div class="kicker"><span>Official music video</span><time>2026</time></div>
+          <h3>Jery Brahma: That’s What You Face (ft. Loyal B)</h3>
+          <p>Edited and colour graded end to end, cut to the rhythm of the track with one grade that holds the mood from the first frame to the last.</p>
+          <div class="meta"><span><em>Role</em>Editor &amp; Colorist</span><i></i><span><em>Tools</em>Final Cut Pro</span><i></i><a href="https://youtu.be/AQIcq3OWTNs">youtu.be/AQIcq3OWTNs</a></div>
+        </div>
+        <div class="item">
+          <div class="kicker"><span>Cinematic travel film</span><time>2024</time></div>
+          <h3>Trip to Darjeeling</h3>
+          <p>Tea gardens, toy trains and misty ridgelines, cut to rhythm with a colour grade that keeps the mountain mood intact.</p>
+          <div class="meta"><span><em>Role</em>Editor &amp; Colorist</span><i></i><span><em>Tools</em>Premiere Pro · DaVinci Resolve</span><i></i><a href="https://youtu.be/gNVz83QSoY4">youtu.be/gNVz83QSoY4</a></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="pipeline"><span>CONCEPT</span><span>DESIGN</span><span>DEVELOPMENT</span><span>EDITING</span><span>DEPLOYMENT</span></div>
+  </main>
+</div>
+</body>
+</html>
