@@ -56,7 +56,9 @@
   /* ---------- main ---------- */
   .main { position: relative; padding: 36px 36px 0 32px; display: flex; flex-direction: column; }
   .name { font-size: 34px; font-weight: 700; letter-spacing: -0.5px; line-height: 1; color: var(--green); }
-  .tag { display: inline-block; margin-top: 8px; padding: 3px 10px; border-radius: 6px; background: var(--amber); color: var(--ink); font-size: 10.5px; font-weight: 600; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .tag { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 6px; background: var(--amber); color: var(--ink); font-size: 10.5px; font-weight: 600; }
+  .tag svg { width: 10px; height: 10px; }
   .summary { margin-top: 12px; padding-top: 10px; border-top: 1.5px solid var(--rule); font-size: 9.5px; color: var(--text); }
   .skills { display: flex; flex-wrap: wrap; gap: 4px 6px; margin-top: 10px; padding-bottom: 12px; border-bottom: 1.5px solid var(--rule); }
   .skills span { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px 2px 6px; border-radius: 6px; background: #eef4f1; color: var(--ink); font-size: 8.75px; font-weight: 500; }
@@ -133,7 +135,11 @@
 
   <main class="main">
     <h1 class="name">VEESHAL D. BODOSA</h1>
-    <div><span class="tag">Coder &amp; Cinematic Storyteller</span></div>
+    <div class="tags">
+      <span class="tag">Coder &amp; Cinematic Storyteller</span>
+      <a class="tag" href="mailto:work@veeshal.me"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path><rect x="2" y="4" width="20" height="16" rx="2"></rect></svg> work@veeshal.me</a>
+      <a class="tag" href="tel:+916000013904"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path></svg> +91 60000 13904</a>
+    </div>
     <p class="summary">I build web platforms, mobile apps and AI language tools for Northeast India, and cut cinematic video, taking work from concept and design through development, editing and deployment. In AI / ML I built KeyDNA, a continuous-authentication system that learns how a person types (key hold times, rhythm, pauses) and flags a session takeover with a Random Forest.</p>
     <div class="skills">
       <span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 18V5"></path><path d="M15 13a4.17 4.17 0 01-3-4 4.17 4.17 0 01-3 4"></path><path d="M17.707 6.294A3 3 0 1012 5a3 3 0 10-5.707 1.294"></path><path d="M17.996 5.125a4 4 0 012.526 5.77"></path><path d="M18 18a4 4 0 002-7.465"></path><path d="M19.967 17.482a4 4 0 11-7.967.517 4 4 0 11-7.967-.517"></path><path d="M6 18a4 4 0 01-2-7.465"></path><path d="M6.004 5.125a4 4 0 00-2.526 5.77"></path></svg> AI / ML</span>
