@@ -4,7 +4,7 @@ import '@/styles/css/work.css';
 import '@/styles/css/rework.css';
 import SiteHeader from './components/SiteHeader';
 import SiteFooter from './components/SiteFooter';
-import Earnings from './components/Earnings';
+import EarnOverview from './components/EarnOverview';
 import { TimelineDialog, earnEventDialogs } from './components/TimelineDialog';
 import { timelineEntries } from '@/lib/timeline-data';
 import { getEarnings } from '@/lib/earnings';
@@ -309,7 +309,7 @@ export default async function Home() {
           </div>
         </section>
 
-        {/* ===================== LIFETIME EARNINGS ===================== */}
+        {/* ===================== TRUSTMRR (overview, no figures) ===================== */}
         <section id="paying" className="paying-home" aria-label="TrustMRR: monthly recurring revenue">
           <div className="section-head">
             <div>
@@ -319,12 +319,12 @@ export default async function Home() {
               </h2>
             </div>
             <div className="section-note paying-note">
-              <p>live from each project&apos;s own books.</p>
+              <p>what earns, from projects to hackathon prizes. the figures live on the full page.</p>
               <a href="/trustmrr" className="btn-pill">view more <span className="arr">→</span></a>
             </div>
           </div>
-          {/* Everything in one chart (switch to total revenue to see where it comes from), then the cards. */}
-          <Earnings board={board} icons={earnIcons} dialogs={earnDialogs} scope="lifetime" className="earn-home" />
+          {/* What earns, by name only: the figures stay on /trustmrr. */}
+          <EarnOverview board={board} icons={earnIcons} dialogs={earnDialogs} />
           {pop.entries.map((e) => <TimelineDialog key={e.title} entry={e} />)}
         </section>
 

@@ -637,3 +637,39 @@
 
 /* A card with no line under it (a one-off payment) closes with its own padding. */
 .earn-card.is-flat { padding-bottom: 20px; }
+
+/* --- home: the overview card. Names only; the figures stay on /trustmrr. --- */
+.eo .earn-kicker { margin-bottom: 20px; }
+.eo-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 40px; }
+.eo-head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+  margin: 0 0 4px; padding-bottom: 12px; border-bottom: 1px solid var(--line-dark);
+  font-family: var(--font-display); font-size: clamp(20px, 2vw, 24px); font-weight: 600; letter-spacing: -0.01em; color: var(--paper);
+}
+.eo-head span { font-family: var(--font-label); font-size: 13px; font-weight: 500; color: var(--muted-dark); font-variant-numeric: tabular-nums; }
+.eo-list { list-style: none; margin: 0; padding: 0; }
+.eo-list li { border-bottom: 1px solid var(--line-dark); }
+.eo-row {
+  display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; align-items: center; gap: 12px;
+  width: 100%; padding: 10px 4px; background: none; border: 0; border-radius: 8px;
+  color: inherit; font: inherit; text-align: left; text-decoration: none; cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+.eo-row:hover { background: rgba(248, 247, 243, 0.05); }
+.eo-row:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+.eo-mark { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; overflow: hidden; background: rgba(248, 247, 243, 0.08); }
+.eo-mark img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.eo-mark i { width: 6px; height: 6px; border-radius: 50%; background: var(--amber); }
+.eo-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.eo-text b { font-weight: 600; font-size: 15px; color: var(--paper); }
+.eo-text span { font-size: 13px; color: var(--muted-dark); overflow-wrap: anywhere; }
+.eo-tag {
+  justify-self: end; padding: 3px 10px; border: 1px solid var(--line-dark); border-radius: 999px;
+  font-family: var(--font-label); font-size: 12px; color: var(--muted-dark); white-space: nowrap; text-transform: lowercase;
+}
+.eo-tag.is-live { color: #6fd39a; border-color: rgba(111, 211, 154, 0.35); }
+@media (max-width: 900px) { .eo-cols { grid-template-columns: 1fr; } }
+@media (max-width: 400px) {
+  .eo-row { grid-template-columns: 28px minmax(0, 1fr); }
+  .eo-tag { grid-column: 2; justify-self: start; }
+}
