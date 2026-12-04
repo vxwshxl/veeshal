@@ -60,8 +60,6 @@
   .skills { display: flex; flex-wrap: wrap; gap: 4px 6px; margin-top: 10px; padding-bottom: 12px; border-bottom: 1.5px solid var(--rule); }
   .skills span { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px 2px 6px; border-radius: 6px; background: #eef4f1; color: var(--ink); font-size: 8.75px; font-weight: 500; }
   .skills svg { width: 10px; height: 10px; color: var(--green-2); }
-  .skills .lead { background: var(--green); color: #fff; }
-  .skills .lead svg { color: var(--amber); }
 
   section { margin-top: 12px; }
   section + section { padding-top: 12px; border-top: 1.5px solid var(--rule); }
@@ -137,7 +135,7 @@
     <div><span class="tag">Coder &amp; Cinematic Storyteller</span></div>
     <p class="summary">I build web platforms, mobile apps and AI language tools for Northeast India, and cut cinematic video, taking work from concept and design through development, editing and deployment. Lately I train models too: a CNN digit recogniser in PyTorch and a reinforcement-learning agent (PPO) that lands a rocket.</p>
     <div class="skills">
-      <span class="lead"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 18V5"></path><path d="M15 13a4.17 4.17 0 01-3-4 4.17 4.17 0 01-3 4"></path><path d="M17.707 6.294A3 3 0 1012 5a3 3 0 10-5.707 1.294"></path><path d="M17.996 5.125a4 4 0 012.526 5.77"></path><path d="M18 18a4 4 0 002-7.465"></path><path d="M19.967 17.482a4 4 0 11-7.967.517 4 4 0 11-7.967-.517"></path><path d="M6 18a4 4 0 01-2-7.465"></path><path d="M6.004 5.125a4 4 0 00-2.526 5.77"></path></svg> AI / ML</span>
+      <span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 18V5"></path><path d="M15 13a4.17 4.17 0 01-3-4 4.17 4.17 0 01-3 4"></path><path d="M17.707 6.294A3 3 0 1012 5a3 3 0 10-5.707 1.294"></path><path d="M17.996 5.125a4 4 0 012.526 5.77"></path><path d="M18 18a4 4 0 002-7.465"></path><path d="M19.967 17.482a4 4 0 11-7.967.517 4 4 0 11-7.967-.517"></path><path d="M6 18a4 4 0 01-2-7.465"></path><path d="M6.004 5.125a4 4 0 00-2.526 5.77"></path></svg> AI / ML</span>
       <span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6"></path><path d="m8 6-6 6 6 6"></path></svg> Full-stack Web</span>
       <span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2" ry="2"></rect><path d="M12 18h.01"></path></svg> Mobile Apps (React Native)</span>
       <span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5v14a9 3 0 0 0 18 0V5"></path><path d="M3 12a9 3 0 0 0 18 0"></path></svg> Databases &amp; APIs</span>
@@ -152,7 +150,7 @@
         <div class="item">
           <div class="head"><h3>Software Development Intern</h3><time>Jul – Oct 2026</time></div>
           <div class="where">IIT Guwahati Technology Incubation Centre (IITG-TIC) · Paid internship</div>
-          <p>Rebuilt IITG-TIC’s web platform as a two-intern team: public site, opportunities board, eight-step incubation application, founder console and admin console. I owned the <b>admin console, its backend APIs and the Supabase database</b>: 16 console sections, 6 staff roles and 21 tables with Row Level Security.</p>
+          <p>Rebuilt IITG-TIC’s web platform as a two-intern team: public site, opportunities board, eight-step incubation application, founder console and admin console. I owned the <b>admin console, its backend APIs and the Supabase database</b>:<br>16 console sections, 6 staff roles and 21 tables with Row Level Security.</p>
           <div class="meta"><span class="money">Stipend ₹80,000</span><i></i><span><em>Stack</em>SvelteKit · Supabase · GSAP</span><i></i><a href="https://iitgtic.itsjeu.com">iitgtic.itsjeu.com</a></div>
         </div>
         <div class="item">
@@ -167,22 +165,22 @@
       <h2><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 19a5 5 0 0 1-5-5v8"></path><path d="M9 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v5"></path><circle cx="13" cy="12" r="2"></circle><circle cx="20" cy="19" r="2"></circle></svg> Projects</h2>
       <div class="items">
         <div class="item">
-          <div class="kicker"><span>01 / AI language platform</span><time>2024 – Live</time></div>
+          <div class="kicker"><span>01 / Web, portal &amp; Android app</span><time>2026 – Live</time></div>
+          <h3>NBSS Kokrajhar</h3>
+          <p>Website, operations portal and Android app for National Bodo Security Service, a security agency in Kokrajhar. Guards start duty and raise an SOS from the app, supervisors watch live posts on a map, clients see their own sites, and recruitment runs on the web.</p>
+          <div class="meta"><span><em>Role</em>Full-stack Developer</span><i></i><span><em>Stack</em>Next.js · Expo · Supabase</span><i></i><a href="https://nbsskokrajhar.com">nbsskokrajhar.com</a></div>
+        </div>
+        <div class="item">
+          <div class="kicker"><span>02 / AI language platform</span><time>2024 – Live</time></div>
           <h3>Okhrang</h3>
           <p>An AI language platform for Northeast India: translate, chat and look words up in Bodo, Assamese, Manipuri, Khasi, Nepali, Bengali, Hindi and English. OkhranGPT chat, the OkhranGTR translator, the OkhranGSB Bodo dictionary and OkhranGTA text to speech, in one place.</p>
           <div class="meta"><span><em>Role</em>Full-stack Developer</span><i></i><span><em>Stack</em>Next.js · Supabase · Sarvam AI</span><i></i><a href="https://okhrang.com">okhrang.com</a></div>
         </div>
         <div class="item">
-          <div class="kicker"><span>02 / E-commerce PWA</span><time>2025 – Live</time></div>
+          <div class="kicker"><span>03 / E-commerce PWA</span><time>2025 – Live</time></div>
           <h3>FlopShop</h3>
           <p>An e-commerce progressive web app that installs and works offline on any device, with fast product browsing, a cart and a checkout that feels native.</p>
           <div class="meta"><span><em>Role</em>Designer &amp; Developer</span><i></i><span><em>Stack</em>Next.js · Supabase · PWA</span><i></i><a href="https://flopshop.okhrang.com">flopshop.okhrang.com</a></div>
-        </div>
-        <div class="item">
-          <div class="kicker"><span>03 / Web, portal &amp; Android app</span><time>2026 – Live</time></div>
-          <h3>NBSS Kokrajhar</h3>
-          <p>Website, operations portal and Android app for National Bodo Security Service, a security agency in Kokrajhar. Guards start duty and raise an SOS from the app, supervisors watch live posts on a map, clients see their own sites, and recruitment runs on the web.</p>
-          <div class="meta"><span><em>Role</em>Full-stack Developer</span><i></i><span><em>Stack</em>Next.js · Expo · Supabase</span><i></i><a href="https://nbsskokrajhar.com">nbsskokrajhar.com</a></div>
         </div>
         <div class="item">
           <div class="kicker"><span>04 / University web &amp; app</span><time>2024 – Live</time></div>
