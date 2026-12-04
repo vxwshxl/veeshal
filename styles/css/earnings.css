@@ -232,6 +232,25 @@
   color: var(--muted-dark);
 }
 
+/* A long run of empty months, folded into one column: an axis break and how many. */
+.earn-gap-mark {
+  position: absolute;
+  top: 12%;
+  bottom: 24px;
+  left: 50%;
+  border-left: 1px dashed rgba(248, 247, 243, 0.14);
+}
+.earn-gap-mark::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: -7px;
+  width: 13px;
+  height: 9px;
+  background: repeating-linear-gradient(120deg, transparent 0 3px, var(--muted-dark) 3px 4.5px);
+}
+.earn-gap-x { white-space: nowrap; letter-spacing: 0.02em; opacity: 0.8; }
+
 .earn-tip {
   position: absolute;
   bottom: calc(100% - 12px);

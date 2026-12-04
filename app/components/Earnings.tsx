@@ -59,6 +59,32 @@ const earning = (p: ProjectEarnings) => p.total > 0 || p.runRate > 0;
 
 type Range = 'year' | 'all';
 
+/** A chart column: a month, or a break standing in for a long run of empty ones. */
+type Slot = { kind: 'month'; i: number } | { kind: 'gap'; from: string; to: string; count: number };
+/** Empty runs longer than this fold to three columns: first month, a break, last month. */
+const GAP_FOLD = 4;
+
+/** Columns for the chart, so a year with nothing in it doesn't stretch the bars thin. */
+function foldEmpty(months: string[], totals: number[]): Slot[] {
+  const out: Slot[] = [];
+  let i = 0;
+  while (i < months.length) {
+    if (totals[i] > 0) {
+      out.push({ kind: 'month', i: i++ });
+      continue;
+    }
+    let j = i;
+    while (j < months.length && !(totals[j] > 0)) j++;
+    if (j - i > GAP_FOLD) {
+      out.push({ kind: 'month', i }, { kind: 'gap', from: months[i + 1], to: months[j - 2], count: j - i - 2 }, { kind: 'month', i: j - 1 });
+    } else {
+      for (let k = i; k < j; k++) out.push({ kind: 'month', i: k });
+    }
+    i = j;
+  }
+  return out;
+}
+
 /**
  * A dropdown drawn by the page rather than the browser's own menu, so it
  * matches the panel. Focus stays on the button; the arrow keys move through
@@ -286,7 +312,8 @@ export default function Earnings({
   const allTime = shown.reduce((s, p) => s + p.total, 0);
   const hasRevenue = paying.some((p) => p.totalRevenue != null && p.totalRevenue !== p.total);
   const has = { rec: paying.some((p) => p.kind === 'recurring'), once: paying.some((p) => p.kind === 'one_time' && p.group === 'project'), prize: paying.some((p) => p.group === 'hackathon') };
-  const long = window.length > 14;
+  const slots = foldEmpty(window, totals);
+  const long = slots.length > 14;
   const since = window[0];
   const mrrLead = scope === 'lifetime' && rate > 0;
   const earnedLabel =
@@ -396,12 +423,26 @@ export default function Earnings({
             <span data-v={compact(peak / 2)} />
             <span data-v="₹0" />
           </div>
-          <div className="earn-bars" style={{ gridTemplateColumns: `repeat(${columns.length}, minmax(0, 1fr))` }}>
-            {columns.map((c, i) => {
+          <div
+            className="earn-bars"
+            style={{ gridTemplateColumns: slots.map((s) => (s.kind === 'gap' ? 'minmax(0, 1.4fr)' : 'minmax(0, 1fr)')).join(' ') }}
+          >
+            {slots.map((slot, n) => {
+              if (slot.kind === 'gap') {
+                const span = `${monthName(slot.from, 'long')} to ${monthName(slot.to, 'long')}`;
+                return (
+                  <div key={`gap-${slot.from}`} className="earn-col earn-gap" title={`${span}: nothing earned`} aria-hidden>
+                    <span className="earn-gap-mark" />
+                    <span className="earn-x earn-gap-x">{slot.count}mo</span>
+                  </div>
+                );
+              }
+              const i = slot.i;
+              const c = columns[i];
               const r = revColumns[i];
               const total = totals[i];
               return (
-                <div key={c.month} className={'earn-col' + (i < columns.length / 3 ? ' is-early' : i >= (columns.length * 2) / 3 ? ' is-late' : '')} tabIndex={total ? 0 : -1}>
+                <div key={c.month} className={'earn-col' + (n < slots.length / 3 ? ' is-early' : n >= (slots.length * 2) / 3 ? ' is-late' : '')} tabIndex={total ? 0 : -1}>
                   <div className="earn-stack" style={{ height: `${(total / peak) * 100}%` }}>
                     {byRevenue ? (
                       [...r.parts].reverse().map((x) => <div key={x.src.id} className="earn-seg" style={{ flexGrow: x.value, background: x.src.color }} />)

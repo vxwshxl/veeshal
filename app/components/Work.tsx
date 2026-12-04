@@ -134,6 +134,15 @@ export function WorkDialog({ item }: { item: WorkItem }) {
             <dl className="wd-meta">
               {item.role ? <div><dt>role</dt><dd>{item.role}</dd></div> : null}
               {item.year ? <div><dt>year</dt><dd>{item.year}</dd></div> : null}
+              {item.earnings ? (
+                <div className="wd-meta-wide wd-earn">
+                  <dt>{item.earnings.label}</dt>
+                  <dd>
+                    <span className="wd-earn-value">{item.earnings.value}</span>
+                    {item.earnings.sub ? <span className="wd-earn-sub">{item.earnings.sub}</span> : null}
+                  </dd>
+                </div>
+              ) : null}
               {item.platforms.length ? (
                 <div className="wd-meta-wide">
                   <dt>ships as</dt>

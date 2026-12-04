@@ -1,6 +1,6 @@
 import { sbAsset, sbFetch } from '@/lib/supabase';
 import { toolsFromStack, WORK, workKey, type StackGroup } from '@/lib/work';
-import { getEarnings } from '@/lib/earnings';
+import { getEarnings, type EarningsBoard, type ProjectEarnings } from '@/lib/earnings';
 
 /**
  * The two project lists, read from Supabase with hardcoded fallbacks, and the
@@ -108,7 +108,44 @@ export type WorkItem = {
   platforms: string[];
   features: string[];
   stack: StackGroup[];
+  /** What the work has earned, from the earnings board; null when it hasn't. */
+  earnings: WorkEarnings | null;
 };
+
+/** One meta row in the popup, like the timeline's "Stipend ₹80,000". */
+export type WorkEarnings = { label: string; value: string; sub: string };
+
+const inr = (n: number) => '₹' + Math.round(n).toLocaleString('en-IN');
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const monthLabel = (key: string) => `${MONTHS[Number(key.slice(5)) - 1]} ${key.slice(0, 4)}`;
+const lower = (t: string) => t.charAt(0).toLowerCase() + t.slice(1);
+
+/** The popup's earnings row for a paying project, worded from the board's own labels. */
+function earningsRow(p: ProjectEarnings | undefined): WorkEarnings | null {
+  if (!p || p.group !== 'project' || !p.available || (p.total <= 0 && p.runRate <= 0)) return null;
+  const paid = p.months.filter((m) => m.earned > 0);
+  const mine = p.labels.earned === 'Earned' ? null : lower(p.labels.earned);
+  const whole = p.totalRevenue != null && p.totalRevenue > p.total ? `${inr(p.totalRevenue)} ${lower(p.labels.revenue ?? 'revenue')}` : null;
+  if (p.kind === 'recurring') {
+    const since = paid[0] ? `since ${monthLabel(paid[0].month)}` : null;
+    return {
+      label: 'earnings',
+      value: p.runRate > 0 ? `${inr(p.total)} · ${inr(p.runRate)}/mo now` : inr(p.total),
+      sub: [[mine, since].filter(Boolean).join(' ') || null, whole].filter(Boolean).join(' · '),
+    };
+  }
+  const when = paid.length ? `received ${monthLabel(paid[paid.length - 1].month)}` : null;
+  const label = p.badge ?? 'earned';
+  // "Stipend" over "my stipend, …" says it twice; the row's label already names it.
+  if (mine === `my ${label}`) {
+    return { label, value: inr(p.total), sub: [when, whole].filter(Boolean).join(' · ') };
+  }
+  return {
+    label,
+    value: inr(p.total),
+    sub: [[mine, when].filter(Boolean).join(', ') || null, whole].filter(Boolean).join(' · '),
+  };
+}
 
 const isYouTube = (url: string) => /(^|\.)youtube\.com|youtu\.be/.test(url);
 
@@ -122,6 +159,7 @@ function inferCat(tag: string): WorkItem['cat'] {
 export function workItem(
   { featured, project }: { featured?: FeaturedRow; project?: ProjectRow },
   index: number,
+  board?: EarningsBoard,
 ): WorkItem {
   const row = (featured ?? project)!;
   const key = workKey(row);
@@ -154,6 +192,7 @@ export function workItem(
     platforms: detail?.platforms ?? [],
     features: detail?.features ?? [],
     stack: detail?.stack ?? (project?.stack ? [{ title: 'Toolkit', tools: toolsFromStack(project.stack) }] : []),
+    earnings: earningsRow(board?.projects.find((p) => p.key === key)),
   };
 }
 
@@ -167,10 +206,11 @@ export async function featuredWork(): Promise<WorkItem[]> {
     .map((f, i) => ({ f, i, r: rank.get(workKey(f)) ?? Infinity }))
     .sort((a, b) => a.r - b.r || a.i - b.i)
     .map((x) => x.f);
-  return ordered.map((f, i) => workItem({ featured: f, project: byKey.get(workKey(f)) }, i));
+  return ordered.map((f, i) => workItem({ featured: f, project: byKey.get(workKey(f)) }, i, board));
 }
 
 /** /projects: every entry. */
 export async function allWork(): Promise<WorkItem[]> {
-  return (await getProjects()).map((p, i) => workItem({ project: p }, i));
+  const [projects, board] = await Promise.all([getProjects(), getEarnings()]);
+  return projects.map((p, i) => workItem({ project: p }, i, board));
 }

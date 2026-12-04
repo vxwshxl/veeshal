@@ -468,6 +468,10 @@ html:has(dialog.work-dialog[open]) :is(.cursor-dot, .cursor-ring) { display: non
     font-weight: 600;
 }
 
+/* What the work has earned: the figure, then where it comes from. */
+.wd-earn-value { display: block; font-variant-numeric: tabular-nums; }
+.wd-earn-sub { display: block; margin-top: 2px; font-weight: 500; font-size: 13px; color: var(--muted); }
+
 .wd-platforms {
     list-style: none;
     display: flex;
