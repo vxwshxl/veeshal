@@ -309,7 +309,7 @@ export default async function Home() {
           </div>
         </section>
 
-        {/* ===================== TRUSTMRR (overview, no figures) ===================== */}
+        {/* ===================== TRUSTMRR (per-source overview, no totals) ===================== */}
         <section id="paying" className="paying-home" aria-label="TrustMRR: monthly recurring revenue">
           <div className="section-head">
             <div>
@@ -319,11 +319,11 @@ export default async function Home() {
               </h2>
             </div>
             <div className="section-note paying-note">
-              <p>what earns, from projects to hackathon prizes. the figures live on the full page.</p>
+              <p>what each project earns and each hackathon paid. the totals live on the full page.</p>
               <a href="/trustmrr" className="btn-pill">view more <span className="arr">→</span></a>
             </div>
           </div>
-          {/* What earns, by name only: the figures stay on /trustmrr. */}
+          {/* Each source with its own figure; the overall totals stay on /trustmrr. */}
           <EarnOverview board={board} icons={earnIcons} dialogs={earnDialogs} />
           {pop.entries.map((e) => <TimelineDialog key={e.title} entry={e} />)}
         </section>

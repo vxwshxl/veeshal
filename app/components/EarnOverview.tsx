@@ -1,8 +1,9 @@
-import type { EarningsBoard, ProjectEarnings } from "@/lib/earnings";
+import type { EarningsBoard, ProjectEarnings } from '@/lib/earnings';
+import { inr } from '@/lib/og';
 
 /**
- * Home page: what earns, without the figures. Projects and hackathon prizes by
- * name; the amounts live on /trustmrr.
+ * Home page: each project's earnings and each hackathon prize, row by row.
+ * No overall total or MRR headline here; those stay on /trustmrr.
  */
 export default function EarnOverview({
   board,
@@ -14,60 +15,48 @@ export default function EarnOverview({
   /** Rows open the page's popup for the project when it has one (workDialogs.js). */
   dialogs?: Record<string, string>;
 }) {
-  const projects = board.projects.filter((p) => p.group !== "hackathon");
-  const prizes = board.projects.filter((p) => p.group === "hackathon");
+  const projects = board.projects.filter((p) => p.group !== 'hackathon');
+  const prizes = board.projects.filter((p) => p.group === 'hackathon');
 
-  const tag = (p: ProjectEarnings) =>
-    p.group === "hackathon"
-      ? (p.result ?? "prize")
-      : p.kind === "recurring"
-        ? "recurring"
-        : (p.badge ?? "one-time");
+  /** Projects: what I earned, with the monthly rate or the kind of payment under it.
+   *  Hackathons: the whole prize, with the result and my share under it. */
+  const figure = (p: ProjectEarnings) => (p.group === 'hackathon' ? (p.totalRevenue ?? p.total) : p.total);
+  const note = (p: ProjectEarnings) => {
+    if (p.group === 'hackathon') {
+      const result = (p.result ?? 'prize').toLowerCase();
+      return p.team && p.team > 1 ? `${result} · my share ${inr(p.total)}` : result;
+    }
+    if (p.kind === 'recurring') return p.runRate > 0 ? `${inr(p.runRate)}/mo` : 'recurring';
+    return p.badge ?? 'one-time';
+  };
 
   const Row = ({ p }: { p: ProjectEarnings }) => {
     const icon = icons[p.key];
     const external = /^https?:/.test(p.url);
+    const live = p.group !== 'hackathon' && p.kind === 'recurring';
     const body = (
       <>
         <span className="eo-mark" aria-hidden="true">
-          {icon ? (
-            <img src={icon} alt="" width={28} height={28} loading="lazy" />
-          ) : (
-            <i />
-          )}
+          {icon ? <img src={icon} alt="" width={28} height={28} loading="lazy" /> : <i />}
         </span>
         <span className="eo-text">
           <b>{p.name}</b>
-          <span>
-            {p.group === "hackathon" && p.result
-              ? p.line.replace(`${p.result} · `, "")
-              : p.line}
-          </span>
+          <span>{p.group === 'hackathon' && p.result ? p.line.replace(`${p.result} · `, '') : p.line}</span>
         </span>
-        <span
-          className={`eo-tag${p.kind === "recurring" && p.group !== "hackathon" ? " is-live" : ""}`}
-        >
-          {tag(p)}
+        <span className="eo-fig">
+          <b>{inr(figure(p))}</b>
+          <span className={`eo-tag${live ? ' is-live' : ''}`}>{note(p)}</span>
         </span>
       </>
     );
     return (
       <li>
         {dialogs[p.key] ? (
-          <button
-            type="button"
-            className="eo-row"
-            aria-haspopup="dialog"
-            data-work-open={dialogs[p.key]}
-          >
+          <button type="button" className="eo-row" aria-haspopup="dialog" data-work-open={dialogs[p.key]}>
             {body}
           </button>
         ) : (
-          <a
-            className="eo-row"
-            href={p.url}
-            {...(external ? { target: "_blank", rel: "noopener" } : {})}
-          >
+          <a className="eo-row" href={p.url} {...(external ? { target: '_blank', rel: 'noopener' } : {})}>
             {body}
           </a>
         )}

@@ -663,13 +663,15 @@
 .eo-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .eo-text b { font-weight: 600; font-size: 15px; color: var(--paper); }
 .eo-text span { font-size: 13px; color: var(--muted-dark); overflow-wrap: anywhere; }
+.eo-fig { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; text-align: right; }
+.eo-fig b { font-family: var(--font-display); font-size: 17px; font-weight: 600; color: var(--paper); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .eo-tag {
-  justify-self: end; padding: 3px 10px; border: 1px solid var(--line-dark); border-radius: 999px;
-  font-family: var(--font-label); font-size: 12px; color: var(--muted-dark); white-space: nowrap; text-transform: lowercase;
+  padding: 1px 8px; border: 1px solid var(--line-dark); border-radius: 999px;
+  font-family: var(--font-label); font-size: 11px; color: var(--muted-dark); white-space: nowrap; text-transform: lowercase;
 }
 .eo-tag.is-live { color: #6fd39a; border-color: rgba(111, 211, 154, 0.35); }
 @media (max-width: 900px) { .eo-cols { grid-template-columns: 1fr; } }
 @media (max-width: 400px) {
   .eo-row { grid-template-columns: 28px minmax(0, 1fr); }
-  .eo-tag { grid-column: 2; justify-self: start; }
+  .eo-fig { grid-column: 2; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
 }
