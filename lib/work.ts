@@ -16,9 +16,12 @@ import {
   siMaplibre,
   siNextdotjs,
   siNginx,
+  siNumpy,
+  siPandas,
   siPhp,
   siPm2,
   siPostgresql,
+  siPython,
   siPwa,
   siRadixui,
   siRazorpay,
@@ -26,6 +29,7 @@ import {
   siReactquery,
   siResend,
   siSass,
+  siScikitlearn,
   siShadcnui,
   siSupabase,
   siSvelte,
@@ -102,6 +106,10 @@ const T = {
   sass: { name: 'Sass', icon: siSass },
   turnstile: { name: 'Turnstile', icon: siCloudflare, note: 'Bot defence' },
   resend: { name: 'Resend', icon: siResend, note: 'Email' },
+  python: { name: 'Python', icon: siPython, note: '3.13' },
+  sklearn: { name: 'scikit-learn', icon: siScikitlearn, note: 'Random Forest' },
+  pandas: { name: 'Pandas', icon: siPandas },
+  numpy: { name: 'NumPy', icon: siNumpy },
 } satisfies Record<string, Tool>;
 
 const VPS: Tool[] = [T.hostinger, T.nginx, T.pm2];
@@ -193,6 +201,23 @@ export const WORK: Record<string, WorkDetail> = {
       { title: 'Mobile app', tools: [T.expo, T.rn, T.maplibre, T.android] },
       { title: 'Backend', tools: [T.supabase, T.postgres, T.r2] },
       { title: 'Hosting', tools: VPS },
+    ],
+  },
+  'keydna.vercel.app': {
+    banner: 'assets/work/keydna-banner.webp',
+    icon: 'assets/work/keydna.webp',
+    platforms: ['Web app', 'iPhone companion (PWA)', 'ML trainer'],
+    features: [
+      'Learns a profile from how you type, never what you type',
+      '25 timing features: key hold, intervals, rhythm, pauses, corrections',
+      'A Random Forest checks every rolling window of 60 keystrokes',
+      'Raises a takeover alert and asks the user to re-authenticate',
+      'A phone companion that can lock along with the session',
+    ],
+    stack: [
+      { title: 'Machine learning', tools: [T.python, T.sklearn, T.pandas, T.numpy] },
+      { title: 'Web app', tools: [T.next, T.react, T.ts, T.tailwind, T.pwa] },
+      { title: 'Hosting', tools: [T.vercel] },
     ],
   },
   'flopshop.okhrang.com': {
@@ -292,6 +317,9 @@ const BY_NAME: Record<string, Tool> = {
   figma: { name: 'Figma', icon: siFigma },
   canva: { name: 'Canva', img: 'assets/skills/canva.png' },
   krita: { name: 'Krita', icon: siKrita },
+  python: T.python,
+  'scikit-learn': T.sklearn,
+  pandas: T.pandas,
 };
 
 /** "Premiere · DaVinci" → two tools. Unknown names keep the spark mark. */
