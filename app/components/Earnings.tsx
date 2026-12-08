@@ -616,7 +616,7 @@ export function PayingProjects({
           <div className="earn-cards">
             {g.items.map((p, i) =>
               p.group === 'hackathon' ? (
-                <PrizeCard key={p.key} p={p} rank={i + 1} dialog={dialogs[p.key]} />
+                <PrizeCard key={p.key} p={p} icon={icons[p.key] ?? null} rank={i + 1} dialog={dialogs[p.key]} />
               ) : (
                 <Card key={p.key} p={p} icon={icons[p.key] ?? null} window={span} rank={i + 1} dialog={dialogs[p.key]} />
               )
@@ -631,12 +631,13 @@ export function PayingProjects({
 const SHORT_MONTH = (key: string) => `${SHORT[Number(key.slice(5, 7)) - 1]} ${key.slice(0, 4)}`;
 
 /** A hackathon prize: the placing, my share (what counts), the whole prize and the team. */
-function PrizeCard({ p, rank, dialog }: { p: ProjectEarnings; rank: number; dialog?: string }) {
+function PrizeCard({ p, icon, rank, dialog }: { p: ProjectEarnings; icon: string | null; rank: number; dialog?: string }) {
   const won = p.months.find((m) => m.earned > 0)?.month;
   const body = (
     <>
       <div className="earn-card-top">
         <span className="earn-rank">{String(rank).padStart(2, '0')}</span>
+        {icon ? <img className="earn-icon" src={icon} alt="" loading="lazy" /> : null}
         <h4>{p.name}</h4>
         <span className="earn-badge is-prize">{p.result}</span>
       </div>

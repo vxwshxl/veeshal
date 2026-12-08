@@ -131,6 +131,7 @@ export const SOURCES: Source[] = [
       url: '/timeline',
       kind: 'one_time',
       group: 'hackathon',
+      icon: h.icon,
       team: h.team,
       result: h.result,
       manual: [{ month: h.month, earned: myShare(h), revenue: h.prize }],

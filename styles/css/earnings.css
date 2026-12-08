@@ -647,7 +647,9 @@
   font-family: var(--font-display); font-size: clamp(20px, 2vw, 24px); font-weight: 600; letter-spacing: -0.01em; color: var(--paper);
 }
 .eo-head span { font-family: var(--font-label); font-size: 13px; font-weight: 500; color: var(--muted-dark); font-variant-numeric: tabular-nums; }
-.eo-head.is-sub { margin-top: 32px; }
+.eo-videos { margin-top: 32px; }
+/* Two videos side by side, with the same gap as the columns above. */
+.eo-list.is-pair { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; }
 .eo-list { list-style: none; margin: 0; padding: 0; }
 .eo-list li { border-bottom: 1px solid var(--line-dark); }
 .eo-row {
@@ -671,7 +673,7 @@
   font-family: var(--font-label); font-size: 11px; color: var(--muted-dark); white-space: nowrap; text-transform: lowercase;
 }
 .eo-tag.is-live { color: #6fd39a; border-color: rgba(111, 211, 154, 0.35); }
-@media (max-width: 900px) { .eo-cols { grid-template-columns: 1fr; } }
+@media (max-width: 900px) { .eo-cols, .eo-list.is-pair { grid-template-columns: 1fr; } }
 @media (max-width: 400px) {
   .eo-row { grid-template-columns: 28px minmax(0, 1fr); }
   .eo-fig { grid-column: 2; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px 8px; }

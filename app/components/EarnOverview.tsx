@@ -85,18 +85,6 @@ export default function EarnOverview({
                 <Row key={p.key} p={p} />
               ))}
             </ul>
-            {videos.length ? (
-              <>
-                <h3 className="eo-head is-sub">
-                  videos <span>{videos.length}</span>
-                </h3>
-                <ul className="eo-list">
-                  {videos.map((p) => (
-                    <Row key={p.key} p={p} />
-                  ))}
-                </ul>
-              </>
-            ) : null}
           </div>
           <div>
             <h3 className="eo-head">
@@ -109,6 +97,19 @@ export default function EarnOverview({
             </ul>
           </div>
         </div>
+        {/* Videos run the full width, side by side, under both columns. */}
+        {videos.length ? (
+          <div className="eo-videos">
+            <h3 className="eo-head">
+              videos <span>{videos.length}</span>
+            </h3>
+            <ul className="eo-list is-pair">
+              {videos.map((p) => (
+                <Row key={p.key} p={p} />
+              ))}
+            </ul>
+          </div>
+        ) : null}
       </div>
     </div>
   );
