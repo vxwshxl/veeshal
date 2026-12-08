@@ -128,7 +128,7 @@ const lower = (t: string) => t.charAt(0).toLowerCase() + t.slice(1);
 
 /** The popup's earnings row for a paying project, worded from the board's own labels. */
 function earningsRow(p: ProjectEarnings | undefined): WorkEarnings | null {
-  if (!p || p.group !== 'project' || !p.available || (p.total <= 0 && p.runRate <= 0)) return null;
+  if (!p || p.group === 'hackathon' || !p.available || (p.total <= 0 && p.runRate <= 0)) return null;
   const paid = p.months.filter((m) => m.earned > 0);
   const mine = p.labels.earned === 'Earned' ? null : lower(p.labels.earned);
   const whole = p.totalRevenue != null && p.totalRevenue > p.total ? `${inr(p.totalRevenue)} ${lower(p.labels.revenue ?? 'revenue')}` : null;

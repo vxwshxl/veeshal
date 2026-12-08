@@ -2,7 +2,7 @@ import type { EarningsBoard, ProjectEarnings } from '@/lib/earnings';
 import { inr } from '@/lib/og';
 
 /**
- * Home page: each project's earnings and each hackathon prize, row by row.
+ * Home page: each project's earnings, each video's, and each hackathon prize, row by row.
  * No overall total or MRR headline here; those stay on /trustmrr.
  */
 export default function EarnOverview({
@@ -15,7 +15,8 @@ export default function EarnOverview({
   /** Rows open the page's popup for the project when it has one (workDialogs.js). */
   dialogs?: Record<string, string>;
 }) {
-  const projects = board.projects.filter((p) => p.group !== 'hackathon');
+  const projects = board.projects.filter((p) => p.group === 'project');
+  const videos = board.projects.filter((p) => p.group === 'video');
   const prizes = board.projects.filter((p) => p.group === 'hackathon');
 
   /** Projects: what I earned, with the monthly rate or the kind of payment under it.
@@ -84,6 +85,18 @@ export default function EarnOverview({
                 <Row key={p.key} p={p} />
               ))}
             </ul>
+            {videos.length ? (
+              <>
+                <h3 className="eo-head is-sub">
+                  videos <span>{videos.length}</span>
+                </h3>
+                <ul className="eo-list">
+                  {videos.map((p) => (
+                    <Row key={p.key} p={p} />
+                  ))}
+                </ul>
+              </>
+            ) : null}
           </div>
           <div>
             <h3 className="eo-head">

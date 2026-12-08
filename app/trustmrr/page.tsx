@@ -92,9 +92,9 @@ const inr = (n: number) => '₹' + Math.round(n).toLocaleString('en-IN');
 
 export default async function EarningsPage() {
   const [board, work, entries, sameAs] = await Promise.all([getEarnings(), allWork(), timelineEntries(), socialLinks()]);
-  const icons = Object.fromEntries(board.projects.map((p) => [p.key, WORK[p.key] ? sbAsset(WORK[p.key].icon) : null]));
+  const icons = Object.fromEntries(board.projects.map((p) => [p.key, WORK[p.key] ? sbAsset(WORK[p.key].icon) : p.icon ?? null]));
   // Cards for projects open the same details popups as on /projects.
-  const paidKeys = new Set(board.projects.filter((p) => p.group === 'project').map((p) => p.key));
+  const paidKeys = new Set(board.projects.filter((p) => p.group !== 'hackathon').map((p) => p.key));
   const items = work.filter((it) => paidKeys.has(workKey({ url: it.url, video: it.video })));
   const workDialogs = Object.fromEntries(items.map((it) => [workKey({ url: it.url, video: it.video }), it.id]));
   // Hackathon cards open their timeline entry; projects keep their project popup.

@@ -125,7 +125,7 @@ export default async function Home() {
   const workDialogs = Object.fromEntries(featured.map((it) => [workKey({ url: it.url, video: it.video }), it.id]));
   const pop = earnEventDialogs(entries, Object.keys(workDialogs));
   const earnDialogs = { ...pop.dialogs, ...workDialogs };
-  const earnIcons = Object.fromEntries(board.projects.map((p) => [p.key, WORK[p.key] ? sbAsset(WORK[p.key].icon) : null]));
+  const earnIcons = Object.fromEntries(board.projects.map((p) => [p.key, WORK[p.key] ? sbAsset(WORK[p.key].icon) : p.icon ?? null]));
 
   let gallery = await sbFetch<Gallery>('gallery', 'select=*&visible=eq.true&order=sort');
   if (!gallery) {

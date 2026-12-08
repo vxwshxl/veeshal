@@ -24,8 +24,10 @@
 import { HACKATHONS, myShare } from '@/lib/prizes';
 
 export type Kind = 'recurring' | 'one_time';
-/** A project (client work, a product) or a hackathon prize. */
-export type Group = 'project' | 'hackathon';
+/** A project (client work, a product), a video made for a client, or a hackathon prize.
+ *  Videos are paid work like projects: they count in the project totals and
+ *  only get their own heading on the board. */
+export type Group = 'project' | 'video' | 'hackathon';
 export type EarnMonth = { month: string; earned: number; gross?: number; revenue?: number };
 
 type Feed = {
@@ -49,6 +51,8 @@ type Source = {
    *  amount when mine is a share of it (a prize split with a team). */
   manual?: { month: string; earned: number; revenue?: number; note?: string }[];
   group?: Group;
+  /** A square thumbnail for the card, when the work has no icon in WORK (videos). */
+  icon?: string;
   /** Hackathons: team size and placing. */
   team?: number;
   result?: string;
@@ -95,6 +99,8 @@ export const SOURCES: Source[] = [
     line: 'Wildlife documentary, edited and graded for a client',
     url: 'https://pub-fe9b85f97c6a4773bbf0ceb5f53c430b.r2.dev/Guardian%20of%20the%20Greens%20-%20Documentary.mp4',
     kind: 'one_time',
+    group: 'video',
+    icon: '/assets/work/guardian-thumb.webp',
     manual: [{ month: '2026-11', earned: 1500, note: 'Edit and colour grade' }],
   },
   {
@@ -104,6 +110,8 @@ export const SOURCES: Source[] = [
     line: 'Official lyric video for Ranzasha and Jery Brahma',
     url: 'https://www.youtube.com/watch?v=Mw1wZDn_0mc',
     kind: 'one_time',
+    group: 'video',
+    icon: '/assets/work/simang-thumb.webp',
     manual: [{ month: '2026-12', earned: 2000, note: 'Lyric video' }],
   },
   {
@@ -145,6 +153,7 @@ export type ProjectEarnings = {
   labels: { earned: string; gross: string | null; revenue: string | null };
   available: boolean;
   group: Group;
+  icon?: string;
   team?: number;
   result?: string;
   badge?: string;
@@ -157,7 +166,7 @@ export type EarningsBoard = {
   window: string[];
   /** Every source: projects and hackathon prizes (see `group`). */
   projects: ProjectEarnings[];
-  /** Projects only: what /projects and its share banner show. */
+  /** Projects and videos (no prizes): what /projects and its share banner show. */
   total: number;
   total12: number;
   monthlyRate: number;
@@ -233,6 +242,7 @@ export async function getEarnings(): Promise<EarningsBoard> {
               },
         available: !src.feed || !!feed,
         group: src.group ?? 'project',
+        icon: src.icon,
         team: src.team,
         result: src.result,
         badge: src.badge,
@@ -244,7 +254,7 @@ export async function getEarnings(): Promise<EarningsBoard> {
   projects.sort((a, b) => b.total - a.total || (a.kind === 'recurring' ? -1 : 1) - (b.kind === 'recurring' ? -1 : 1));
 
   const inWindow = new Set(window);
-  const work = projects.filter((p) => p.group === 'project');
+  const work = projects.filter((p) => p.group !== 'hackathon');
   const firsts = projects.flatMap((p) => p.months.filter((m) => m.earned > 0).map((m) => m.month)).sort();
   return {
     currency: 'INR',

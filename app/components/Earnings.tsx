@@ -255,7 +255,7 @@ export default function Earnings({
           .map((p) => ({ p, earned: p.months.find((m) => m.month === month)?.earned ?? 0 }))
           .filter((x) => x.earned > 0 && (withOnce || x.p.kind === 'recurring'));
         const recurring = parts.filter((x) => x.p.kind === 'recurring').reduce((s, x) => s + x.earned, 0);
-        const once = parts.filter((x) => x.p.kind === 'one_time' && x.p.group === 'project').reduce((s, x) => s + x.earned, 0);
+        const once = parts.filter((x) => x.p.kind === 'one_time' && x.p.group !== 'hackathon').reduce((s, x) => s + x.earned, 0);
         const prize = parts.filter((x) => x.p.group === 'hackathon').reduce((s, x) => s + x.earned, 0);
         return { month, parts, recurring, once, prize, total: recurring + once + prize };
       }),
@@ -311,7 +311,7 @@ export default function Earnings({
   const revenue = shown.reduce((s, p) => s + window.reduce((t, m) => t + revenueIn(p, m), 0), 0);
   const allTime = shown.reduce((s, p) => s + p.total, 0);
   const hasRevenue = paying.some((p) => p.totalRevenue != null && p.totalRevenue !== p.total);
-  const has = { rec: paying.some((p) => p.kind === 'recurring'), once: paying.some((p) => p.kind === 'one_time' && p.group === 'project'), prize: paying.some((p) => p.group === 'hackathon') };
+  const has = { rec: paying.some((p) => p.kind === 'recurring'), once: paying.some((p) => p.kind === 'one_time' && p.group !== 'hackathon'), prize: paying.some((p) => p.group === 'hackathon') };
   const slots = foldEmpty(window, totals);
   const long = slots.length > 14;
   const since = window[0];
@@ -549,7 +549,7 @@ export default function Earnings({
 }
 
 /**
- * The cards, most earned first, grouped: projects, then hackathon prizes.
+ * The cards, most earned first, grouped: projects, videos, then hackathon prizes.
  * On /projects they sit under the chart; the home page shows them on their own.
  */
 export function PayingProjects({
@@ -577,14 +577,13 @@ export function PayingProjects({
   if (!paying.length) return null;
   const span = window ?? windowFor(board, scope, paying);
   const projects = paying.filter((p) => p.group === 'project');
+  const videos = paying.filter((p) => p.group === 'video');
   const prizes = paying.filter((p) => p.group === 'hackathon');
-  const groups =
-    scope === 'projects'
-      ? [{ title: 'Paying projects', items: projects }]
-      : [
-          { title: scope === 'timeline' ? 'Internship' : 'Projects', items: projects },
-          { title: 'Hackathon prizes', items: prizes },
-        ].filter((g) => g.items.length);
+  const groups = [
+    { title: scope === 'projects' ? 'Paying projects' : scope === 'timeline' ? 'Internship' : 'Projects', items: projects },
+    { title: 'Videos', items: videos },
+    { title: 'Hackathon prizes', items: prizes },
+  ].filter((g) => g.items.length);
   const single = groups.length === 1;
 
   return (

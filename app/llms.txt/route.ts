@@ -13,7 +13,7 @@ const inr = (n: number) => '₹' + Math.round(n).toLocaleString('en-IN');
 
 export async function GET() {
   const [board, work, links] = await Promise.all([getEarnings(), allWork(), socialLinks()]);
-  const paying = board.projects.filter((p) => p.total > 0 && p.group === 'project');
+  const paying = board.projects.filter((p) => p.total > 0 && p.group !== 'hackathon');
   const prizes = board.projects.filter((p) => p.group === 'hackathon');
   const byCat = (cat: string) => work.filter((w) => w.cat === cat);
   const line = (w: (typeof work)[number]) => {

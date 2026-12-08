@@ -647,6 +647,7 @@
   font-family: var(--font-display); font-size: clamp(20px, 2vw, 24px); font-weight: 600; letter-spacing: -0.01em; color: var(--paper);
 }
 .eo-head span { font-family: var(--font-label); font-size: 13px; font-weight: 500; color: var(--muted-dark); font-variant-numeric: tabular-nums; }
+.eo-head.is-sub { margin-top: 32px; }
 .eo-list { list-style: none; margin: 0; padding: 0; }
 .eo-list li { border-bottom: 1px solid var(--line-dark); }
 .eo-row {
