@@ -235,8 +235,9 @@ export default async function Home() {
             <div>
               <p className="section-kicker"><span className="idx">01</span> showreel</p>
               <h2 className="section-title">
-                <span className="word">every</span> <span className="word">edit</span>
-                <span className="word amber">tells</span> <span className="word">a</span>
+                {/* JSX drops a line break between tags: each space is written out. */}
+                <span className="word">every</span> <span className="word">edit</span>{' '}
+                <span className="word amber">tells</span> <span className="word">a</span>{' '}
                 <span className="word">story<span className="amber">.</span></span>
               </h2>
             </div>
@@ -414,7 +415,7 @@ export default async function Home() {
             <div>
               <p className="section-kicker"><span className="idx">06</span> contact</p>
               <h2 className="section-title">
-                <span className="word">let&apos;s</span> <span className="word">build</span>
+                <span className="word">let&apos;s</span> <span className="word">build</span>{' '}
                 <span className="word amber">something<span className="coral">.</span></span>
               </h2>
             </div>

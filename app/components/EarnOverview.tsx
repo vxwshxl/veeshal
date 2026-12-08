@@ -31,10 +31,8 @@ export default function EarnOverview({
     return p.badge ?? 'one-time';
   };
 
-  /** Projects and videos carry the year they first paid ("FlopShop, 2026");
-   *  hackathon names already end in theirs. */
+  /** Every name carries the year it first paid: "FlopShop, 2026", "Ideathon, 2024". */
   const title = (p: ProjectEarnings) => {
-    if (p.group === 'hackathon') return p.name;
     const year = p.months.find((m) => m.earned > 0)?.month.slice(0, 4);
     return year ? `${p.name}, ${year}` : p.name;
   };

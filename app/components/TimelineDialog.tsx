@@ -64,8 +64,11 @@ export function TimelineDialog({ entry, onTimeline = false }: { entry: TimelineE
         {entry.images.length ? (
           <div className="tl-gallery-wrap">
             <div className={'wd-media tl-gallery' + (entry.images.length > 1 ? ' is-many' : '')} tabIndex={0} aria-label={`${entry.images.length} photos`}>
+              {/* Two to a frame; a photo opens full screen (workDialogs.js). */}
               {entry.images.map((src, i) => (
-                <img key={src} src={src} alt={`${entry.title}, photo ${i + 1} of ${entry.images.length}`} loading="lazy" decoding="async" />
+                <button key={src} type="button" className="tl-shot" data-tl-zoom={i} aria-label={`View photo ${i + 1} of ${entry.images.length} full screen`}>
+                  <img src={src} alt={`${entry.title}, photo ${i + 1} of ${entry.images.length}`} loading="lazy" decoding="async" />
+                </button>
               ))}
             </div>
             {entry.images.length > 1 ? (
