@@ -4,6 +4,7 @@ import '@/styles/css/v2-sub.css';
 import '@/styles/css/timelineStyles.css';
 import '@/styles/css/work.css';
 import '@/styles/css/rework.css';
+import '@/styles/css/lightbox.css';
 import { ASSET_VERSION } from '@/lib/version';
 import { EVENT_SLUG, TIMELINE_EXTRAS } from '@/lib/timeline';
 import { timelineEntries } from '@/lib/timeline-data';
@@ -154,15 +155,6 @@ export default async function Timeline() {
           </div>
         </div>
 
-        <div id="timelineModal" className="timeline-modal">
-          <div className="timeline-modal-content">
-            <span className="close-modal">&times;</span>
-            <button className="modal-arrow modal-prev" aria-label="Previous">&#8249;</button>
-            <img id="timelinePopupImg" alt="Fullscreen Certificate" />
-            <button className="modal-arrow modal-next" aria-label="Next">&#8250;</button>
-            <div className="modal-dots" id="modalDots"></div>
-          </div>
-        </div>
         <div id="pdfModal" className="pdf-modal" role="dialog" aria-modal="true" aria-labelledby="pdfModalTitle">
           <div className="pdf-modal-content">
             <div className="pdf-modal-bar">
@@ -176,7 +168,7 @@ export default async function Timeline() {
         </div>
       </SubShell>
 
-      <Scripts src={['/js/loader.js', '/js/subpage.js', '/js/timelineScript.js', '/js/workDialogs.js']} version={ASSET_VERSION} />
+      <Scripts src={['/js/loader.js', '/js/subpage.js', '/js/lightbox.js', '/js/timelineScript.js', '/js/workDialogs.js']} version={ASSET_VERSION} />
     </>
   );
 }

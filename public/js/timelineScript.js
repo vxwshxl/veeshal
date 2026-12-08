@@ -274,9 +274,7 @@ gsap.registerPlugin(ScrollTrigger);
 
         // Open modal on slider click
         slider.addEventListener("click", () => {
-            const item   = slider.closest(".timeline-item");
-            const images = JSON.parse(item.dataset.images || "[]");
-            openModal(images, current);
+            openModal(slider.closest(".timeline-item"), current);
         });
     });
 
@@ -291,73 +289,20 @@ gsap.registerPlugin(ScrollTrigger);
         }
 
         slider.addEventListener("click", () => {
-            const item   = slider.closest(".timeline-item");
-            const images = JSON.parse(item.dataset.images || "[]");
-            openModal(images, 0);
+            openModal(slider.closest(".timeline-item"), 0);
         });
     });
 
-    // ──────────────────────────────────────────────────────────
-    // 5.  FULLSCREEN MODAL WITH SLIDER
-    // ──────────────────────────────────────────────────────────
-    const modal     = document.getElementById("timelineModal");
-    const modalImg  = document.getElementById("timelinePopupImg");
-    const closeBtn  = document.querySelector(".close-modal");
-    const modalPrev = document.querySelector(".modal-prev");
-    const modalNext = document.querySelector(".modal-next");
-    const modalDots = document.getElementById("modalDots");
-
-    let modalImages  = [];
-    let modalCurrent = 0;
-
-    function openModal(images, startIdx) {
-        modalImages  = images;
-        modalCurrent = startIdx;
-        renderModal();
-        modal.classList.add("active");
+    // Full-screen viewer (public/js/lightbox.js), the same one the
+    // popups use: arrows, count, download, close.
+    function openModal(item, startIdx) {
+        const alt = item.querySelector(".timeline-content h2")?.textContent.trim() || "";
+        const images = JSON.parse(item.dataset.images || "[]").map((src) => ({ src, alt }));
+        window.veeLightbox?.open(images, startIdx);
     }
 
-    function renderModal() {
-        modalImg.src = modalImages[modalCurrent];
-
-        modalDots.innerHTML = "";
-        if (modalImages.length > 1) {
-            modalImages.forEach((_, i) => {
-                const d = document.createElement("span");
-                d.className = "dot" + (i === modalCurrent ? " active" : "");
-                d.addEventListener("click", () => { modalCurrent = i; renderModal(); });
-                modalDots.appendChild(d);
-            });
-        }
-
-        modalPrev.classList.toggle("hidden", modalImages.length <= 1);
-        modalNext.classList.toggle("hidden", modalImages.length <= 1);
-    }
-
-    modalPrev?.addEventListener("click", (e) => {
-        e.stopPropagation();
-        modalCurrent = (modalCurrent - 1 + modalImages.length) % modalImages.length;
-        renderModal();
-    });
-
-    modalNext?.addEventListener("click", (e) => {
-        e.stopPropagation();
-        modalCurrent = (modalCurrent + 1) % modalImages.length;
-        renderModal();
-    });
-
-    document.addEventListener("keydown", (e) => {
-        if (!modal.classList.contains("active")) return;
-        if (e.key === "ArrowLeft")  { modalCurrent = (modalCurrent - 1 + modalImages.length) % modalImages.length; renderModal(); }
-        if (e.key === "ArrowRight") { modalCurrent = (modalCurrent + 1) % modalImages.length; renderModal(); }
-        if (e.key === "Escape")     modal.classList.remove("active");
-    });
-
-    closeBtn?.addEventListener("click",  () => modal.classList.remove("active"));
-    modal?.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("active"); });
-
     // ──────────────────────────────────────────────────────────
-    // 5.  CERTIFICATE PDF VIEWER
+    // 6.  CERTIFICATE PDF VIEWER
     //     Opens the PDF in an in-page viewer; browsers without a
     //     built-in PDF viewer (most phones) just open it in a tab.
     // ──────────────────────────────────────────────────────────

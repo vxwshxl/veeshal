@@ -61,6 +61,9 @@ type Source = {
   earnedLabel?: string;
   /** The label for the whole, when mine is a share of it. */
   revenueLabel?: string;
+  /** When the work ran (YYYY-MM), when that isn't when it paid: the
+   *  internship ran July to October and paid in December. */
+  span?: { from: string; to: string };
 };
 
 export const SOURCES: Source[] = [
@@ -73,6 +76,7 @@ export const SOURCES: Source[] = [
     badge: 'stipend',
     earnedLabel: 'My stipend',
     revenueLabel: 'Paid to the team (2)',
+    span: { from: '2026-07', to: '2026-10' },
     // ₹1,60,000 for the work, split between the two interns.
     manual: [{ month: '2026-12', earned: 80000, revenue: 160000, note: 'Internship stipend, paid after handover' }],
   },
@@ -158,6 +162,9 @@ export type ProjectEarnings = {
   team?: number;
   result?: string;
   badge?: string;
+  /** When it ran (YYYY-MM): from the span, else the first and last months it
+   *  paid. `to` is null while it still runs (a recurring project). */
+  period: { from: string; to: string | null } | null;
 };
 
 export type EarningsBoard = {
@@ -222,6 +229,12 @@ export async function getEarnings(): Promise<EarningsBoard> {
       const hasRevenue = months.some((m) => m.revenue != null);
       const lastFull = [...months].reverse().find((m) => m.month < current);
       const kind = feed?.kind ?? src.kind;
+      const paid = months.filter((m) => m.earned > 0).map((m) => m.month);
+      const period = src.span
+        ? { from: src.span.from, to: src.span.to }
+        : paid.length
+          ? { from: paid[0], to: kind === 'recurring' ? null : paid[paid.length - 1] }
+          : null;
       return {
         key: src.key,
         name: src.name,
@@ -247,6 +260,7 @@ export async function getEarnings(): Promise<EarningsBoard> {
         team: src.team,
         result: src.result,
         badge: src.badge,
+        period,
       };
     })
   );

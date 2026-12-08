@@ -10,6 +10,7 @@ import { timelineEntries } from '@/lib/timeline-data';
 import { getEarnings } from '@/lib/earnings';
 import { WORK, workKey } from '@/lib/work';
 import '@/styles/css/earnings.css';
+import '@/styles/css/lightbox.css';
 import { sbFetch, sbSetting, sbAsset } from '@/lib/supabase';
 import { ASSET_VERSION } from '@/lib/version';
 import Scripts from './Scripts';
@@ -528,6 +529,7 @@ export default async function Home() {
           '/js/loader.js',
           '/js/v2.js',
           '/js/introScript.js',
+          '/js/lightbox.js',
           '/js/workDialogs.js',
           '/js/contactScript.js',
         ]}

@@ -1,6 +1,22 @@
 import type { EarningsBoard, ProjectEarnings } from '@/lib/earnings';
 import { inr } from '@/lib/og';
 
+const LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const month = (ym: string, names: string[]) => names[Number(ym.slice(5, 7)) - 1];
+const year = (ym: string) => ym.slice(0, 4);
+
+function period(p: ProjectEarnings): string | null {
+  const { from, to } = p.period ?? {};
+  if (!from) return null;
+  if (p.group !== 'project') return `${month(from, LONG)} ${year(from)}`;
+  if (to === null) return `${month(from, SHORT)} ${year(from)} – live`;
+  if (!to || to === from) return `${month(from, SHORT)} ${year(from)}`;
+  return year(from) === year(to)
+    ? `${month(from, SHORT)}–${month(to, SHORT)} ${year(to)}`
+    : `${month(from, SHORT)} ${year(from)} – ${month(to, SHORT)} ${year(to)}`;
+}
+
 /**
  * Home page: each project's earnings, each video's, and each hackathon prize, row by row.
  * No overall total or MRR headline here; those stay on /trustmrr.
@@ -31,10 +47,13 @@ export default function EarnOverview({
     return p.badge ?? 'one-time';
   };
 
-  /** Every name carries the year it first paid: "FlopShop, 2026", "Ideathon, 2024". */
+  /** Every name carries when it happened. Hackathons and videos: the month
+   *  ("Simang, December 2026"). Projects: the months they ran ("IIT Guwahati
+   *  TIC, Jul–Oct 2026"), or since when for one still running ("FlopShop,
+   *  Jun 2026 – live"). */
   const title = (p: ProjectEarnings) => {
-    const year = p.months.find((m) => m.earned > 0)?.month.slice(0, 4);
-    return year ? `${p.name}, ${year}` : p.name;
+    const when = period(p);
+    return when ? `${p.name}, ${when}` : p.name;
   };
 
   const Row = ({ p }: { p: ProjectEarnings }) => {

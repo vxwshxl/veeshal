@@ -8,67 +8,6 @@
     const dialogs = document.querySelectorAll('dialog.work-dialog');
     if (!dialogs.length) return;
 
-    /* Full-screen photo viewer. A <dialog> of its own, so it opens on top of
-       the popup it came from (both sit in the top layer); Esc or × closes it
-       and leaves the popup open. */
-    const lightbox = (function () {
-        const box = document.createElement('dialog');
-        box.className = 'lightbox';
-        box.setAttribute('aria-label', 'Photo');
-        box.innerHTML =
-            '<div class="lb-bar">' +
-                '<span class="lb-count" aria-live="polite"></span>' +
-                '<a class="lb-btn lb-dl" aria-label="Download photo" download>' +
-                    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>' +
-                '</a>' +
-                '<button type="button" class="lb-btn lb-close" aria-label="Close">' +
-                    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>' +
-                '</button>' +
-            '</div>' +
-            '<button type="button" class="lb-nav lb-prev" aria-label="Previous photo">&#8249;</button>' +
-            '<img class="lb-img" alt="">' +
-            '<button type="button" class="lb-nav lb-next" aria-label="Next photo">&#8250;</button>';
-        document.body.appendChild(box);
-
-        const img = box.querySelector('.lb-img');
-        const count = box.querySelector('.lb-count');
-        const dl = box.querySelector('.lb-dl');
-        const navs = box.querySelectorAll('.lb-nav');
-        let list = [];
-        let at = 0;
-
-        function show(i) {
-            at = (i + list.length) % list.length;
-            img.src = list[at].src;
-            img.alt = list[at].alt;
-            count.textContent = list.length > 1 ? (at + 1) + ' / ' + list.length : '';
-            /* Same-site, so the browser saves it instead of opening it. */
-            dl.href = '/api/photo?src=' + encodeURIComponent(list[at].src);
-        }
-
-        box.addEventListener('click', (e) => {
-            if (e.target.closest('.lb-prev')) return show(at - 1);
-            if (e.target.closest('.lb-next')) return show(at + 1);
-            if (e.target.closest('.lb-close') || e.target === box) box.close();
-        });
-        box.addEventListener('keydown', (e) => {
-            if (list.length < 2) return;
-            if (e.key === 'ArrowLeft') { e.preventDefault(); show(at - 1); }
-            if (e.key === 'ArrowRight') { e.preventDefault(); show(at + 1); }
-        });
-        box.addEventListener('close', () => { img.removeAttribute('src'); });
-
-        return {
-            open(srcs, i) {
-                list = srcs;
-                navs.forEach((n) => { n.hidden = srcs.length < 2; });
-                show(i);
-                box.showModal();
-                box.querySelector('.lb-close').focus();
-            },
-        };
-    })();
-
     function play(dialog) {
         const video = dialog.querySelector('video');
         if (video) video.play().catch(() => {});
@@ -119,7 +58,7 @@
         const zoom = e.target.closest('[data-tl-zoom]');
         if (zoom) {
             const srcs = [...zoom.closest('.tl-gallery').querySelectorAll('.tl-shot img')].map((img) => ({ src: img.currentSrc || img.src, alt: img.alt }));
-            lightbox.open(srcs, Number(zoom.dataset.tlZoom));
+            window.veeLightbox.open(srcs, Number(zoom.dataset.tlZoom));
             return;
         }
 

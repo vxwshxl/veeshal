@@ -3,6 +3,7 @@ import '@/styles/css/v2.css';
 import '@/styles/css/projectsPage.css';
 import '@/styles/css/work.css';
 import '@/styles/css/rework.css';
+import '@/styles/css/lightbox.css';
 import { allWork, type WorkItem } from '@/lib/projects';
 import { ASSET_VERSION } from '@/lib/version';
 import Scripts from '../Scripts';
@@ -136,7 +137,7 @@ export default async function Projects() {
 
       {projects.map((p) => <WorkDialog key={p.id} item={p} />)}
 
-      <Scripts src={['/js/loader.js', '/js/projectsPage.js', '/js/workDialogs.js']} version={ASSET_VERSION} />
+      <Scripts src={['/js/loader.js', '/js/projectsPage.js', '/js/lightbox.js', '/js/workDialogs.js']} version={ASSET_VERSION} />
     </>
   );
 }

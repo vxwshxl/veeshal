@@ -4,6 +4,7 @@ import '@/styles/css/projectsPage.css';
 import '@/styles/css/work.css';
 import '@/styles/css/earnings.css';
 import '@/styles/css/rework.css';
+import '@/styles/css/lightbox.css';
 import { allWork } from '@/lib/projects';
 import { getEarnings } from '@/lib/earnings';
 import { WORK, workKey } from '@/lib/work';
@@ -151,7 +152,7 @@ export default async function EarningsPage() {
       {items.map((p) => <WorkDialog key={p.id} item={p} />)}
       {pop.entries.map((e) => <TimelineDialog key={e.title} entry={e} />)}
 
-      <Scripts src={['/js/loader.js', '/js/projectsPage.js', '/js/workDialogs.js']} version={ASSET_VERSION} />
+      <Scripts src={['/js/loader.js', '/js/projectsPage.js', '/js/lightbox.js', '/js/workDialogs.js']} version={ASSET_VERSION} />
     </>
   );
 }
