@@ -1,0 +1,229 @@
+/* ============================================================
+   /components — the gallery of the site's own parts.
+   Only layout for the gallery lives here; every part shown
+   keeps the class it has on the real pages.
+   ============================================================ */
+
+.kit-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: clamp(20px, 3vh, 32px);
+}
+
+.kit-nav a {
+    border: 1px solid var(--line);
+    color: var(--ink);
+    text-decoration: none;
+    font-family: var(--font-label);
+    font-weight: 500;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 9px 18px;
+    border-radius: 99px;
+    transition: border-color 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+
+.kit-nav a:hover {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--amber);
+}
+
+.kit-sec {
+    scroll-margin-top: 24px;
+    border-top: 1px solid var(--line);
+}
+
+.kit-sec .section-title {
+    font-size: clamp(34px, 4.6vw, 64px);
+}
+
+.kit-body {
+    padding: 0 var(--gutter) clamp(40px, 6vh, 72px);
+}
+
+/* A labelled row: the name of the part on the left, the part on the right. */
+.kit-row {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    gap: 24px;
+    align-items: center;
+    padding: 22px 0;
+    border-top: 1px solid var(--line);
+}
+
+.kit-row:first-child {
+    border-top: 0;
+    padding-top: 0;
+}
+
+.kit-label {
+    font-family: var(--font-label);
+    font-weight: 500;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.kit-items {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+/* The ink panel the contact form sits on, for the parts made for dark. */
+.kit-dark {
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: var(--radius);
+    padding: clamp(22px, 3vw, 40px);
+}
+
+.kit-dark .kit-row {
+    border-top-color: var(--line-dark);
+}
+
+.kit-dark .kit-label {
+    color: var(--muted-dark);
+}
+
+.kit-dark .form-row {
+    margin-bottom: 0;
+}
+
+.kit-dark .message-group {
+    margin: 36px 0 0;
+}
+
+/* ---------- colour ---------- */
+.kit-swatches {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 14px;
+}
+
+.kit-swatch {
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    overflow: hidden;
+    background: #fff;
+}
+
+.kit-swatch span {
+    display: block;
+    height: 84px;
+    border-bottom: 1px solid var(--line);
+}
+
+.kit-swatch p {
+    padding: 12px 14px 14px;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.kit-swatch b {
+    display: block;
+    font-weight: 600;
+}
+
+.kit-swatch small {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* ---------- type ---------- */
+.kit-type {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: #fff;
+}
+
+.kit-type .kit-row {
+    padding: 20px 24px;
+    align-items: baseline;
+}
+
+.kit-type .kit-row:first-child {
+    padding-top: 20px;
+}
+
+.kit-type .sample {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.kit-display {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(40px, 6vw, 84px);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    text-transform: lowercase;
+}
+
+.kit-display .amber,
+.kit-title .amber {
+    color: var(--amber-deep);
+    font-style: italic;
+}
+
+.kit-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(28px, 3.4vw, 44px);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    text-transform: lowercase;
+}
+
+.kit-body-text {
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+.kit-muted {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.kit-code {
+    font-family: var(--font-code);
+    font-size: 14px;
+}
+
+/* ---------- cards ---------- */
+.kit-cards .work-grid {
+    padding: 0;
+}
+
+.kit-cards .stack-grid {
+    padding: 0;
+}
+
+.kit-stats {
+    margin-top: 8px;
+}
+
+.kit-earn > * {
+    margin-left: 0;
+    margin-right: 0;
+}
+
+@media (max-width: 760px) {
+    .kit-row {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .kit-cards .stack-grid {
+        grid-template-columns: 1fr;
+    }
+}
