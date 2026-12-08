@@ -11,6 +11,18 @@
     function play(dialog) {
         const video = dialog.querySelector('video');
         if (video) video.play().catch(() => {});
+        /* YouTube: swap the thumbnail for the player, already playing. */
+        const yt = dialog.querySelector('.wd-yt');
+        if (yt && !yt.querySelector('iframe')) {
+            const frame = document.createElement('iframe');
+            frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(yt.dataset.yt) + '?autoplay=1&rel=0&playsinline=1';
+            frame.title = yt.dataset.ytTitle || 'YouTube video';
+            frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+            frame.referrerPolicy = 'strict-origin-when-cross-origin';
+            frame.allowFullscreen = true;
+            yt.appendChild(frame);
+            yt.classList.add('is-playing');
+        }
     }
 
     document.addEventListener('click', (e) => {
@@ -67,6 +79,11 @@
         });
         dialog.addEventListener('close', () => {
             dialog.querySelectorAll('video').forEach((v) => v.pause());
+            /* Removing the player is the only way to stop it from outside. */
+            dialog.querySelectorAll('.wd-yt').forEach((yt) => {
+                yt.querySelectorAll('iframe').forEach((f) => f.remove());
+                yt.classList.remove('is-playing');
+            });
         });
     });
 });

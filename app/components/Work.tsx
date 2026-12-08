@@ -75,6 +75,9 @@ const Arrow = () => <span className="arr">→</span>;
 
 /** The primary action: the live site, the film, or the design at full size. */
 function PrimaryAction({ item }: { item: WorkItem }) {
+  if (item.youtube) {
+    return <button type="button" className="btn-pill wd-primary" data-work-play="">{item.action} <Arrow /></button>;
+  }
   if (item.url) {
     return <a href={item.url} target="_blank" rel="noreferrer" className="btn-pill wd-primary">{item.action} <Arrow /></a>;
   }
@@ -107,7 +110,16 @@ export function WorkDialog({ item }: { item: WorkItem }) {
         </div>
 
         <div className={'wd-media' + (item.contain ? ' is-contain' : '')}>
-          {item.video ? (
+          {item.youtube ? (
+            // The thumbnail stands in until play: workDialogs.js swaps in the
+            // YouTube player then, and takes it out again on close.
+            <div className="wd-yt" data-yt={item.youtube} data-yt-title={item.name}>
+              <img src={item.media} alt={item.name} loading="lazy" decoding="async" />
+              <button type="button" className="wd-yt-play" data-work-play="" aria-label={`Play ${item.name}`}>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg>
+              </button>
+            </div>
+          ) : item.video ? (
             <video controls playsInline preload="none" poster={item.media}>
               <source src={item.video} type="video/mp4" />
             </video>
@@ -125,6 +137,8 @@ export function WorkDialog({ item }: { item: WorkItem }) {
                 <h2 id={titleId} className="wd-title">{item.name}</h2>
                 {item.host ? (
                   <a className="wd-host" href={item.url!} target="_blank" rel="noreferrer">{item.host} ↗</a>
+                ) : item.youtube ? (
+                  <a className="wd-host" href={item.url!} target="_blank" rel="noreferrer">watch on youtube ↗</a>
                 ) : null}
               </div>
             </div>

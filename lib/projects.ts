@@ -35,6 +35,7 @@ export const PROJECTS_FALLBACK: ProjectRow[] = [
   { title: 'Kokrajhar University', cat: 'development', cat_label: 'Education — Web & App', img: '/assets/projects/2.webp', desc: 'The digital front door for <strong>Kokrajhar University</strong> — a website and companion app giving students notices, resources and campus information in one organised, mobile-first place.', role: 'Web & App Developer', stack: 'React · PWA · Supabase', year: '2024 — live', action: 'visit live site', url: 'https://ku-app.in' },
   { title: 'Swrzee Enterprise', cat: 'development', cat_label: 'Enterprise — Web Development', img: '/assets/projects/3.webp', desc: 'A clean, credible <strong>business website</strong> for Swrzee Enterprise — product showcase, company story and contact flows designed to convert visitors into customers.', role: 'Designer & Developer', stack: 'PHP · CSS · JS', year: '2024 — live', action: 'visit live site', url: 'https://swrzee.in' },
   { title: 'Guardian of the Greens — Documentary', cat: 'video', cat_label: 'Documentary — Video Editing', img: 'https://pub-fe9b85f97c6a4773bbf0ceb5f53c430b.r2.dev/guardian-of-the-greens.webp', desc: 'A <strong>wildlife documentary</strong> on <strong>Pobitora Wildlife Sanctuary</strong> in Assam, home to the highest density of one-horned rhinos on Earth. Told in chapters: a rhino hunted almost to extinction, the <strong>Assam Forest Protection Force</strong> on patrol around the clock, the range officer who runs it, and the people of the grasslands who live beside it. <strong>Edited and colour graded</strong> end to end for a client over a month, with captions throughout.', role: 'Editor & Colorist', stack: 'Final Cut Pro', year: 'November 2026', action: 'watch the film', video: 'https://pub-fe9b85f97c6a4773bbf0ceb5f53c430b.r2.dev/Guardian%20of%20the%20Greens%20-%20Documentary.mp4' },
+  { title: 'Ranzasha & Jery Brahma — Simang', cat: 'video', cat_label: 'Lyric Video — Video Editing', img: '/assets/projects/19.webp', desc: 'The <strong>official lyric video</strong> for <em>Simang</em> by Ranzasha and Jery Brahma, produced by DHRTX: a song about the quiet innocence of falling for someone. Sky lanterns drift over still water at dusk while the lyrics land in time with the track. <strong>Made end to end</strong> for the artists, with English translations in the captions.', role: 'Video Editor', stack: 'Final Cut Pro', year: 'December 2026', action: 'watch the video', url: 'https://www.youtube.com/watch?v=Mw1wZDn_0mc' },
   { title: 'Treasures', cat: 'video', cat_label: 'Showreel — Video Editing', img: '/assets/treasures.webp', desc: 'A <strong>quiet cinematic short</strong> that runs on a single question — <em>how’s your little hobby going?</em> — cut for mood rather than pace, with a grade that lets the slow moments breathe. One of the two films opening the <strong>’26 showreel</strong>.', role: 'Editor & Colorist', stack: 'Final Cut Pro', year: '2026', action: 'watch the film', video: 'https://pub-fe9b85f97c6a4773bbf0ceb5f53c430b.r2.dev/treasures.mp4' },
   { title: 'Highest in the Room', cat: 'video', cat_label: 'Showreel — Video Editing', img: '/assets/hitr.webp', desc: 'A <strong>cinematic short cut to the track it is named for</strong> — pacing locked to the beat, <strong>edited and colour graded</strong> end to end so one tone carries from the first frame to the last. The second film opening the <strong>’26 showreel</strong>.', role: 'Editor & Colorist', stack: 'Final Cut Pro', year: '2026', action: 'watch the film', video: 'https://pub-fe9b85f97c6a4773bbf0ceb5f53c430b.r2.dev/HITR.mp4' },
   { title: 'Jery Brahma — That’s What You Face', cat: 'video', cat_label: 'Music Video — Video Editing', img: '/assets/projects/13.webp', desc: 'The <strong>official music video</strong> for Jery Brahma’s <em>That’s What You Face</em> (ft. Loyal B) — <strong>edited and colour graded</strong> end to end, cut to the rhythm of the track with a grade that holds one mood from the first frame to the last.', role: 'Editor & Colorist', stack: 'Final Cut Pro', year: '2026', action: 'watch the video', url: 'https://www.youtube.com/watch?v=AQIcq3OWTNs' },
@@ -60,6 +61,7 @@ export const FEATURED_FALLBACK: FeaturedRow[] = [
     { info: 'A.I. Tool', name: 'CrewSpace AI', tag: 'Extension', url: 'https://crewspace-ai.vercel.app', video: null, image: null, hover_src: 'assets/projects/11.webp' },
     { info: 'Education', name: 'Kokrajhar University', tag: 'Web & App Development', url: 'https://ku-app.in', video: null, image: null, hover_src: 'assets/projects/2.webp' },
     { info: 'Documentary', name: 'Guardian of the Greens', tag: 'Video Editing', url: null, video: 'https://pub-fe9b85f97c6a4773bbf0ceb5f53c430b.r2.dev/Guardian%20of%20the%20Greens%20-%20Documentary.mp4', image: null, hover_src: 'https://pub-fe9b85f97c6a4773bbf0ceb5f53c430b.r2.dev/guardian-of-the-greens.webp' },
+    { info: 'Lyric Video', name: 'Ranzasha & Jery Brahma - Simang', tag: 'Video Editing', url: 'https://www.youtube.com/watch?v=Mw1wZDn_0mc', video: null, image: null, hover_src: 'assets/projects/19.webp' },
     { info: 'Music Video', name: 'Jery Brahma - That’s What You Face', tag: 'Video Editing', url: 'https://www.youtube.com/watch?v=AQIcq3OWTNs', video: null, image: null, hover_src: 'assets/projects/13.webp' },
     { info: 'Event', name: 'Design with A.I. - GDG Aftermovie', tag: 'Video Editing', url: null, video: 'https://pub-fe9b85f97c6a4773bbf0ceb5f53c430b.r2.dev/design-with-ai-aftermovie.mp4', image: null, hover_src: 'assets/projects/17.webp' },
     { info: 'Travel', name: 'Trip to Darjeeling', tag: 'Video Editing', url: 'https://www.youtube.com/watch?v=gNVz83QSoY4', video: null, image: null, hover_src: 'assets/projects/4.webp' },
@@ -97,6 +99,8 @@ export type WorkItem = {
   cat: 'development' | 'video' | 'design';
   url: string | null;
   video: string | null;
+  /** A YouTube video's id: the popup plays it in place. */
+  youtube: string | null;
   image: string | null;
   media: string;
   /** Posters and portrait designs are shown whole rather than cropped. */
@@ -151,6 +155,13 @@ function earningsRow(p: ProjectEarnings | undefined): WorkEarnings | null {
 
 const isYouTube = (url: string) => /(^|\.)youtube\.com|youtu\.be/.test(url);
 
+/** The id in a watch, youtu.be, shorts or embed link; null for any other link. */
+export function youTubeId(url: string | null): string | null {
+  if (!url || !isYouTube(url)) return null;
+  const m = url.match(/(?:[?&]v=|youtu\.be\/|\/shorts\/|\/embed\/)([\w-]{11})/);
+  return m ? m[1] : null;
+}
+
 function inferCat(tag: string): WorkItem['cat'] {
   if (/video/i.test(tag)) return 'video';
   if (/design|banner|logo/i.test(tag)) return 'design';
@@ -182,6 +193,7 @@ export function workItem(
     cat,
     url,
     video: row.video || null,
+    youtube: youTubeId(url),
     image: row.image ? sbAsset(row.image) : null,
     media: sbAsset(media),
     contain: Boolean(row.image),

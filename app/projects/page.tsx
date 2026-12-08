@@ -147,7 +147,7 @@ const TOOLKIT_MAX = 6;
 function Case({ item, num }: { item: WorkItem; num: string }) {
   const tools = [...new Map(item.stack.flatMap((g) => g.tools).map((t) => [t.name, t])).values()];
   const more = tools.length - TOOLKIT_MAX;
-  const play = item.video ? { 'data-work-play': '' } : {};
+  const play = item.video || item.youtube ? { 'data-work-play': '' } : {};
 
   return (
     <article className="case" data-cat={item.cat}>

@@ -370,6 +370,58 @@ html:has(dialog.work-dialog[open]) :is(.cursor-dot, .cursor-ring) { display: non
     background: var(--ink);
 }
 
+/* YouTube: the thumbnail and a play button until played, then the player in its place */
+.wd-yt {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    max-height: 72dvh;
+    margin: 0 auto;
+    background: var(--ink);
+}
+
+.wd-media .wd-yt img {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    object-fit: cover;
+}
+
+.wd-yt iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.wd-yt-play {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 72px;
+    height: 72px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--amber);
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.wd-yt-play svg { width: 30px; height: 30px; margin-left: 4px; }
+.wd-yt-play:hover { transform: scale(1.06); }
+.wd-yt-play:active { transform: scale(0.96); }
+.wd-yt-play:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+.wd-yt.is-playing img,
+.wd-yt.is-playing .wd-yt-play { visibility: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+    .wd-yt-play { transition: none; }
+    .wd-yt-play:hover, .wd-yt-play:active { transform: none; }
+}
+
 .wd-body {
     display: grid;
     grid-template-columns: minmax(0, 1fr);

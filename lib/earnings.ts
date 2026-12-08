@@ -98,6 +98,15 @@ export const SOURCES: Source[] = [
     manual: [{ month: '2026-11', earned: 1500, note: 'Edit and colour grade' }],
   },
   {
+    // A YouTube entry's key is its watch link, the way workKey() writes it.
+    key: 'youtube.com/watch?v=mw1wzdn_0mc',
+    name: 'Simang',
+    line: 'Official lyric video for Ranzasha and Jery Brahma',
+    url: 'https://www.youtube.com/watch?v=Mw1wZDn_0mc',
+    kind: 'one_time',
+    manual: [{ month: '2026-12', earned: 2000, note: 'Lyric video' }],
+  },
+  {
     key: 'okhrang.com',
     name: 'Okhrang',
     line: 'A.I. language platform, Pro subscriptions',
