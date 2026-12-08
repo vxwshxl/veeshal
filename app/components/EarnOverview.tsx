@@ -31,6 +31,14 @@ export default function EarnOverview({
     return p.badge ?? 'one-time';
   };
 
+  /** Projects and videos carry the year they first paid ("FlopShop, 2026");
+   *  hackathon names already end in theirs. */
+  const title = (p: ProjectEarnings) => {
+    if (p.group === 'hackathon') return p.name;
+    const year = p.months.find((m) => m.earned > 0)?.month.slice(0, 4);
+    return year ? `${p.name}, ${year}` : p.name;
+  };
+
   const Row = ({ p }: { p: ProjectEarnings }) => {
     const icon = icons[p.key];
     const external = /^https?:/.test(p.url);
@@ -41,7 +49,7 @@ export default function EarnOverview({
           {icon ? <img src={icon} alt="" width={28} height={28} loading="lazy" /> : <i />}
         </span>
         <span className="eo-text">
-          <b>{p.name}</b>
+          <b>{title(p)}</b>
           <span>{p.group === 'hackathon' && p.result ? p.line.replace(`${p.result} · `, '') : p.line}</span>
         </span>
         <span className="eo-fig">
@@ -88,7 +96,7 @@ export default function EarnOverview({
           </div>
           <div>
             <h3 className="eo-head">
-              hackathon prizes <span>{prizes.length}</span>
+              hackathons <span>{prizes.length}</span>
             </h3>
             <ul className="eo-list">
               {prizes.map((p) => (

@@ -253,6 +253,19 @@ export async function getEarnings(): Promise<EarningsBoard> {
 
   // Most earned first. A recurring project that has matched a one-off sits above it.
   projects.sort((a, b) => b.total - a.total || (a.kind === 'recurring' ? -1 : 1) - (b.kind === 'recurring' ? -1 : 1));
+  // Hackathons read as a record instead: newest year first, then the biggest
+  // prize, then my share, then the latest month.
+  const won = (p: ProjectEarnings) => p.months.find((m) => m.earned > 0)?.month ?? '';
+  const prizes = projects
+    .filter((p) => p.group === 'hackathon')
+    .sort(
+      (a, b) =>
+        won(b).slice(0, 4).localeCompare(won(a).slice(0, 4)) ||
+        (b.totalRevenue ?? b.total) - (a.totalRevenue ?? a.total) ||
+        b.total - a.total ||
+        won(b).localeCompare(won(a))
+    );
+  projects.splice(0, projects.length, ...projects.filter((p) => p.group !== 'hackathon'), ...prizes);
 
   const inWindow = new Set(window);
   const work = projects.filter((p) => p.group !== 'hackathon');

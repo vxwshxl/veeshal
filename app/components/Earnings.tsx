@@ -582,7 +582,7 @@ export function PayingProjects({
   const groups = [
     { title: scope === 'projects' ? 'Paying projects' : scope === 'timeline' ? 'Internship' : 'Projects', items: projects },
     { title: 'Videos', items: videos },
-    { title: 'Hackathon prizes', items: prizes },
+    { title: 'Hackathons', items: prizes },
   ].filter((g) => g.items.length);
   const single = groups.length === 1;
 

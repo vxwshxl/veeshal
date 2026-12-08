@@ -571,15 +571,17 @@
   background: var(--ink);
   scrollbar-width: thin;
 }
+/* One photo per frame, whole and centred: no neighbour peeking in at the side.
+   Kept short so the details below stay in view. */
 .tl-gallery img {
   flex: 0 0 100%;
-  height: min(60dvh, 560px) !important;
+  height: min(42dvh, 400px) !important;
   max-height: none !important;
   width: 100% !important;
   object-fit: contain;
-  scroll-snap-align: center;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
 }
-.tl-gallery.is-many img { flex-basis: 86%; }
 .tl-gallery:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
 .tl-meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .tl-meta .wd-meta-wide { grid-column: 1 / -1; }
