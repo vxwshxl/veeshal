@@ -322,6 +322,9 @@ const BY_NAME: Record<string, Tool> = {
   pandas: T.pandas,
 };
 
+/** Every tool this file can draw, for the logo sprite (app/si.svg). */
+export const WORK_TOOLS: Tool[] = [...Object.values(T), ...Object.values(BY_NAME)];
+
 /** "Premiere · DaVinci" → two tools. Unknown names keep the spark mark. */
 export function toolsFromStack(stack: string | null | undefined): Tool[] {
   if (!stack) return [];

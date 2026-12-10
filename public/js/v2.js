@@ -9,6 +9,17 @@ gsap.registerPlugin(ScrollTrigger);
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isFinePointer = window.matchMedia('(pointer: fine)').matches;
 
+/* Runs `cb` once, on the visitor's first scroll, wheel, touch, pointer move or key. Effects that
+   only scrolling can reveal (and that dim text until then) wait for it. */
+function onFirstInput(cb) {
+    const events = ['pointermove', 'pointerdown', 'touchstart', 'wheel', 'scroll', 'keydown'];
+    const fire = () => {
+        events.forEach((t) => removeEventListener(t, fire, true));
+        cb();
+    };
+    events.forEach((t) => addEventListener(t, fire, { passive: true, capture: true }));
+}
+
 function heroIntro() {
     const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
@@ -244,8 +255,8 @@ if (!prefersReducedMotion) {
 
     /* about statement: word-by-word ink-in */
     const statement = document.querySelector('.about-statement');
-    if (statement) {
-        gsap.to(statement.querySelectorAll('.w'), {
+    if (statement && !prefersReducedMotion) onFirstInput(() => {
+        gsap.fromTo(statement.querySelectorAll('.w'), { opacity: 0.14 }, {
             opacity: 1,
             stagger: 0.06,
             ease: 'none',
@@ -256,7 +267,8 @@ if (!prefersReducedMotion) {
                 scrub: 1,
             },
         });
-    }
+        ScrollTrigger.refresh();
+    });
 
     /* contact image tilt-in */
     const contactImg = document.querySelector('.contact-image');

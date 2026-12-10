@@ -36,6 +36,7 @@ import {
   siZoho,
   type SimpleIcon,
 } from 'simple-icons';
+import { ASSET_VERSION } from '@/lib/version';
 
 /** A tool shows a Simple Icons mark, or a raster logo (`img`) when Simple Icons has none. */
 export type Tool = { name: string; icon?: SimpleIcon; img?: string; note?: string };
@@ -123,7 +124,7 @@ const ROWS = [
 ];
 
 /** Near-black and near-white brand marks vanish on one background — draw those in ink. */
-function brandColor(icon: SimpleIcon) {
+export function brandColor(icon: SimpleIcon) {
   const [r, g, b] = [0, 2, 4].map((o) => parseInt(icon.hex.slice(o, o + 2), 16) / 255);
   const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b;
   return luminance < 0.14 || luminance > 0.85 ? 'currentColor' : `#${icon.hex}`;
@@ -133,9 +134,12 @@ function brandColor(icon: SimpleIcon) {
 export function ToolLogo({ tool, className, labelled }: { tool: Tool; className?: string; labelled?: boolean }) {
   const a11y = labelled ? { role: 'img', 'aria-label': tool.name } : { 'aria-hidden': true };
   if (tool.icon) {
+    // Drawn from one cached sprite (app/si.svg) rather than inlining the mark: the paths are
+    // long, a logo appears in several places, and every inlined copy went out twice (in the
+    // HTML and again in the page's data), which made the home page over a megabyte.
     return (
-      <svg {...a11y} viewBox="0 0 24 24" className={className} fill={brandColor(tool.icon)}>
-        <path d={tool.icon.path} />
+      <svg {...a11y} viewBox="0 0 24 24" className={className}>
+        <use href={`/si.svg?v=${ASSET_VERSION}#${tool.icon.slug}`} />
       </svg>
     );
   }

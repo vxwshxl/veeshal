@@ -34,9 +34,18 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        <link
-          href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=general-sans@400,500,600,700&display=swap"
-          rel="stylesheet"
+        {/* Clash Display, served from here rather than Fontshare's stylesheet, which blocked
+            the first paint on a second origin. Only these three weights ever loaded from
+            there (its combined URL drops General Sans), so the page looks exactly as before. */}
+        <style
+          dangerouslySetInnerHTML={{
+            __html: [500, 600, 700]
+              .map(
+                (w) =>
+                  `@font-face{font-family:'Clash Display';src:url(/fonts/clash-display-${w}.woff2) format('woff2');font-weight:${w};font-style:normal;font-display:swap}`,
+              )
+              .join(''),
+          }}
         />
         {/* Critical anti-FOUC: the dark loader covers the screen from the very
             first paint, so a navigation never flashes white before the main

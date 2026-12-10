@@ -166,7 +166,7 @@ export default async function Home() {
       <Loader />
       <Chrome />
 
-      <div className="page">
+      <main className="page">
         {/* ===================== HERO ===================== */}
         <section id="home" className="hero" data-nav-section>
           <SiteHeader active="home" base="/" />
@@ -277,7 +277,6 @@ export default async function Home() {
                     type="button"
                     className={'reel-chip' + (i === 0 ? ' is-active' : '')}
                     data-reel-go={i}
-                    aria-label={`Show ${r.name}`}
                   >
                     <span className="n">{String(i + 1).padStart(2, '0')}</span>
                     <span className="t">{r.name}</span>
@@ -517,7 +516,7 @@ export default async function Home() {
 
         {/* ===================== FOOTER ===================== */}
         <SiteFooter home email={contactEmail} />
-      </div>
+      </main>
 
       <div id="toast-container"></div>
 

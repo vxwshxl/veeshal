@@ -12,6 +12,10 @@
     --ink-3: #222220;
     --amber: #F9B646;
     --amber-deep: #e09a1f;
+    /* Amber for small text on paper or white: the bright one reads as 1.6:1 there. */
+    --amber-ink: #9a6400;
+    /* Coral for text on paper (the bright one is 2.8:1 there). */
+    --coral-ink: #c62e3e;
     --coral: #ff5f6d;
     --line: #e2dfd6;
     --line-dark: rgba(248, 247, 243, 0.14);
@@ -803,7 +807,7 @@ body.is-ready .scroll-wheel {
 }
 
 .section-kicker .idx {
-    color: var(--amber);
+    color: var(--amber-ink);
 }
 
 .section-kicker::after {
@@ -838,6 +842,10 @@ body.is-ready .scroll-wheel {
 .on-dark .section-note,
 .on-dark .section-kicker {
     color: var(--muted-dark);
+}
+
+.on-dark .section-kicker .idx {
+    color: var(--amber);
 }
 
 /* decorative draw-on-scroll svg paths */
@@ -1741,7 +1749,7 @@ body.reel-playing .grain { opacity: 0; }
     font-weight: 500;
     font-size: 12px;
     letter-spacing: 0.08em;
-    color: var(--amber-deep);
+    color: var(--amber-ink);
     font-variant-numeric: tabular-nums;
 }
 
@@ -1880,17 +1888,18 @@ body.reel-playing .grain { opacity: 0; }
 }
 
 .about-statement .w {
-    opacity: 0.14;
+    /* Fully inked until the visitor first scrolls or touches the page; v2.js then dims the
+       words and inks them in with the scroll. Legible without script, and before then. */
     will-change: opacity;
 }
 
 .about-statement .accent {
-    color: var(--coral);
+    color: var(--coral-ink);
     font-weight: 600;
 }
 
 .about-statement .highlight {
-    color: var(--amber);
+    color: var(--amber-ink);
     font-weight: 600;
 }
 
@@ -1967,7 +1976,8 @@ body.reel-playing .grain { opacity: 0; }
     font-weight: 700;
 }
 
-.about-quote .accent { color: var(--coral); }
+.about-quote .accent { color: var(--coral-ink); }
+.about-quote .highlight { color: var(--amber-ink); }
 
 /* Copy on the left, portrait on the right; stacks on tablets/phones. */
 .about-grid {
