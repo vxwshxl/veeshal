@@ -2272,3 +2272,154 @@ body.reel-playing .grain { opacity: 0; }
     .reel-slide.is-leaving { opacity: 0; }
     .reel-wipe { display: none; }
 }
+
+/* ------------------------------------------------------------
+   HOME: the loader and the hero entrance, in CSS
+   The home sets body[data-loader="full"] inline, before it paints.
+   The page is painted under the loader from the first frame, the
+   wheel spins up while the counter runs, and the curtain lifts at
+   0.55s; it is gone by 0.9s, whether or not any script has loaded.
+   loader.js then only marks the page ready. The hero rises in as
+   the curtain lifts (this replaced the GSAP heroIntro).
+   ------------------------------------------------------------ */
+@property --v-count {
+    syntax: "<integer>";
+    inherits: false;
+    initial-value: 100;
+}
+
+body[data-loader="full"] {
+    --v-lift: 0.55s;
+}
+
+body[data-loader="full"] .page {
+    opacity: 1;
+}
+
+body[data-loader="full"].is-loading {
+    overflow: auto;
+    height: auto;
+}
+
+body[data-loader="full"] .loader {
+    animation: v-curtain 0.35s cubic-bezier(0.77, 0, 0.18, 1) var(--v-lift) forwards;
+    pointer-events: none;
+}
+
+body[data-loader="full"] .loader-wheel-wrap {
+    animation: v-wheel-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+body[data-loader="full"] #lwRotor {
+    transform-box: view-box;
+    transform-origin: 200px 200px;
+    animation: v-spin 0.35s linear infinite;
+}
+
+body[data-loader="full"] .loader-line i {
+    transform-origin: left center;
+    animation: v-fill 0.5s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+body[data-loader="full"] .loader-counter {
+    font-size: 0;
+    counter-reset: v var(--v-count);
+    animation: v-count 0.5s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+body[data-loader="full"] .loader-counter::after {
+    content: counter(v);
+    font-size: clamp(72px, 14vw, 168px);
+}
+
+@keyframes v-curtain {
+    to { clip-path: inset(0% 0% 100% 0%); visibility: hidden; }
+}
+@keyframes v-wheel-in {
+    from { transform: translateX(-60vw); }
+}
+@keyframes v-spin {
+    to { transform: rotate(360deg); }
+}
+@keyframes v-fill {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
+@keyframes v-count {
+    from { --v-count: 0; }
+    to { --v-count: 100; }
+}
+@keyframes v-drop-in {
+    from { transform: translateY(-120%); }
+}
+@keyframes v-word-up {
+    from { transform: translateY(120%); }
+}
+@keyframes v-rise {
+    from { opacity: 0; transform: translateY(var(--v-y, 24px)); }
+}
+@keyframes v-fade-in {
+    from { opacity: 0; }
+}
+@keyframes v-unclip {
+    from { clip-path: inset(100% 0% 0% 0%); }
+    to { clip-path: inset(0% 0% 0% 0%); }
+}
+@keyframes v-draw {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    body[data-loader="full"] .site-header {
+        animation: v-drop-in 0.7s cubic-bezier(0.33, 1, 0.68, 1) var(--v-lift) both;
+    }
+    body[data-loader="full"] .hero-title .word {
+        animation: v-word-up 0.9s cubic-bezier(0.25, 1, 0.5, 1) both;
+        animation-delay: calc(var(--v-lift) + 0.1s);
+    }
+    body[data-loader="full"] .hero-title .line:nth-child(1) .word { animation-delay: calc(var(--v-lift) + 0.1s); }
+    body[data-loader="full"] .hero-title .line:nth-child(2) .word:nth-of-type(1) { animation-delay: calc(var(--v-lift) + 0.18s); }
+    body[data-loader="full"] .hero-title .line:nth-child(2) .word:nth-of-type(2) { animation-delay: calc(var(--v-lift) + 0.26s); }
+    body[data-loader="full"] .hero-eyebrow,
+    body[data-loader="full"] .hero-copy {
+        animation: v-rise 0.6s cubic-bezier(0.33, 1, 0.68, 1) calc(var(--v-lift) + 0.4s) both;
+    }
+    body[data-loader="full"] .social-row > *,
+    body[data-loader="full"] .cta-row > * {
+        --v-y: 18px;
+        animation: v-rise 0.4s cubic-bezier(0.33, 1, 0.68, 1) calc(var(--v-lift) + 0.5s) both;
+    }
+    body[data-loader="full"] .social-row > :nth-child(2) { animation-delay: calc(var(--v-lift) + 0.545s); }
+    body[data-loader="full"] .social-row > :nth-child(3) { animation-delay: calc(var(--v-lift) + 0.59s); }
+    body[data-loader="full"] .social-row > :nth-child(4) { animation-delay: calc(var(--v-lift) + 0.635s); }
+    body[data-loader="full"] .social-row > :nth-child(n + 5) { animation-delay: calc(var(--v-lift) + 0.68s); }
+    body[data-loader="full"] .cta-row > :nth-child(2) { animation-delay: calc(var(--v-lift) + 0.545s); }
+    body[data-loader="full"] .stats .stat-item {
+        animation: v-rise 0.5s cubic-bezier(0.33, 1, 0.68, 1) calc(var(--v-lift) + 0.65s) both;
+    }
+    body[data-loader="full"] .stats .stat-item:nth-child(2) { animation-delay: calc(var(--v-lift) + 0.75s); }
+    body[data-loader="full"] .stats .stat-item:nth-child(n + 3) { animation-delay: calc(var(--v-lift) + 0.85s); }
+    body[data-loader="full"] .portrait-card {
+        animation: v-unclip 1s cubic-bezier(0.76, 0, 0.24, 1) calc(var(--v-lift) + 0.15s) both;
+    }
+    body[data-loader="full"] .hero-ghost {
+        animation: v-fade-in 1.2s ease-out calc(var(--v-lift) + 0.6s) both;
+    }
+    body[data-loader="full"] .scroll-cue {
+        animation: v-fade-in 0.6s ease-out calc(var(--v-lift) + 1s) both;
+    }
+    body[data-loader="full"] .hero-swoosh path {
+        stroke-dasharray: 1;
+        animation: v-draw 0.8s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--v-lift) + 0.7s) both;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body[data-loader="full"] .loader {
+        animation: v-fade-out 0.3s ease-out 0.2s forwards;
+    }
+}
+@keyframes v-fade-out {
+    to { opacity: 0; visibility: hidden; }
+}

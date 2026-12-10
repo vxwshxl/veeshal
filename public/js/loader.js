@@ -27,13 +27,21 @@ window.scrollTo(0, 0);
         if (window.ScrollTrigger) ScrollTrigger.refresh();
     }
 
-    if (!loader || prefersReducedMotion || typeof gsap === 'undefined') {
+    // Home: the curtain and the hero entrance are CSS (v2.css), done by 0.9s
+    // whether or not this script has arrived. Mark the page ready and take
+    // the loader out of the way once its curtain has lifted.
+    if (fullMode) {
+        reveal();
+        setTimeout(killLoader, 1000);
+        if (typeof gsap === 'undefined') return;
+    } else if (!loader || prefersReducedMotion || typeof gsap === 'undefined') {
         if (counterEl) counterEl.textContent = '100';
         killLoader();
         reveal();
         return;
     }
 
+    if (!fullMode) {
     // ---- shared pieces -------------------------------------------------
     const spin = gsap.to('#lwRotor', {
         rotation: '+=360',
@@ -119,6 +127,7 @@ window.scrollTo(0, 0);
                 ease: 'power4.inOut',
             }, 0.62)
             .add(() => { spin.kill(); killLoader(); });
+    }
     }
 
     // ---- outbound transition: ink panel wipes down, then navigate ------

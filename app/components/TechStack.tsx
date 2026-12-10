@@ -143,7 +143,7 @@ export function ToolLogo({ tool, className, labelled }: { tool: Tool; className?
       </svg>
     );
   }
-  if (tool.img) return <img src={`/${tool.img}`} alt={labelled ? tool.name : ''} className={className} />;
+  if (tool.img) return <img src={`/${tool.img}`} alt={labelled ? tool.name : ''} className={className} loading="lazy" decoding="async" />;
   // No public mark (e.g. Sarvam AI) — a plain spark in the site accent.
   return (
     <svg {...a11y} viewBox="0 0 24 24" className={className} fill="var(--amber-deep)">

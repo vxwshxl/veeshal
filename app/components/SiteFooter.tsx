@@ -26,7 +26,7 @@ export default function SiteFooter({
   return (
     <footer className="site-footer">
       <div className="footer-top">
-        <a className="brand" href={root}><img src={`${root}assets/vee-logo-white.svg`} alt="vee logo" /></a>
+        <a className="brand" href={root}><img src={`${root}assets/vee-logo-white.svg`} alt="vee logo" loading="lazy" /></a>
         <nav aria-label="Footer">
           <ul>
             <li><a href={home ? '#home' : root}>Home</a></li>

@@ -51,10 +51,9 @@ function heroIntro() {
     return tl;
 }
 
-/* hero entrance plays when the shared loader lifts the curtain */
-document.addEventListener('page:reveal', () => {
-    if (!prefersReducedMotion) heroIntro();
-});
+/* The hero entrance is CSS now (v2.css, "HOME: the loader and the hero
+   entrance"), so it plays as the curtain lifts without waiting for scripts.
+   heroIntro is kept for reference but not called. */
 
 /* ------------------------------------------------------------
    CUSTOM CURSOR

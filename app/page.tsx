@@ -182,7 +182,7 @@ export default async function Home() {
               </h1>
 
               <svg className="hero-swoosh" viewBox="0 0 420 40" aria-hidden="true">
-                <path d="M6 30 C 110 6, 240 6, 300 22 S 400 30, 414 14" />
+                <path pathLength={1} d="M6 30 C 110 6, 240 6, 300 22 S 400 30, 414 14" />
               </svg>
 
               <p className="hero-copy">
@@ -222,7 +222,15 @@ export default async function Home() {
 
             <div className="hero-right">
               <div className="portrait-card">
-                <img src="/assets/vee-img.webp" alt="Veeshal D. Bodosa Portrait" />
+                <img
+                  src="/assets/vee-img-1100.webp"
+                  srcSet="/assets/vee-img-640.webp 640w, /assets/vee-img-820.webp 820w, /assets/vee-img-1100.webp 1100w"
+                  sizes="(max-width: 900px) 92vw, 40vw"
+                  width={1100}
+                  height={1100}
+                  alt="Veeshal D. Bodosa Portrait"
+                  fetchPriority="high"
+                />
                 <span className="portrait-badge">vee<span className="amber">.</span> · based in india</span>
               </div>
             </div>
@@ -382,7 +390,7 @@ export default async function Home() {
             <div className="portfolio-grid">
               {gallery.map((g, gi) => (
                 <div className={'card' + (gi === gCount - 1 ? ' last-card' : '')} key={gi}>
-                  <img src={sbAsset(g.image_url)} alt={g.alt ?? 'Portfolio'} />
+                  <img src={sbAsset(g.image_url)} alt={g.alt ?? 'Portfolio'} loading="lazy" decoding="async" />
                 </div>
               ))}
             </div>
@@ -424,7 +432,7 @@ export default async function Home() {
 
           <div className="contact-container">
             <div className="contact-image">
-              <img src="/assets/vee.webp" alt="vee" />
+              <img src="/assets/vee.webp" alt="vee" loading="lazy" decoding="async" />
             </div>
 
             <div className="contact-content">
@@ -505,7 +513,7 @@ export default async function Home() {
                 <div className="logo-set" key={rep}>
                   {marqueeLogos.map((logo, i) =>
                     'icon_url' in logo
-                      ? <img key={i} src={sbAsset(logo.icon_url)} alt={logo.name} />
+                      ? <img key={i} src={sbAsset(logo.icon_url)} alt={logo.name} loading="lazy" decoding="async" />
                       : <ToolLogo key={i} tool={logo} labelled />
                   )}
                 </div>
