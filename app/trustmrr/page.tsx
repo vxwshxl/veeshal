@@ -68,7 +68,7 @@ const metadata: Metadata = {
     'hackathon prize money',
     'FlopShop',
     'Okhrang',
-    'NBSS Kokrajhar',
+    'SecurityERP',
     'Kokrajhar',
     'Assam',
   ],

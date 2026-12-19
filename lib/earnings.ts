@@ -89,12 +89,14 @@ export const SOURCES: Source[] = [
     feed: 'https://flopshop.okhrang.com/api/earnings',
   },
   {
-    key: 'nbsskokrajhar.com',
-    name: 'NBSS Kokrajhar',
+    // Every agency on SecurityERP (NBSS, Engkhong …): the feed adds their software fees up.
+    key: 'securityerp.okhrang.com',
+    name: 'SecurityERP',
     line: 'Security agency software, billed per account',
-    url: 'https://nbsskokrajhar.com',
+    url: 'https://securityerp.okhrang.com',
     kind: 'recurring',
-    feed: 'https://nbsskokrajhar.com/api/earnings',
+    icon: '/assets/work/securityerp.webp',
+    feed: 'https://securityerp.okhrang.com/api/earnings',
   },
   {
     // A video entry's key is its file link, the way workKey() writes it.
