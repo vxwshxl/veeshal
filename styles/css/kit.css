@@ -227,3 +227,25 @@
         grid-template-columns: 1fr;
     }
 }
+
+/* ── React Bits section (app/components/ReactBitsKit.tsx) ── */
+.rb-kit { display: grid; gap: 16px; min-width: 0; }
+.rb-hero { position: relative; isolation: isolate; overflow: hidden; border-radius: var(--radius); background: var(--ink); color: #f8f7f3; }
+.rb-hero-dots { position: absolute; inset: 0; z-index: -1; }
+.rb-hero-copy { position: relative; padding: clamp(28px, 5vw, 56px); pointer-events: none; }
+.rb-kicker { font-size: 13px; letter-spacing: 0.02em; }
+.rb-display { margin: 12px 0 0; font-family: 'Clash Display', sans-serif; font-weight: 600; font-size: clamp(30px, 5vw, 56px); line-height: 1.05; letter-spacing: -0.02em; }
+.rb-hero .rb-muted { color: var(--muted-dark); margin-top: 14px; }
+.rb-stats { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.rb-card { padding: 22px !important; border-radius: var(--radius) !important; }
+.rb-label { margin: 0; font-size: 13px; color: var(--muted); text-transform: lowercase; }
+.rb-figure { display: flex; align-items: center; gap: 2px; margin: 8px 0 0; font-family: 'Clash Display', sans-serif; font-size: 40px; font-weight: 600; color: var(--ink); }
+.rb-figure .plus { color: var(--amber-deep); }
+.rb-pair { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+.rb-fill { width: 100%; }
+.rb-pad { padding: 22px; }
+.rb-name { margin: 6px 0 0; font-family: 'Clash Display', sans-serif; font-size: 22px; font-weight: 600; color: var(--ink); }
+.rb-muted { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
+.rb-actions-card { box-sizing: border-box; display: flex; width: 100%; height: 100%; align-self: stretch; flex-direction: column; justify-content: space-between; gap: 22px; text-align: left; }
+.rb-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.rb-fit { width: fit-content !important; height: fit-content !important; }

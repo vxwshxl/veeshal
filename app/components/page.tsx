@@ -18,6 +18,8 @@ import EarnOverview from './EarnOverview';
 import { WorkGrid } from './Work';
 import { STACK, ToolLogo } from './TechStack';
 import KitToggles from './KitToggles';
+import ReactBitsKit from './ReactBitsKit';
+import { SpotlightLayer } from './react-bits/spotlight-layer';
 
 // The work cards and the earnings are the live ones, so the page shows them as they are today.
 export const dynamic = 'force-dynamic';
@@ -30,6 +32,7 @@ export const metadata: Metadata = {
 };
 
 const SECTIONS = [
+  ['react-bits', 'React Bits'],
   ['colour', 'Colour'],
   ['type', 'Type'],
   ['buttons', 'Buttons'],
@@ -99,6 +102,13 @@ export default async function Components() {
             {SECTIONS.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}
           </nav>
         </section>
+
+        <Section id="react-bits" idx="00" title={<>react <span className="word amber">bits</span></>} note="the react bits pieces the site uses, on its own live stats and work. all of them hold still under reduced motion.">
+          <ReactBitsKit
+            stats={stats.map((st) => ({ value: st.value, suffix: st.suffix, label: `${st.label} ${st.link_text}` }))}
+            work={cards[0] ? { name: cards[0].name, chip: cards[0].chip, sub: cards[0].host ?? cards[0].tag } : null}
+          />
+        </Section>
 
         <Section id="colour" idx="01" title={<>paper, ink <span className="word amber">&amp; amber</span></>} note="warm paper, near-black ink, one amber accent. coral is only ever the full stop.">
           <div className="kit-swatches">
@@ -189,6 +199,7 @@ export default async function Components() {
             <div className="stack-grid" style={{ marginTop: 28 }}>
               {stack.map((group) => (
                 <div key={group.title} className="stack-card">
+                  <SpotlightLayer color="var(--amber)" strength={0.45} />
                   <div className="stack-card-head">
                     <h3>{group.title}</h3>
                     <span className="stack-count">{String(group.tools.length).padStart(2, '0')}</span>

@@ -1,4 +1,6 @@
 import type { Metadata, Viewport } from 'next';
+import '@/styles/css/react-bits.css';
+import { GlobalSparks } from './components/react-bits/global-sparks';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://veeshal.me'),
@@ -68,6 +70,8 @@ export default function RootLayout({
       </head>
       <body>
         {children}
+        {/* React Bits ClickSpark: amber sparks on the site's buttons, from one click-through layer. */}
+        <GlobalSparks selector=":is(.resume-btn, .btn-pill, .submit-btn, .play-pause-btn):not(.rb-kit *)" colors={['#F9B646', '#e09a1f', '#ffd98a']} />
       </body>
     </html>
   );

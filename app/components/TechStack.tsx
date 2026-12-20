@@ -1,3 +1,4 @@
+import { SpotlightLayer } from './react-bits/spotlight-layer';
 import {
   siAndroid,
   siClaude,
@@ -188,6 +189,7 @@ export default function TechStack() {
       <div className="stack-grid">
         {STACK.map((group) => (
           <div key={group.title} className="stack-card">
+            <SpotlightLayer color="var(--amber)" strength={0.45} />
             <div className="stack-card-head">
               <h3>{group.title}</h3>
               <span className="stack-count">{String(group.tools.length).padStart(2, '0')}</span>

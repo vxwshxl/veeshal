@@ -1,5 +1,6 @@
 import type { WorkItem } from '@/lib/projects';
 import { ToolLogo } from './TechStack';
+import { SpotlightLayer } from './react-bits/spotlight-layer';
 
 /**
  * Project cards and the popup each one opens.
@@ -38,6 +39,8 @@ function Icon({ item }: { item: WorkItem }) {
 export function WorkCard({ item, eager }: { item: WorkItem; eager?: boolean }) {
   return (
     <button type="button" className="work-card" data-work-open={item.id} aria-haspopup="dialog">
+      {/* React Bits spotlight: an amber light follows the cursor over the card, under its content. */}
+      <SpotlightLayer color="var(--amber)" strength={0.45} />
       <span className={'work-media' + (item.contain ? ' is-contain' : '')}>
         <img src={item.media} alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" />
       </span>

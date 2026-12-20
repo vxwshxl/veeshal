@@ -667,3 +667,11 @@ html:has(dialog.work-dialog[open]) :is(.cursor-dot, .cursor-ring) { display: non
 }
 
 button.btn-pill { cursor: pointer; }
+
+/* React Bits spotlight (app/components/react-bits/spotlight-layer): the layer sits between the
+   card's white surface and its content, so the card is its own stacking context. */
+.work-card,
+.stack-card {
+    position: relative;
+    isolation: isolate;
+}
