@@ -1,7 +1,5 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // We reproduce the PHP site exactly; no eslint/type build gates while migrating.
-  eslint: { ignoreDuringBuilds: true },
   typescript: { ignoreBuildErrors: false },
   // Allow Supabase storage + R2 media as plain <img> (we keep markup identical, no next/image).
   images: { unoptimized: true },
