@@ -11,6 +11,7 @@ import { getEarnings } from '@/lib/earnings';
 import { WORK, workKey } from '@/lib/work';
 import '@/styles/css/earnings.css';
 import '@/styles/css/lightbox.css';
+import '@/styles/css/businessCard.css';
 import { sbFetch, sbSetting, sbAsset } from '@/lib/supabase';
 import { ASSET_VERSION } from '@/lib/version';
 import Scripts from './Scripts';
@@ -18,6 +19,7 @@ import Loader from './components/Loader';
 import Chrome from './components/Chrome';
 import TechStack, { STACK_TOOLS, ToolLogo, type Tool } from './components/TechStack';
 import { WorkGrid } from './components/Work';
+import BusinessCard from './components/BusinessCard';
 import { featuredWork } from '@/lib/projects';
 
 // Home re-checks Supabase every 120s (mirrors the PHP disk-cache TTL).
@@ -520,6 +522,20 @@ export default async function Home() {
               ))}
             </div>
           </div>
+        </section>
+
+        {/* ===================== VISITING CARD ===================== */}
+        <section id="card" className="visiting">
+          <div className="section-head">
+            <div>
+              <p className="section-kicker"><span className="idx">08</span> visiting card</p>
+              <h2 className="section-title">
+                <span className="word">take</span> <span className="word">my</span> <span className="word amber">card</span>
+              </h2>
+            </div>
+            <p className="section-note">drag to spin it, tap to turn it over. the back has every way to reach me.</p>
+          </div>
+          <BusinessCard version={ASSET_VERSION} />
         </section>
 
         {/* ===================== FOOTER ===================== */}
