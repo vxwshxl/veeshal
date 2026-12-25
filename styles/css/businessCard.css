@@ -8,12 +8,27 @@
 
 .visiting .section-note { text-wrap: balance; }
 
+/* Side by side on a wide screen, one above the other on a phone. */
+.bc-pair {
+  --w: min(600px, 41vw);
+  display: flex;
+  justify-content: center;
+  gap: calc(var(--w) * 0.1);
+}
+
+/* Dealt from one deck: they start together and slide to their places. */
+.bc-pair > :first-child { --deal: 55%; }
+.bc-pair > :last-child { --deal: -55%; }
+.bc-pair:not(.is-dealt) .bc-stage { transform: translate(var(--deal), 0); }
+
 .bc-stage {
-  --w: min(620px, 74vw);
+  width: var(--w);
+  flex: none;
+  transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
   position: relative;
   display: grid;
   place-items: center;
-  height: calc(var(--w) * 0.92);
+  height: calc(var(--w) * 0.86);
   perspective: calc(var(--w) * 2.4);
   touch-action: pan-y;
   cursor: grab;
@@ -103,17 +118,20 @@
 .bc-swatches button:hover { color: var(--ink); }
 .bc-swatches button[aria-pressed='true'] { border-color: var(--line); background: #fff; color: var(--ink); }
 .bc-swatches i { width: 18px; height: 18px; border-radius: 5px; box-shadow: inset 0 0 0 1px rgba(17, 17, 16, 0.18); }
+.bc-swatches .bc-pause { padding: 0; width: 44px; justify-content: center; }
 .bc-actions .btn-pill { cursor: pointer; }
 .bc-save { background: var(--ink); color: var(--paper); }
 .bc :is(button, a):focus-visible { outline: 2px solid var(--amber-deep); outline-offset: 3px; }
 
 @media (max-width: 760px) {
-  .bc-stage { --w: 80vw; height: 84vw; }
+  .bc-pair { --w: min(80vw, 440px); flex-direction: column; align-items: center; gap: 0; }
+  .bc-pair:not(.is-dealt) .bc-stage { transform: translate(0, var(--deal)); }
+  .bc-stage { height: calc(var(--w) * 0.76); }
   .bc-bar { flex-direction: column; align-items: stretch; }
   .bc-swatches { justify-content: center; }
   .bc-actions .btn-pill { flex: 1 1 0; min-width: fit-content; padding-inline: 18px; }
   .bc-actions .bc-save { flex-basis: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .bc-sheet, .bc-slice { transition: none; }
+  .bc-stage, .bc-sheet, .bc-slice { transition: none; }
 }

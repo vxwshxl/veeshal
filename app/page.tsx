@@ -533,7 +533,7 @@ export default async function Home() {
                 <span className="word">take</span> <span className="word">my</span> <span className="word amber">card</span>
               </h2>
             </div>
-            <p className="section-note">drag to spin it, tap to turn it over. the back has every way to reach me.</p>
+            <p className="section-note">front and back, always turning. hold one to stop it, drag to spin it, tap to turn it over.</p>
           </div>
           <BusinessCard version={ASSET_VERSION} />
         </section>
