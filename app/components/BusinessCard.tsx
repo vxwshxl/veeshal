@@ -23,11 +23,9 @@ type Design = (typeof DESIGNS)[number];
 /** Each sheet's height off the card, in % of the card's width: at rest, then taken apart. The
  *  words stay low, so they never drift past the card's edge onto a page of their own colour. */
 const FRONT = [
-  ['window', 1.2, 14],
+  ['laptop', 1.4, 16],
   ['text', 0.6, 5],
-  ['phone', 2.6, 25],
-  ['chips', 3.6, 33],
-  ['cursors', 5, 41],
+  ['phone', 3.6, 32],
 ] as const;
 const BACK = [
   ['text', 0.6, 4],
