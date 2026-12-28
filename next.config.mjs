@@ -8,6 +8,9 @@ const nextConfig = {
   // clean URL (no trailing slash — avoids Next's slash-normalisation loop).
   async rewrites() {
     return [
+      // Films and photos live in a public R2 bucket; visitors only ever see
+      // veeshal.me/media/… (lib/media.ts makes the links).
+      { source: '/media/:path*', destination: 'https://pub-fe9b85f97c6a4773bbf0ceb5f53c430b.r2.dev/:path*' },
       { source: '/chaicode/cursor', destination: '/chaicode/cursor/index.html' },
       { source: '/chaicode/mintlify', destination: '/chaicode/mintlify/index.html' },
       { source: '/chaicode/february', destination: '/chaicode/february/index.html' },
@@ -29,6 +32,11 @@ const nextConfig = {
         headers: [
           { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
         ],
+      },
+      {
+        // The bucket's files can be replaced under the same name: a day, not a year.
+        source: '/media/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=86400' }],
       },
     ];
   },

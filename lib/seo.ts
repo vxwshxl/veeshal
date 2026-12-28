@@ -8,6 +8,9 @@ import type { WorkItem } from '@/lib/projects';
  */
 
 export const SITE = 'https://veeshal.me';
+
+/** A page-relative address with the site in front, for structured data and llms.txt. */
+export const absolute = (url: string) => (url.startsWith('/') ? SITE + url : url);
 export const NAME = 'Veeshal D. Bodosa';
 export const ROLE = 'Full-stack developer and video editor';
 export const PLACE = { locality: 'Kokrajhar', region: 'Assam', country: 'India' };
@@ -60,14 +63,14 @@ export function projectLd(p: WorkItem) {
   const base = {
     name: plain(p.name),
     description,
-    image: p.media || undefined,
+    image: p.media ? absolute(p.media) : undefined,
     creator: { '@id': `${SITE}/#person` },
     dateCreated: p.year ? p.year.match(/\d{4}/)?.[0] : undefined,
     genre: p.label ? plain(p.label) : undefined,
   };
   if (p.cat === 'video') {
-    return { '@type': 'CreativeWork', ...base, url: p.url ?? p.video ?? undefined, ...(p.video ? { video: { '@type': 'VideoObject', name: base.name, contentUrl: p.video, thumbnailUrl: p.media || undefined, description } } : {}) };
+    return { '@type': 'CreativeWork', ...base, url: p.url ?? (p.video ? absolute(p.video) : undefined), ...(p.video ? { video: { '@type': 'VideoObject', name: base.name, contentUrl: absolute(p.video), thumbnailUrl: p.media ? absolute(p.media) : undefined, description } } : {}) };
   }
-  if (p.cat === 'design') return { '@type': 'VisualArtwork', ...base, url: p.image ?? undefined };
+  if (p.cat === 'design') return { '@type': 'VisualArtwork', ...base, url: p.image ? absolute(p.image) : undefined };
   return { '@type': 'WebSite', ...base, url: p.url ?? undefined };
 }

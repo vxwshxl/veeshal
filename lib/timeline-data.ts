@@ -3,6 +3,7 @@
  * /timeline page itself, and the popups the hackathon and internship cards
  * open on the earnings boards (home, /trustmrr).
  */
+import { ownMedia } from '@/lib/media';
 import { sbFetch } from '@/lib/supabase';
 import { IITGTIC_TITLE } from '@/lib/timeline';
 
@@ -56,6 +57,6 @@ export async function timelineEntries(): Promise<TimelineEntry[]> {
     description: ev.description,
     tag: ev.tag,
     date_label: ev.date_label,
-    images: parseImages(ev.images).map((src) => web.get(src) ?? src),
+    images: parseImages(ev.images).map((src) => ownMedia(web.get(src) ?? src)),
   }));
 }

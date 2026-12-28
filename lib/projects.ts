@@ -192,7 +192,7 @@ export function workItem(
     tag,
     cat,
     url,
-    video: row.video || null,
+    video: row.video ? sbAsset(row.video) : null,
     youtube: youTubeId(url),
     image: row.image ? sbAsset(row.image) : null,
     media: sbAsset(media),

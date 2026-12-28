@@ -58,7 +58,7 @@ const REELS = [
     title: "showreel '26",
     poster: '/assets/treasures.webp',
     alt: "Treasures: how's your little hobby going? Showreel thumbnail",
-    video: 'https://pub-fe9b85f97c6a4773bbf0ceb5f53c430b.r2.dev/treasures.mp4',
+    video: '/media/treasures.mp4',
   },
   {
     slug: 'hitr',
@@ -66,7 +66,7 @@ const REELS = [
     title: "showreel '26",
     poster: '/assets/hitr.webp',
     alt: 'Highest in the Room, showreel thumbnail',
-    video: 'https://pub-fe9b85f97c6a4773bbf0ceb5f53c430b.r2.dev/HITR.mp4',
+    video: '/media/HITR.mp4',
   },
 ];
 

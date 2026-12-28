@@ -1,6 +1,6 @@
 import { getEarnings } from '@/lib/earnings';
 import { allWork } from '@/lib/projects';
-import { NAME, PLACE, ROLE, SITE, plain, socialLinks } from '@/lib/seo';
+import { NAME, PLACE, ROLE, SITE, absolute, plain, socialLinks } from '@/lib/seo';
 
 /**
  * llms.txt: the site in plain text for AI search and answer engines, so they
@@ -17,7 +17,7 @@ export async function GET() {
   const prizes = board.projects.filter((p) => p.group === 'hackathon');
   const byCat = (cat: string) => work.filter((w) => w.cat === cat);
   const line = (w: (typeof work)[number]) => {
-    const link = w.url ?? w.video ?? w.image ?? `${SITE}/projects`;
+    const link = absolute(w.url ?? w.video ?? w.image ?? '/projects');
     const tools = [...new Set(w.stack.flatMap((g) => g.tools.map((t) => t.name)))].slice(0, 8).join(', ');
     return `- [${plain(w.name)}](${link}): ${plain(w.desc)}${w.role ? ` Role: ${plain(w.role)}.` : ''}${tools ? ` Built with: ${tools}.` : ''}${w.year ? ` ${plain(w.year)}.` : ''}`;
   };

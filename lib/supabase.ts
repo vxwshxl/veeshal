@@ -1,4 +1,5 @@
 import { cache } from 'react';
+import { ownMedia } from '@/lib/media';
 
 /**
  * Server-side Supabase REST reader — TypeScript port of lib/supabase.php.
@@ -69,9 +70,9 @@ export async function sbSetting<T = any>(
   return row ? (row.value as T) : fallback;
 }
 
-/** Prefix root-relative asset paths ("assets/…") with `base`; pass URLs through. */
+/** Prefix root-relative asset paths ("assets/…") with `base`; pass URLs through (the bucket's at our own address). */
 export function sbAsset(path: string | null | undefined, base = '/'): string {
   if (!path) return '';
-  if (/^https?:\/\//.test(path)) return path;
+  if (/^https?:\/\//.test(path)) return ownMedia(path);
   return base + path.replace(/^\/+/, '');
 }

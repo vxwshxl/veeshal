@@ -12,7 +12,7 @@ import { Inline } from '../components/TimelineDialog';
 import Scripts from '../Scripts';
 import SubShell from '../components/SubShell';
 import { HACKATHONS } from '@/lib/prizes';
-import { NAME, SITE, personLd, socialLinks } from '@/lib/seo';
+import { NAME, SITE, absolute, personLd, socialLinks } from '@/lib/seo';
 import { IITGTIC_TITLE, IITGTIC_SLUG } from '@/lib/timeline';
 import type { TimelineEntry } from '@/lib/timeline-data';
 
@@ -212,7 +212,7 @@ function timelineLd(items: TimelineEntry[], sameAs: string[]) {
                   url: `${url}#${IITGTIC_SLUG}`,
                   name: intern.title,
                   description: `${intern.description} Software Development Intern, 13 July to October 2026.`,
-                  image: intern.images[0],
+                  image: intern.images[0] && absolute(intern.images[0]),
                 }]
               : []),
             ...HACKATHONS.map((h, i) => {
@@ -229,7 +229,7 @@ function timelineLd(items: TimelineEntry[], sameAs: string[]) {
                   eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
                   location: { '@type': 'Place', name: h.place, address: { '@type': 'PostalAddress', addressRegion: h.place.includes('USTM') ? 'Meghalaya' : 'Assam', addressCountry: 'IN' } },
                   description: `${ev?.description ?? ''} ${NAME}: ${h.result}${h.team > 1 ? `, in a team of ${h.team}` : ', solo'}.`.trim(),
-                  image: ev?.images[0],
+                  image: ev?.images[0] && absolute(ev.images[0]),
                   performer: { '@id': `${SITE}/#person` },
                 },
               };

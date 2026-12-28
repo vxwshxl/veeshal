@@ -41,6 +41,7 @@ import {
   siZod,
   siZoho,
 } from 'simple-icons';
+import { ownMedia } from '@/lib/media';
 import type { Tool } from '@/app/components/TechStack';
 
 /**
@@ -287,9 +288,9 @@ export const WORK: Record<string, WorkDetail> = {
   },
 };
 
-/** The row's link, minus scheme, www and slashes: the same in both tables. */
+/** The row's link, minus scheme, www and slashes: the same in both tables (a film's at our own address). */
 export function workKey(r: { url?: string | null; video?: string | null; image?: string | null }): string {
-  const raw = r.url || r.video || r.image || '';
+  const raw = ownMedia(r.url || r.video || r.image || '');
   return raw
     .replace(/^https?:\/\//, '')
     .replace(/^www\./, '')
