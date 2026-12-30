@@ -170,8 +170,8 @@ export const WORK: Record<string, WorkDetail> = {
     ],
   },
   'dreamsbodoland.com': {
-    banner: 'assets/work/dreams-banner.webp',
-    icon: 'assets/work/dreams.webp',
+    banner: 'assets/work/dreams-banner-2.webp',
+    icon: 'assets/work/dreams-2.webp',
     platforms: ['Website', 'Staff CRM', 'Client portal'],
     features: [
       'A scroll-driven site for a Kokrajhar construction company',
